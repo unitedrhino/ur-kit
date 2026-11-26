@@ -195,9 +195,8 @@ async function handleSubmit() {
     }
     show.value = false;
   } catch (error) {
-    // 请求层已统一提示的错误不重复弹出；本地异常补充提示，失败时保持表单打开
-    notifyRequestError(error, () => t('iotApp.projectForm.createFailed'), (text) =>
-      toast({ description: text, duration: 3000, type: 'error', title: t('iotApp.projectForm.createFailed') }));
+    // 接口失败由请求层统一提示；这里只保证异常被处理且表单保持打开，避免重复弹窗
+    console.error('项目创建失败', error);
   } finally {
     loading.value = false;
   }

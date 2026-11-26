@@ -4735,8 +4735,7 @@
     "enterAddress": "Enter project address",
     "enter": "Enter a value",
     "enterRemarks": "Enter notes",
-    "system": "System",
-    "createFailed": "Failed to create project"
+    "system": "System"
   },
   "projectDeviceMap": {
     "outsidePlan": "Outside the floor plan",
