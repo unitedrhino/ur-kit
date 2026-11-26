@@ -184,15 +184,20 @@ async function handleSubmit() {
       await projectStore.getProjects();
       emit('saved', props.project.projectID);
     } else {
-      await projectStore.createProject(payload);
+      // 创建接口会返回新项目，直接使用返回编号，避免列表刷新延迟或名称清洗导致按名称反查失败
+      const created = await projectStore.createProject(payload);
       await projectStore.getProjects();
-      const newProject = projectStore.projects.find((p) => p.projectName === formData.value.projectName);
-      if (newProject?.projectID) {
-        projectStore.setCurrentProjectID(newProject.projectID);
-        emit('saved', newProject.projectID);
+      const newProjectID = created?.projectID ?? projectStore.projects.find((p) => p.projectName === formData.value.projectName)?.projectID;
+      if (newProjectID) {
+        projectStore.setCurrentProjectID(newProjectID);
+        emit('saved', newProjectID);
       }
     }
     show.value = false;
+  } catch (error) {
+    // 请求层已统一提示的错误不重复弹出；本地异常补充提示，失败时保持表单打开
+    notifyRequestError(error, () => t('iotApp.projectForm.createFailed'), (text) =>
+      toast({ description: text, duration: 3000, type: 'error', title: t('iotApp.projectForm.createFailed') }));
   } finally {
     loading.value = false;
   }

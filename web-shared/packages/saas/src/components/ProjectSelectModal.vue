@@ -160,12 +160,14 @@ watch(open, (val) => {
           <p class="text-muted-foreground text-sm">
             {{ searchKeyword ? $t('iotApp.projectSelect.noMatch') : $t('iotApp.projectSelect.noAvailableProjects') }}
           </p>
-          <Button v-if="!searchKeyword && projectStore.projects.length === 0" class="mt-4" @click="openCreateDrawer">
-            <IconifyIcon icon="carbon:add" class="mr-1 size-4" />
-            {{ $t('iotApp.projectSelect.createProject') }}
-          </Button>
         </div>
       </div>
+
+      <!-- 新建项目入口常驻，不依赖项目数量 -->
+      <Button v-if="!searchKeyword" variant="outline" class="mt-4 w-full" @click="openCreateDrawer">
+        <IconifyIcon icon="carbon:add" class="mr-1 size-4" />
+        {{ $t('iotApp.projectSelect.createProject') }}
+      </Button>
     </DialogContent>
   </Dialog>
 

@@ -4735,7 +4735,8 @@
     "enterAddress": "请输入项目地址",
     "enter": "请输入",
     "enterRemarks": "请输入备注",
-    "system": "系统"
+    "system": "系统",
+    "createFailed": "项目创建失败"
   },
   "projectDeviceMap": {
     "outsidePlan": "超出平面图范围",

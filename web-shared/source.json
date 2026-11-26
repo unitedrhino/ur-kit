@@ -1,5 +1,5 @@
 {
-  "saasCommit": "67a5cd4be2983747317074bd18c0b19524ea1ea5",
+  "saasCommit": "12794ddf951f9bf979841906f6a7d3e03c5bfca8",
   "packages": {
     "@unitedrhino/saas-ui": "packages/saas-ui",
     "@vben-core/composables": "packages/@core/composables",
