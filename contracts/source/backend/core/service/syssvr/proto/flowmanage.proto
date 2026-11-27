@@ -18,6 +18,7 @@ service FlowManage{
   //----------------流程发起（authType=all）----------------
   rpc processGetLaunchList(ProcessGetLaunchListReq) returns(ProcessGetLaunchListResp); //获取可发起流程列表（分类分组+卡片聚合）
   rpc processLaunch(ProcessLaunchReq) returns(ProcessLaunchResp); //发起流程实例
+  rpc processLaunchInternal(ProcessLaunchInternalReq) returns(ProcessLaunchResp); //可信业务发起（仅zRPC内部通道：调用方HMAC签名+命名空间白名单，不做HTTP路由；G3契约）
 
   //----------------流程定义（authType=admin）----------------
   rpc processDefCreate(ProcessDefInfo) returns(FlowWithID); //创建流程定义
@@ -27,6 +28,7 @@ service FlowManage{
   rpc processDefGetList(ProcessDefGetListReq) returns(ProcessDefGetListResp); //获取流程定义列表（支持分页和过滤）
   rpc processDefDeploy(FlowWithID) returns(FlowEmpty); //发布流程定义（版本+1，同编码旧版本转history）
   rpc processDefUnpublish(FlowWithID) returns(FlowEmpty); //停用流程定义（state转stopped）
+  rpc processDefCopyToDraft(ProcessDefGetOneReq) returns(FlowWithID); //基于已有定义新建草稿（stopped停用后编辑入口：复制formMode/模型/表单绑定为新草稿，G1契约）
 
   //----------------流程分类（authType=admin）----------------
   rpc processCategoryCreate(ProcessCategoryInfo) returns(FlowWithID); //创建流程分类
@@ -125,6 +127,8 @@ message ProcessDefInfo{
   google.protobuf.StringValue remark = 10; //备注
   string formTemplateName = 11; //表单模板名称（仅查询返回，冗余展示）
   int64 sort = 12; //分组内排序，数值越小越靠前
+  string formMode = 13; //表单来源模式：builtin内置表单(默认，缺省保留原值)/businessDoc业务单据接入（G1：非法值拒绝；published/stopped/history 状态下不可修改）
+  bool clearFormTemplate = 14; //显式清空表单绑定（仅更新入参语义，G1 三态：未传=保留 formTemplateId；true=解绑；formTemplateId>0=设置；仅 draft 允许）
 }
 message ProcessDefGetOneReq{
   int64 id = 1; //流程定义ID
@@ -159,8 +163,20 @@ message ProcessLaunchReq{
   string forcedBranch = 5; //手选条件分支JSON（条件分支容器nodeKey -> 分支nodeKey）
   string nodeAssigneeMap = 6; //发起人自选办理人JSON（审批节点nodeKey -> 人员或角色ID数组，类型由selectMode决定）
 }
+message ProcessLaunchInternalReq{
+  string processCode = 1; //流程编码
+  string businessKey = 2; //业务单据键（业务方关联自查表）
+  string title = 3; //实例标题（列表展示）
+  string variable = 4; //流程变量JSON（表单数据扁平化{key:value}）
+  string forcedBranch = 5; //手选条件分支JSON（条件分支容器nodeKey -> 分支nodeKey）
+  string nodeAssigneeMap = 6; //发起人自选办理人JSON
+  string bizNamespace = 7; //业务命名空间（服务端 FlowInternalCallers 白名单校验，G3）
+  string requestId = 8; //发起请求标识（幂等键：机构+命名空间+请求标识，重试复用，G3）
+  string initiator = 9; //发起人userID（业务操作员，审批记录展示用）
+}
 message ProcessLaunchResp{
   int64 instanceId = 1; //流程实例ID
+  bool adopted = 2; //是否幂等收养既有实例（true=同请求标识同载荷的重复发起，返回原实例，G3）
 }
 
 // ============ 审批任务 ============
@@ -183,10 +199,14 @@ message TaskGetPendingListReq{
   PageInfo page = 1; //分页信息
   string taskName = 2; //任务名（模糊匹配）
   string processName = 3; //流程名称（模糊匹配）
+  int64 instanceId = 4; //流程实例id（可选；>0 时限定该实例，用于业务侧定位当前用户在某实例的待办）
+  string nodeKey = 5; //节点key（可选；配合 instanceId 返回该节点未完成待办数，空=不过滤）
 }
 message TaskGetPendingListResp{
   repeated TaskItem list = 1; //待办任务列表
   int64 total = 2; //总数
+  string instanceState = 3; //实例状态（instanceId>0 时返回：active/finish/autoPass/rejectEnd/terminate 等；未查询为空）
+  int64 nodeRemainingCount = 4; //该节点未完成待办任务数（instanceId>0 且 nodeKey 非空时返回；其余为 0）
 }
 message TaskGetApprovedListReq{
   PageInfo page = 1; //分页信息
@@ -217,10 +237,11 @@ message TaskGetDetailReq{
 message TaskDetail{
   TaskItem task = 1; //当前任务信息
   int64 instanceId = 2; //流程实例ID
-  string formSchema = 3; //表单JSON schema（来自绑定表单模板）
+  string formSchema = 3; //表单JSON schema（来自绑定表单模板；快照口径=发起时固化内容）
   string variable = 4; //表单数据JSON（实例流程变量）
   string operationPerm = 5; //当前用户操作权限JSON（操作开关组allowTransfer等，见设计方案2.1）
   repeated TaskRecordItem records = 6; //已产生的审批记录
+  string formMode = 7; //表单来源模式：builtin内置表单/businessDoc业务单据接入（G5：显式返回，禁止以空schema推断）
 }
 message TaskConsentReq{
   int64 taskId = 1; //任务ID

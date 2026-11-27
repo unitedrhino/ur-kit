@@ -1,0 +1,62 @@
+syntax = "v1"
+
+// ONVIF Profile G 设备录像；与国标录像保持独立合同，不暴露设备端地址与凭据。
+type AvOnvifRecordDeviceReq {
+    DeviceID string `json:"deviceID"` // 设备 ID，后端按当前企业校验归属
+}
+type AvOnvifRecordCapabilitiesResp {
+    Supported bool `json:"supported"` // 是否具备标准录像检索与回放服务
+    Recording bool `json:"recording"` // 是否提供 Recording Control 服务
+    Search bool `json:"search"` // 是否提供 Recording Search 服务
+    Replay bool `json:"replay"` // 是否提供 Replay Control 服务
+}
+type AvOnvifRecordListReq {
+    ChannelID string `json:"channelID"` // 已导入的 ONVIF 通道 ID
+    StartTime int64 `json:"startTime"` // 起始 Unix 秒，查询跨度不超过一天
+    EndTime int64 `json:"endTime"` // 结束 Unix 秒
+}
+type AvOnvifRecordItem {
+    ChannelID string `json:"channelID"` // 平台通道 ID
+    RecordingToken string `json:"recordingToken"` // 设备提供的真实录像源标识
+    Name string `json:"name"` // 录像描述
+    StartTime int64 `json:"startTime"` // 设备事件确认存在的片段起始秒
+    EndTime int64 `json:"endTime"` // 片段结束秒
+}
+type AvOnvifRecordListResp {
+    List []AvOnvifRecordItem `json:"list"` // 实际存在的录像片段，空结果不代表设备不支持
+}
+type AvOnvifReplayStartReq {
+    AvOnvifRecordListReq
+    RecordingToken string `json:"recordingToken"` // 查询返回的真实录像源标识
+}
+type AvOnvifReplayStartResp {
+    AvPlayStreamInfo
+    SessionID string `json:"sessionID"` // 本次独立回放会话，用于精确控制与停止
+}
+type AvOnvifReplayControlReq {
+    SessionID string `json:"sessionID"` // 仅可操作当前企业的会话
+    Action string `json:"action"` // pause/resume/seek/scale
+    SeekTime int64 `json:"seekTime,optional"` // 相对片段起点的秒偏移
+    Scale float64 `json:"scale,optional"` // 0.25–4 倍速，设备可以拒绝不支持的值
+}
+type AvOnvifReplayStopReq {
+    SessionID string `json:"sessionID"` // 幂等停止本次录像回放，不影响实时预览
+}
+@server(middleware: CheckTokenWare)
+service av-api {
+    @doc(summary: "探测 ONVIF 录像能力" description: "业务说明：查询当前企业已接入设备的标准录像、检索和回放服务；连接失败返回错误，服务缺失返回不支持。" authType: "admin" resource: "av" action: "view" group: "things/av" recordLogMode: "1")
+    @handler AvOnvifRecordCapabilities
+    post /api/v1/av/onvif/record/capabilities/get-one (AvOnvifRecordDeviceReq) returns (AvOnvifRecordCapabilitiesResp)
+    @doc(summary: "查询 ONVIF 设备录像" description: "业务说明：按通道和单日时间范围读取 Profile G 录像存在性事件并返回真实片段，保留录像空洞。" authType: "admin" resource: "av" action: "view" group: "things/av" recordLogMode: "1")
+    @handler AvOnvifRecordList
+    post /api/v1/av/onvif/record/get-list (AvOnvifRecordListReq) returns (AvOnvifRecordListResp)
+    @doc(summary: "启动 ONVIF 录像回放" description: "业务说明：校验录像源归属，以标准 RTSP 绝对时间范围读取设备录像并转推媒体服务器，返回无设备凭据的播放地址。" authType: "admin" resource: "av" action: "operate" group: "things/av" recordLogMode: "1")
+    @handler AvOnvifReplayStart
+    post /api/v1/av/onvif/replay/start (AvOnvifReplayStartReq) returns (AvOnvifReplayStartResp)
+    @doc(summary: "控制 ONVIF 录像回放" description: "业务说明：按当前企业独立会话进行暂停、恢复、定位和倍速控制；设备拒绝时返回明确错误。" authType: "admin" resource: "av" action: "operate" group: "things/av" recordLogMode: "1")
+    @handler AvOnvifReplayControl
+    post /api/v1/av/onvif/replay/control (AvOnvifReplayControlReq) returns (EmptyResp)
+    @doc(summary: "停止 ONVIF 录像回放" description: "业务说明：按当前企业独立会话幂等释放设备与媒体服务器连接，不改变实时预览和设备端录像。" authType: "admin" resource: "av" action: "operate" group: "things/av" recordLogMode: "1")
+    @handler AvOnvifReplayStop
+    post /api/v1/av/onvif/replay/stop (AvOnvifReplayStopReq) returns (EmptyResp)
+}

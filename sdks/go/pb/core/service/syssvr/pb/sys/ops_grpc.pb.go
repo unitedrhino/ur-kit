@@ -21,27 +21,33 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	Ops_OpsWorkOrderCreate_FullMethodName  = "/sys.ops/opsWorkOrderCreate"
-	Ops_OpsWorkOrderUpdate_FullMethodName  = "/sys.ops/opsWorkOrderUpdate"
-	Ops_OpsWorkOrderGetList_FullMethodName = "/sys.ops/opsWorkOrderGetList"
-	Ops_OpsWorkOrderGetOne_FullMethodName  = "/sys.ops/opsWorkOrderGetOne"
-	Ops_OpsWorkOrderDelete_FullMethodName  = "/sys.ops/opsWorkOrderDelete"
-	Ops_OpsFeedbackCreate_FullMethodName   = "/sys.ops/opsFeedbackCreate"
-	Ops_OpsFeedbackUpdate_FullMethodName   = "/sys.ops/opsFeedbackUpdate"
-	Ops_OpsFeedbackGetList_FullMethodName  = "/sys.ops/opsFeedbackGetList"
+	Ops_OpsWorkOrderPatrolGrant_FullMethodName = "/sys.ops/opsWorkOrderPatrolGrant"
+	Ops_OpsEvidenceStore_FullMethodName        = "/sys.ops/opsEvidenceStore"
+	Ops_OpsEvidenceGetOne_FullMethodName       = "/sys.ops/opsEvidenceGetOne"
+	Ops_OpsWorkOrderCreate_FullMethodName      = "/sys.ops/opsWorkOrderCreate"
+	Ops_OpsWorkOrderUpdate_FullMethodName      = "/sys.ops/opsWorkOrderUpdate"
+	Ops_OpsWorkOrderGetList_FullMethodName     = "/sys.ops/opsWorkOrderGetList"
+	Ops_OpsWorkOrderGetOne_FullMethodName      = "/sys.ops/opsWorkOrderGetOne"
+	Ops_OpsWorkOrderDelete_FullMethodName      = "/sys.ops/opsWorkOrderDelete"
+	Ops_OpsFeedbackCreate_FullMethodName       = "/sys.ops/opsFeedbackCreate"
+	Ops_OpsFeedbackUpdate_FullMethodName       = "/sys.ops/opsFeedbackUpdate"
+	Ops_OpsFeedbackGetList_FullMethodName      = "/sys.ops/opsFeedbackGetList"
 )
 
 // OpsClient is the client API for Ops service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type OpsClient interface {
-	//维护工单管理
+	OpsWorkOrderPatrolGrant(ctx context.Context, in *OpsWorkOrderPatrolGrantReq, opts ...grpc.CallOption) (*OpsEmpty, error)
+	OpsEvidenceStore(ctx context.Context, in *OpsEvidenceStoreReq, opts ...grpc.CallOption) (*OpsEvidence, error)
+	OpsEvidenceGetOne(ctx context.Context, in *OpsEvidenceGetOneReq, opts ...grpc.CallOption) (*OpsEvidence, error)
+	// 维护工单管理
 	OpsWorkOrderCreate(ctx context.Context, in *OpsWorkOrder, opts ...grpc.CallOption) (*OpsWithID, error)
 	OpsWorkOrderUpdate(ctx context.Context, in *OpsWorkOrder, opts ...grpc.CallOption) (*OpsEmpty, error)
 	OpsWorkOrderGetList(ctx context.Context, in *OpsWorkOrderGetListReq, opts ...grpc.CallOption) (*OpsWorkOrderGetListResp, error)
 	OpsWorkOrderGetOne(ctx context.Context, in *OpsWithID, opts ...grpc.CallOption) (*OpsWorkOrder, error)
 	OpsWorkOrderDelete(ctx context.Context, in *OpsWithID, opts ...grpc.CallOption) (*OpsEmpty, error)
-	//用户反馈管理
+	// 用户反馈管理
 	OpsFeedbackCreate(ctx context.Context, in *OpsFeedback, opts ...grpc.CallOption) (*OpsWithID, error)
 	OpsFeedbackUpdate(ctx context.Context, in *OpsFeedback, opts ...grpc.CallOption) (*OpsEmpty, error)
 	OpsFeedbackGetList(ctx context.Context, in *OpsFeedbackGetListReq, opts ...grpc.CallOption) (*OpsFeedbackGetListResp, error)
@@ -53,6 +59,36 @@ type opsClient struct {
 
 func NewOpsClient(cc grpc.ClientConnInterface) OpsClient {
 	return &opsClient{cc}
+}
+
+func (c *opsClient) OpsWorkOrderPatrolGrant(ctx context.Context, in *OpsWorkOrderPatrolGrantReq, opts ...grpc.CallOption) (*OpsEmpty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(OpsEmpty)
+	err := c.cc.Invoke(ctx, Ops_OpsWorkOrderPatrolGrant_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *opsClient) OpsEvidenceStore(ctx context.Context, in *OpsEvidenceStoreReq, opts ...grpc.CallOption) (*OpsEvidence, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(OpsEvidence)
+	err := c.cc.Invoke(ctx, Ops_OpsEvidenceStore_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *opsClient) OpsEvidenceGetOne(ctx context.Context, in *OpsEvidenceGetOneReq, opts ...grpc.CallOption) (*OpsEvidence, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(OpsEvidence)
+	err := c.cc.Invoke(ctx, Ops_OpsEvidenceGetOne_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *opsClient) OpsWorkOrderCreate(ctx context.Context, in *OpsWorkOrder, opts ...grpc.CallOption) (*OpsWithID, error) {
@@ -139,13 +175,16 @@ func (c *opsClient) OpsFeedbackGetList(ctx context.Context, in *OpsFeedbackGetLi
 // All implementations must embed UnimplementedOpsServer
 // for forward compatibility.
 type OpsServer interface {
-	//维护工单管理
+	OpsWorkOrderPatrolGrant(context.Context, *OpsWorkOrderPatrolGrantReq) (*OpsEmpty, error)
+	OpsEvidenceStore(context.Context, *OpsEvidenceStoreReq) (*OpsEvidence, error)
+	OpsEvidenceGetOne(context.Context, *OpsEvidenceGetOneReq) (*OpsEvidence, error)
+	// 维护工单管理
 	OpsWorkOrderCreate(context.Context, *OpsWorkOrder) (*OpsWithID, error)
 	OpsWorkOrderUpdate(context.Context, *OpsWorkOrder) (*OpsEmpty, error)
 	OpsWorkOrderGetList(context.Context, *OpsWorkOrderGetListReq) (*OpsWorkOrderGetListResp, error)
 	OpsWorkOrderGetOne(context.Context, *OpsWithID) (*OpsWorkOrder, error)
 	OpsWorkOrderDelete(context.Context, *OpsWithID) (*OpsEmpty, error)
-	//用户反馈管理
+	// 用户反馈管理
 	OpsFeedbackCreate(context.Context, *OpsFeedback) (*OpsWithID, error)
 	OpsFeedbackUpdate(context.Context, *OpsFeedback) (*OpsEmpty, error)
 	OpsFeedbackGetList(context.Context, *OpsFeedbackGetListReq) (*OpsFeedbackGetListResp, error)
@@ -159,6 +198,15 @@ type OpsServer interface {
 // pointer dereference when methods are called.
 type UnimplementedOpsServer struct{}
 
+func (UnimplementedOpsServer) OpsWorkOrderPatrolGrant(context.Context, *OpsWorkOrderPatrolGrantReq) (*OpsEmpty, error) {
+	return nil, status.Error(codes.Unimplemented, "method OpsWorkOrderPatrolGrant not implemented")
+}
+func (UnimplementedOpsServer) OpsEvidenceStore(context.Context, *OpsEvidenceStoreReq) (*OpsEvidence, error) {
+	return nil, status.Error(codes.Unimplemented, "method OpsEvidenceStore not implemented")
+}
+func (UnimplementedOpsServer) OpsEvidenceGetOne(context.Context, *OpsEvidenceGetOneReq) (*OpsEvidence, error) {
+	return nil, status.Error(codes.Unimplemented, "method OpsEvidenceGetOne not implemented")
+}
 func (UnimplementedOpsServer) OpsWorkOrderCreate(context.Context, *OpsWorkOrder) (*OpsWithID, error) {
 	return nil, status.Error(codes.Unimplemented, "method OpsWorkOrderCreate not implemented")
 }
@@ -202,6 +250,60 @@ func RegisterOpsServer(s grpc.ServiceRegistrar, srv OpsServer) {
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&Ops_ServiceDesc, srv)
+}
+
+func _Ops_OpsWorkOrderPatrolGrant_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OpsWorkOrderPatrolGrantReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OpsServer).OpsWorkOrderPatrolGrant(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Ops_OpsWorkOrderPatrolGrant_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OpsServer).OpsWorkOrderPatrolGrant(ctx, req.(*OpsWorkOrderPatrolGrantReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Ops_OpsEvidenceStore_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OpsEvidenceStoreReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OpsServer).OpsEvidenceStore(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Ops_OpsEvidenceStore_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OpsServer).OpsEvidenceStore(ctx, req.(*OpsEvidenceStoreReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Ops_OpsEvidenceGetOne_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OpsEvidenceGetOneReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OpsServer).OpsEvidenceGetOne(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Ops_OpsEvidenceGetOne_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OpsServer).OpsEvidenceGetOne(ctx, req.(*OpsEvidenceGetOneReq))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _Ops_OpsWorkOrderCreate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -355,6 +457,18 @@ var Ops_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "sys.ops",
 	HandlerType: (*OpsServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "opsWorkOrderPatrolGrant",
+			Handler:    _Ops_OpsWorkOrderPatrolGrant_Handler,
+		},
+		{
+			MethodName: "opsEvidenceStore",
+			Handler:    _Ops_OpsEvidenceStore_Handler,
+		},
+		{
+			MethodName: "opsEvidenceGetOne",
+			Handler:    _Ops_OpsEvidenceGetOne_Handler,
+		},
 		{
 			MethodName: "opsWorkOrderCreate",
 			Handler:    _Ops_OpsWorkOrderCreate_Handler,

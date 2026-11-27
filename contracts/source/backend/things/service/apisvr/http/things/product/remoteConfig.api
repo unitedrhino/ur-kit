@@ -16,7 +16,7 @@ info(
 service api {
     @doc(
         summary: "创建配置"
-        description: "业务说明：创建产品远程配置版本。远程配置用于批量下发配置参数到设备，如阈值设置、运行参数、功能开关等。每次创建生成新版本号"
+        description: "【已废弃】业务说明：创建产品远程配置版本。远程配置用于批量下发配置参数到设备，如阈值设置、运行参数、功能开关等。每次创建生成新版本号"
         authType: "admin"
         group: "things/product/remoteConfig"
         resource: "things/product/remoteConfig"
@@ -28,7 +28,7 @@ service api {
 
     @doc(
         summary: "获取配置列表"
-        description: "业务说明：分页查询产品远程配置版本历史列表。返回配置ID、内容、创建时间。用于配置版本管理、历史回溯"
+        description: "【已废弃】业务说明：分页查询产品远程配置版本历史列表。返回配置ID、内容、创建时间。用于配置版本管理、历史回溯"
         authType: "admin"
         group: "things/product/remoteConfig"
         resource: "things/product/remoteConfig"
@@ -40,7 +40,7 @@ service api {
 
     @doc(
         summary: "推送配置"
-        description: "业务说明：将最新远程配置推送到产品下所有在线设备。设备收到配置后自动应用并上报确认。用于批量设备参数更新"
+        description: "【已废弃】业务说明：将最新远程配置推送到产品下所有在线设备。设备收到配置后自动应用并上报确认。用于批量设备参数更新"
         authType: "admin"
         group: "things/product/remoteConfig"
         resource: "things/product/remoteConfig"
@@ -52,7 +52,7 @@ service api {
 
     @doc(
         summary: "获取最新配置"
-        description: "业务说明：获取产品当前最新的远程配置版本。返回配置ID、内容、创建时间。用于查看待推送配置、设备配置同步"
+        description: "【已废弃】业务说明：获取产品当前最新的远程配置版本。返回配置ID、内容、创建时间。用于查看待推送配置、设备配置同步"
         authType: "admin"
         group: "things/product/remoteConfig"
         resource: "things/product/remoteConfig"

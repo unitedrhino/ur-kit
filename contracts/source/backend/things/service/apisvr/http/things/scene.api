@@ -158,6 +158,7 @@ type (
 		Desc   string `json:"desc,optional"`
 	}
 	SceneInfo {
+        NfcCardIds []string `json:"nfc_card_ids,optional,omitempty"` // NFC 卡片关联，仅服务端维护
 		ID          int64            `json:"id,string,optional"`
 		Name        string           `json:"name,optional"`
 		AreaID      int64            `json:"areaID,string,optional"` //项目区域id 只读

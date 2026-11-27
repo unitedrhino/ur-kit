@@ -5,8 +5,7 @@
         "properties": {
           "id": {
             "description": " 助手ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "tenantCode": {
             "description": " 租户编码",
@@ -23,11 +22,6 @@
         "properties": {
           "groupID": {
             "description": " 按助手组ID过滤",
-            "format": "int64",
-            "type": "integer"
-          },
-          "groupIDString": {
-            "description": " 无损十进制助手组ID筛选",
             "type": "string"
           },
           "isGetAll": {
@@ -80,8 +74,7 @@
         "properties": {
           "id": {
             "description": " 助手ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "tenantCode": {
             "description": " 租户编码",
@@ -165,8 +158,7 @@
           },
           "defaultAgentId": {
             "description": " 默认决策AgentID（0=未设置）",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "desc": {
             "description": " 描述",
@@ -174,11 +166,6 @@
           },
           "id": {
             "description": " 助手组ID",
-            "format": "int64",
-            "type": "integer"
-          },
-          "idString": {
-            "description": " 无损十进制助手组ID",
             "type": "string"
           },
           "interactionMode": {
@@ -281,20 +268,10 @@
           },
           "groupID": {
             "description": " 所属助手组ID",
-            "format": "int64",
-            "type": "integer"
-          },
-          "groupIDString": {
-            "description": " 无损十进制助手组ID",
             "type": "string"
           },
           "id": {
             "description": " 助手ID",
-            "format": "int64",
-            "type": "integer"
-          },
-          "idString": {
-            "description": " 无损十进制助手ID",
             "type": "string"
           },
           "interactionMode": {
@@ -376,8 +353,7 @@
           },
           "userID": {
             "description": " 用户ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "visionConfigID": {
             "description": " 视觉配置ID",
@@ -577,8 +553,7 @@
         "properties": {
           "agentID": {
             "description": " 助手ID（0=裸LLM调用，不注入任何上下文）",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "audioConfig": {
             "$ref": "#/components/schemas/AudioConfig"
@@ -590,8 +565,7 @@
           },
           "cloneID": {
             "description": " 分身ID（agentID=0 时忽略）",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "currentAppID": {
             "description": " 当前页面所属应用ID（agentID=0 时忽略）",
@@ -637,8 +611,7 @@
           },
           "toolID": {
             "description": " 工具ID（agentID=0 时忽略）",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "tools": {
             "description": " 前端注册的工具定义列表（agentID=0 时忽略）",
@@ -915,13 +888,11 @@
         "properties": {
           "agentID": {
             "description": " 按Agent ID过滤",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "cloneGroupID": {
             "description": " 按CloneGroup ID过滤",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "code": {
             "description": " 按code精确查询",
@@ -981,8 +952,7 @@
         "properties": {
           "agentGroupID": {
             "description": " 按AgentGroup ID过滤",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "name": {
             "description": " 名称模糊搜索",
@@ -1033,8 +1003,7 @@
         "properties": {
           "agentGroupID": {
             "description": " 关联AgentGroup ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "agentGroupName": {
             "description": " 关联AgentGroup名称",
@@ -1107,13 +1076,11 @@
         "properties": {
           "agentID": {
             "description": " 关联Agent ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "cloneGroupID": {
             "description": " 所属CloneGroup ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "cloneGroupName": {
             "description": " 所属CloneGroup名称",
@@ -1134,8 +1101,7 @@
           },
           "id": {
             "description": " 分身ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "metadata": {
             "description": " 扩展元数据（JSON字符串）",
@@ -1179,8 +1145,7 @@
         "properties": {
           "cloneID": {
             "description": " 分身ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "content": {
             "description": " 记忆内容",
@@ -1212,13 +1177,11 @@
         "properties": {
           "cloneID": {
             "description": " 分身ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "memoryID": {
             "description": " 记忆ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -1237,8 +1200,7 @@
           },
           "cloneID": {
             "description": " 分身ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "content": {
             "description": " 记忆内容",
@@ -1251,8 +1213,7 @@
           },
           "id": {
             "description": " 记忆ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "importance": {
             "description": " 重要性评分",
@@ -1293,8 +1254,7 @@
         "properties": {
           "cloneID": {
             "description": " 分身ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "memoryType": {
             "description": " 记忆类型过滤",
@@ -1337,8 +1297,7 @@
         "properties": {
           "cloneID": {
             "description": " 分身ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "description": {
             "description": " 快照描述",
@@ -1364,8 +1323,7 @@
           },
           "id": {
             "description": " 快照ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -1379,8 +1337,7 @@
         "properties": {
           "snapshotID": {
             "description": " 快照ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -1393,8 +1350,7 @@
         "properties": {
           "cloneID": {
             "description": " 分身ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "page": {
             "$ref": "#/components/schemas/PageInfo"
@@ -1433,8 +1389,7 @@
         "properties": {
           "snapshotID": {
             "description": " 快照ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -1451,8 +1406,7 @@
           },
           "cloneID": {
             "description": " 分身ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "createdTime": {
             "description": " 创建时间",
@@ -1470,8 +1424,7 @@
           },
           "id": {
             "description": " 快照ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "isAuto": {
             "description": " 是否自动创建 1-是 2-否",
@@ -1499,8 +1452,7 @@
         "properties": {
           "snapshotID": {
             "description": " 快照ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -1587,8 +1539,7 @@
           },
           "toolID": {
             "description": " AiTool ID(tool_run时必填)",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "toolInputs": {
             "description": " 工具输入JSON(tool_run时选填)",
@@ -1613,8 +1564,7 @@
         "properties": {
           "agentID": {
             "description": " 按Agent过滤",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "cloneGroupID": {
             "description": " 按CloneGroup过滤，字符串传输避免精度损失",
@@ -1622,8 +1572,7 @@
           },
           "cloneID": {
             "description": " 按Clone过滤",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "enabled": {
             "description": " 按启用状态过滤",
@@ -1717,8 +1666,7 @@
         "properties": {
           "agentID": {
             "description": " 冗余:Clone的Agent ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "cloneGroupID": {
             "description": " 所属CloneGroup ID",
@@ -1743,8 +1691,7 @@
           },
           "id": {
             "description": " 任务ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "lastError": {
             "description": " 最后错误信息",
@@ -1853,8 +1800,7 @@
           },
           "toolID": {
             "description": " AiTool.ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "toolInputsTemplate": {
             "description": " JSON工具输入模板",
@@ -1949,8 +1895,7 @@
           },
           "id": {
             "description": " 执行记录ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "logs": {
             "description": " 执行日志",
@@ -1979,13 +1924,11 @@
           },
           "taskID": {
             "description": " 关联任务ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "toolID": {
             "description": " 关联工具ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "triggerType": {
             "description": " 触发类型 schedule/manual/subscribe_message",
@@ -2082,8 +2025,7 @@
         "properties": {
           "id": {
             "description": " 配置ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "tenantCode": {
             "description": " 租户编码",
@@ -2161,8 +2103,7 @@
         "properties": {
           "id": {
             "description": " 配置ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "tenantCode": {
             "description": " 租户编码",
@@ -2197,8 +2138,7 @@
           },
           "id": {
             "description": " 配置ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "inputModalities": {
             "description": " 输入模态（JSON字符串）",
@@ -2961,8 +2901,7 @@
             "type": "string"
           },
           "documentID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "extraJSON": {
             "type": "string"
@@ -2975,12 +2914,10 @@
             "type": "string"
           },
           "id": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "knowledgeID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "mediaURI": {
             "type": "string"
@@ -3051,8 +2988,7 @@
             "type": "integer"
           },
           "id": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "lastCompileTime": {
             "format": "int64",
@@ -3097,16 +3033,13 @@
             "type": "string"
           },
           "fromArtifactID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "fromDocumentID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "id": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "lexicalOverlap": {
             "format": "double",
@@ -3133,12 +3066,10 @@
             "$ref": "#/components/schemas/KnowledgeDocumentNode"
           },
           "toArtifactID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "toDocumentID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "title": "KnowledgeChunkRelationInfo",
@@ -3148,13 +3079,11 @@
         "properties": {
           "artifactID": {
             "description": " 切片范围，与 documentID 二选一，兼容旧调用",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "documentID": {
             "description": " 文档范围，仅返回与其他文档的语义关系",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "limit": {
             "format": "int64",
@@ -3198,12 +3127,10 @@
         "properties": {
           "documentID": {
             "description": " 可选文档范围，必须属于当前知识库",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "knowledgeID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "mode": {
             "type": "string"
@@ -3225,8 +3152,7 @@
       "KnowledgeCompileStatusReq": {
         "properties": {
           "knowledgeID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -3253,8 +3179,7 @@
             "type": "integer"
           },
           "knowledgeID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "relationMessage": {
             "type": "string"
@@ -3297,12 +3222,10 @@
             "type": "integer"
           },
           "id": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "knowledgeID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "relationMessage": {
             "description": " 语义关系处理说明",
@@ -3333,8 +3256,7 @@
       "KnowledgeDocumentContentChunkAnchor": {
         "properties": {
           "artifactID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "charEnd": {
             "description": " 解析全文中的结束 rune 下标（开区间）",
@@ -3365,8 +3287,7 @@
       "KnowledgeDocumentContentReq": {
         "properties": {
           "documentID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -3385,8 +3306,7 @@
             "type": "array"
           },
           "documentID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "parsedFullText": {
             "type": "string"
@@ -3405,16 +3325,14 @@
       "KnowledgeDocumentCreateFolderReq": {
         "properties": {
           "knowledgeID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "name": {
             "type": "string"
           },
           "parentID": {
             "description": " 父文件夹，0/缺省=根目录",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -3439,8 +3357,7 @@
       "KnowledgeDocumentDeleteReq": {
         "properties": {
           "nodeID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -3466,8 +3383,7 @@
       "KnowledgeDocumentDetailReq": {
         "properties": {
           "documentID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -3553,13 +3469,11 @@
             "type": "array"
           },
           "knowledgeID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "parentID": {
             "description": " 导入目标文件夹，0/缺省=根目录",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -3576,8 +3490,7 @@
             "type": "integer"
           },
           "taskID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -3590,13 +3503,11 @@
       "KnowledgeDocumentMoveReq": {
         "properties": {
           "nodeID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "targetParentID": {
             "description": " 目标文件夹，0=移到根目录",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -3618,12 +3529,10 @@
             "type": "string"
           },
           "id": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "knowledgeID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "lastError": {
             "type": "string"
@@ -3635,8 +3544,7 @@
             "type": "string"
           },
           "parentID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "parseStatus": {
             "type": "string"
@@ -3673,8 +3581,7 @@
       "KnowledgeDocumentTreeReq": {
         "properties": {
           "knowledgeID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -3686,8 +3593,7 @@
       "KnowledgeDocumentTreeResp": {
         "properties": {
           "knowledgeID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "nodes": {
             "items": {
@@ -3706,8 +3612,7 @@
       "KnowledgeExportReq": {
         "properties": {
           "knowledgeID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -3719,8 +3624,7 @@
       "KnowledgeExportStatusReq": {
         "properties": {
           "taskID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -3741,8 +3645,7 @@
             "type": "string"
           },
           "taskID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -3754,8 +3657,7 @@
       "KnowledgeFailedDocumentReq": {
         "properties": {
           "knowledgeID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "page": {
             "$ref": "#/components/schemas/PageInfo"
@@ -3791,12 +3693,10 @@
         "properties": {
           "artifactID": {
             "description": " external 引用方允许为 0",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "documentID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "locator": {
             "$ref": "#/components/schemas/KnowledgeFieldLocatorInfo"
@@ -3872,8 +3772,7 @@
             "$ref": "#/components/schemas/KnowledgeFieldReferenceEndpointReq"
           },
           "knowledgeID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "to": {
             "$ref": "#/components/schemas/KnowledgeFieldReferenceEndpointReq"
@@ -3890,8 +3789,7 @@
       "KnowledgeFieldReferenceDeleteReq": {
         "properties": {
           "id": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -3904,12 +3802,10 @@
         "properties": {
           "artifactID": {
             "description": " external 引用方允许为 0",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "documentID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "locator": {
             "$ref": "#/components/schemas/KnowledgeFieldLocatorInfo"
@@ -3938,8 +3834,7 @@
             "type": "string"
           },
           "id": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "reviewStatus": {
             "description": " up_to_date/pending_review",
@@ -3972,17 +3867,14 @@
         "properties": {
           "artifactID": {
             "description": " 匹配 from 或 to 侧产物",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "fromDocumentID": {
             "description": " 正向：该文档引用的外部段落",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "knowledgeID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "page": {
             "format": "int64",
@@ -4003,8 +3895,7 @@
           },
           "toDocumentID": {
             "description": " 反向：引用该文档的位置（影响分析）",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -4038,8 +3929,7 @@
             "type": "integer"
           },
           "documentID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "title": "KnowledgeFieldReferencePendingSummaryItem",
@@ -4048,8 +3938,7 @@
       "KnowledgeFieldReferencePendingSummaryReq": {
         "properties": {
           "knowledgeID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -4076,8 +3965,7 @@
             "type": "string"
           },
           "id": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -4096,8 +3984,7 @@
             "type": "string"
           },
           "id": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "side": {
             "description": " from/to",
@@ -4157,8 +4044,7 @@
       "KnowledgeGetOneReq": {
         "properties": {
           "id": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -4226,15 +4112,13 @@
             "type": "integer"
           },
           "documentID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "documentName": {
             "type": "string"
           },
           "knowledgeID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "path": {
             "type": "string"
@@ -4253,8 +4137,7 @@
       "KnowledgeSearchHit": {
         "properties": {
           "artifactID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "artifactType": {
             "type": "string"
@@ -4275,15 +4158,13 @@
             "type": "string"
           },
           "documentID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "documentName": {
             "type": "string"
           },
           "knowledgeID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "mediaURI": {
             "type": "string"
@@ -4323,8 +4204,7 @@
             "type": "string"
           },
           "sourceArtifactID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "sourceType": {
             "type": "string"
@@ -4336,8 +4216,7 @@
       "KnowledgeSearchReq": {
         "properties": {
           "agentID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "knowledgeBaseIDs": {
             "items": {
@@ -4421,8 +4300,7 @@
         "properties": {
           "artifactID": {
             "description": " 该版本的产物定位",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "charEnd": {
             "description": " rune 终点",
@@ -4436,8 +4314,7 @@
           },
           "documentID": {
             "description": " 来源文档",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "headingPath": {
             "description": " 标题路径",
@@ -4462,8 +4339,7 @@
       "KnowledgeZipExportReq": {
         "properties": {
           "knowledgeID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -4478,8 +4354,7 @@
             "type": "string"
           },
           "taskID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -4494,8 +4369,7 @@
             "type": "string"
           },
           "knowledgeID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -4512,8 +4386,7 @@
             "type": "integer"
           },
           "taskID": {
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -4585,8 +4458,7 @@
         "properties": {
           "id": {
             "description": " MCP服务ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "tenantCode": {
             "description": " 租户编码",
@@ -4663,8 +4535,7 @@
         "properties": {
           "id": {
             "description": " MCP服务ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "tenantCode": {
             "description": " 租户编码",
@@ -4725,8 +4596,7 @@
         "properties": {
           "id": {
             "description": " MCP服务ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "tenantCode": {
             "description": " 租户编码",
@@ -4764,8 +4634,7 @@
           },
           "id": {
             "description": " MCP服务ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "name": {
             "description": " 服务名称",
@@ -4840,8 +4709,7 @@
           },
           "cloneID": {
             "description": " 分身ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "page": {
             "$ref": "#/components/schemas/PageInfo"
@@ -5276,8 +5144,7 @@
         "properties": {
           "cloneID": {
             "description": " 分身ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "page": {
             "$ref": "#/components/schemas/PageInfo"
@@ -5367,8 +5234,7 @@
         "properties": {
           "cloneID": {
             "description": " 分身ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "triggerType": {
             "description": " 触发类型 manual/repair",
@@ -5415,8 +5281,7 @@
         "properties": {
           "cloneID": {
             "description": " 分身ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "entityKey": {
             "description": " 实体键过滤",
@@ -5499,8 +5364,7 @@
         "properties": {
           "cloneID": {
             "description": " 分身ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -5539,8 +5403,7 @@
         "properties": {
           "cloneID": {
             "description": " 分身ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "endTime": {
             "description": " 结束时间戳（秒）",
@@ -5602,8 +5465,7 @@
         "properties": {
           "cloneID": {
             "description": " 分身ID（owner_id）",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "content": {
             "description": " 完整内容",
@@ -5662,8 +5524,7 @@
         "properties": {
           "cloneID": {
             "description": " 分身ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "page": {
             "$ref": "#/components/schemas/PageInfo"
@@ -5921,8 +5782,7 @@
         "properties": {
           "agentID": {
             "description": " 关联Agent ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "channel": {
             "description": " 渠道 text/voice",
@@ -5930,8 +5790,7 @@
           },
           "cloneID": {
             "description": " 关联Clone ID（0=无分身）",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "tenantCode": {
             "description": " 租户编码",
@@ -5939,8 +5798,7 @@
           },
           "userID": {
             "description": " 用户ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -5984,13 +5842,11 @@
         "properties": {
           "agentID": {
             "description": " 按Agent ID过滤",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "cloneID": {
             "description": " 按Clone ID过滤",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "currentScope": {
             "description": " 仅当前登录用户及应用项目权限范围的文字聊天",
@@ -6021,8 +5877,7 @@
           },
           "userID": {
             "description": " 按用户ID过滤",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -6057,8 +5912,7 @@
         "properties": {
           "id": {
             "description": " 会话ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "sessionID": {
             "description": " 会话唯一标识（与ID二选一）",
@@ -6072,8 +5926,7 @@
         "properties": {
           "agentID": {
             "description": " 关联Agent ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "channel": {
             "description": " 渠道 text/voice",
@@ -6081,8 +5934,7 @@
           },
           "cloneID": {
             "description": " 关联Clone ID（0=无分身）",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "createdTime": {
             "description": " 创建时间",
@@ -6091,8 +5943,7 @@
           },
           "id": {
             "description": " 会话ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "lastActiveAt": {
             "description": " 最后活跃时间",
@@ -6127,8 +5978,7 @@
           },
           "userID": {
             "description": " 用户ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -6225,8 +6075,7 @@
           },
           "toolID": {
             "description": " 工具ID；固定会话无消息时用于恢复当前用户的旧工具会话",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -6276,8 +6125,7 @@
           },
           "id": {
             "description": " 技能ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -6322,8 +6170,7 @@
           },
           "skillID": {
             "description": " 技能ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -6343,8 +6190,7 @@
           },
           "skillID": {
             "description": " 技能ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -6362,8 +6208,7 @@
           },
           "skillID": {
             "description": " 技能ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -6438,8 +6283,7 @@
           },
           "skillID": {
             "description": " 技能ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -6476,8 +6320,7 @@
           },
           "skillID": {
             "description": " 技能ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -6499,8 +6342,7 @@
           },
           "parentID": {
             "description": " 父技能ID过滤",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "status": {
             "description": " 状态过滤",
@@ -6557,8 +6399,7 @@
           },
           "id": {
             "description": " 技能ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "manifest": {
             "description": " skill.yaml内容（JSON字符串）",
@@ -6574,8 +6415,7 @@
           },
           "parentID": {
             "description": " 父技能ID（0=顶级）",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "publishStatus": {
             "description": " 发布状态：draft/uploaded/validated/review_done/test_passed/approved/published/deprecated",
@@ -6628,8 +6468,7 @@
         "properties": {
           "skillID": {
             "description": " 技能ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "version": {
             "description": " 新版本号",
@@ -6652,8 +6491,7 @@
           },
           "id": {
             "description": " 技能ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -6666,8 +6504,7 @@
         "properties": {
           "id": {
             "description": " 技能ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -6680,8 +6517,7 @@
         "properties": {
           "id": {
             "description": " 技能ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "testInput": {
             "description": " 测试输入",
@@ -6739,8 +6575,7 @@
           },
           "parentID": {
             "description": " 父技能ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "tenantCode": {
             "description": " 租户编码",
@@ -6763,8 +6598,7 @@
         "properties": {
           "id": {
             "description": " 技能ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -6807,8 +6641,7 @@
         "properties": {
           "id": {
             "description": " 声纹ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -6821,8 +6654,7 @@
         "properties": {
           "cloneGroupID": {
             "description": " 按Clone组过滤",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "page": {
             "$ref": "#/components/schemas/PageInfo"
@@ -6874,8 +6706,7 @@
           },
           "cloneGroupID": {
             "description": " 所属Clone组ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "createdTime": {
             "description": " 创建时间",
@@ -6888,8 +6719,7 @@
           },
           "id": {
             "description": " 声纹ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "personaPrompt": {
             "description": " 个性化提示词",
@@ -6995,8 +6825,7 @@
         "properties": {
           "cloneGroupID": {
             "description": " Clone组ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "speakers": {
             "description": " 声纹列表",
@@ -7228,8 +7057,7 @@
           },
           "toolID": {
             "description": " 工具ID（首次需传，后续可从 session 恢复）",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -7712,8 +7540,7 @@
         "properties": {
           "agentID": {
             "description": " 助手ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "audioParamsJson": {
             "description": " 音频参数（JSON）",
@@ -7836,8 +7663,7 @@
           },
           "toolID": {
             "description": " 工具ID（用于工具编辑场景，注入文件操作工具）",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "tools": {
             "description": " 前端注册的工具定义列表",
@@ -7857,8 +7683,7 @@
         "properties": {
           "id": {
             "description": " 资源ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -7916,8 +7741,7 @@
           },
           "id": {
             "description": " 数据库标识",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "lastActiveAt": {
             "description": " 最后交互秒时间",
@@ -7930,8 +7754,7 @@
           },
           "parentSummaryID": {
             "description": " 来源最大摘要主键",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "parentTurnIndex": {
             "description": " 来源截止轮次",
@@ -8015,8 +7838,7 @@
         "properties": {
           "maxSummaryID": {
             "description": " 来源摘要主键上限",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "page": {
             "$ref": "#/components/schemas/PageInfo"

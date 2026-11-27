@@ -444,6 +444,32 @@ service api {
 	)
 	@handler unpublish
 	post /unpublish (WithID) returns ()
+
+	@doc(
+		summary: "撤销发布流程定义"
+		description: "业务说明：把已发布【published】或已停用【stopped】的流程定义退回草稿【draft】，以便继续编辑；仅回退状态，不允许同时修改流程内容；同编码同时只允许一条草稿；历史版本【history】不支持回退。"
+		authType: "admin"
+		isNeedAuth: "true"
+		group: "system/flow"
+		resource: "flow"
+		action: "operate"
+		recordLogMode: "1"
+	)
+	@handler revertToDraft
+	post /revert-to-draft (WithID) returns ()
+
+	@doc(
+		summary: "复制流程定义为新草稿"
+		description: "业务说明：基于已发布【published】、已停用【stopped】或历史【history】的定义复制一条新草稿，原定义不受影响；同编码同时只允许一条草稿，新草稿版本取同编码最大版本+1。原地回草稿被拒绝（存在无定义快照的在途历史实例）时，使用本入口保留旧定义继续编辑。"
+		authType: "admin"
+		isNeedAuth: "true"
+		group: "system/flow"
+		resource: "flow"
+		action: "operate"
+		recordLogMode: "1"
+	)
+	@handler copyToDraft
+	post /copy-to-draft (WithID) returns (WithID)
 }
 
 @server (
@@ -645,6 +671,8 @@ type (
 		Remark           *string `json:"remark,optional"`         // 备注
 		FormTemplateName string  `json:"formTemplateName,optional"` // 表单模板名称（仅查询返回，冗余展示）
 		Sort             int64   `json:"sort,string,optional"` // 分组内排序，数值越小越靠前
+		FormMode         string  `json:"formMode,optional"` // 表单来源模式：builtin内置表单(默认，更新未传=保留原值)/businessDoc业务单据接入（G1：非法值拒绝；published/stopped/history 锁定）
+		ClearFormTemplate bool   `json:"clearFormTemplate,optional"` // 显式清空表单绑定（G1 三态：未传=保留 formTemplateId；true=解绑；formTemplateId>0=设置；仅 draft 允许）
 	}
 
 	// 流程定义分页请求
@@ -757,10 +785,11 @@ type (
 	FlowTaskDetail {
 		Task          *FlowTaskItem        `json:"task,optional"`       // 当前任务信息
 		InstanceId    int64                `json:"instanceId,string,optional"` // 流程实例ID
-		FormSchema    string               `json:"formSchema,optional"` // 表单JSON schema（来自绑定表单模板）
+		FormSchema    string               `json:"formSchema,optional"` // 表单JSON schema（来自绑定表单模板；快照口径=发起时固化内容）
 		Variable      string               `json:"variable,optional"`   // 表单数据JSON（实例流程变量）
 		OperationPerm string               `json:"operationPerm,optional"` // 当前用户操作权限JSON（操作开关组与字段级表单权限）
 		Records       []*FlowTaskRecordItem `json:"records,optional"`   // 已产生的审批记录
+		FormMode      string               `json:"formMode,optional"`  // 表单来源模式：builtin内置表单/businessDoc业务单据接入（G5：显式返回，禁止以空schema推断）
 	}
 
 	// 同意审批请求

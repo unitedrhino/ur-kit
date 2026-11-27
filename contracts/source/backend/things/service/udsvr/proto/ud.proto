@@ -193,6 +193,8 @@ service alarm {
 
 //规则控制
 service rule {
+  // NFC 卡片配置与任务通过 JSON 载荷分派。
+  rpc nfcDispatch(NfcDispatchReq) returns(NfcDispatchResp);
   //场景
   rpc sceneInfoCreate(SceneInfo) returns(WithID);
   rpc sceneInfoUpdate(SceneInfo) returns(Empty);
@@ -370,6 +372,7 @@ message SceneCore{
 }
 
 message SceneInfo{
+  repeated string nfc_card_ids = 26; // NFC 卡片关联，仅服务端维护。
   int64 id = 1;//场景id
   string name =3;//场景名
   string desc = 4;//描述
@@ -476,3 +479,6 @@ message SceneLogTriggerDevice{
   string dataName = 5 ;//触发id的名字
   string value =6;//触发的值
 }
+
+message NfcDispatchReq { string operation = 1; string payload = 2; }
+message NfcDispatchResp { string payload = 1; }

@@ -42,6 +42,18 @@ service api {
     post /action-get-one (DeviceInteractRespGetOneReq) returns (DeviceInteractSendActionResp)
 
     @doc(
+        summary: "准备拾音器录音下载"
+        description: "验证指定 SD 录音的原始 WAV 首段并签发短时一次性下载凭证。"
+        authType: "admin"
+        group: "things/device/interact"
+        resource: "things/device/interact"
+        action: "export"
+        recordLogMode: "3"
+    )
+    @handler micRecordingDownloadPrepare
+    post /mic-recording-download-prepare (MicRecordingDownloadPrepareReq) returns (MicRecordingDownloadPrepareResp)
+
+    @doc(
         summary: "回复设备行为调用结果"
         description: "设备发起行为调用（上行行为）时，云端通过此接口回复执行结果。用于云端处理设备请求后返回响应，如设备请求云端执行某操作，云端完成后告知结果。"
         authType: "admin"
@@ -171,6 +183,29 @@ service api {
     post /gateway-get-found-send (GatewayGetFoundReq) returns ()
 }
 
+@server(
+    group: things/device/interact
+    prefix: /api/v1/things/device/interact
+    accessCodePrefix: "thingsDeviceInteract"
+    accessNamePrefix: "设备交互"
+    accessGroup: "设备管理"
+    defaultAuthType: "public"
+    defaultNeedAuth: "false"
+)
+service api {
+    @doc(
+        summary: "下载拾音器原始录音"
+        description: "消耗一次性下载凭证并流式输出原始 WAV；浏览器以文件响应显示下载进度。"
+        authType: "public"
+        group: "things/device/interact"
+        resource: "things/device/interact"
+        action: "export"
+        recordLogMode: "3"
+    )
+    @handler micRecordingDownload
+    post /mic-recording-download (MicRecordingDownloadReq) returns ()
+}
+
 
 type (
     DeviceInteractEdgeSendReq{
@@ -260,6 +295,7 @@ type DeviceInteractSendPropertyReq  {
     SyncTimeout int64 `json:"syncTimeout,optional"` //同步超时时间(单位:秒,不填默认3秒)
     ShadowControl  int64 `json:"shadowControl,optional"` //设备影子控制 0:自动,当设备不在线的时候设置设备影子,设备在线时直接下发给设备 1:只实时下发,不在线报错 2:如果有设备影子只修改影子,没有的也不下发 3:只修改云端的值 4:只修改云端的值并记录操作日志
     WithProfile *WithProfile `json:"withProfile,optional"` //同时修改该设备的配置信息
+    ReportedStateOnly bool `json:"reportedStateOnly,optional"` //成功回执只确认命令，属性状态仅由设备上报更新；仅支持 shadowControl=1，隐私控制不支持，默认保留旧行为
 }
 
 type WithProfile{
@@ -297,6 +333,24 @@ type DeviceInteractSendActionResp  {
     OutputParams string `json:"outputParams"` //输出参数 注意：此字段可能返回 null，表示取不到有效值。
     Msg       string `json:"msg"`       //返回状态
     Code         int64  `json:"code"`         //设备返回状态码
+}
+
+// MicRecordingDownloadPrepareReq 指定待导出的设备录音及列表声明的 WAV 字节数。
+type MicRecordingDownloadPrepareReq {
+    ProductID string `json:"productID"` // 目标产品 ID
+    DeviceName string `json:"deviceName"` // 目标设备名称
+    RecordID string `json:"recordID"` // SD 录音标识
+    Bytes int64 `json:"bytes"` // 原始 WAV 文件字节数
+}
+
+// MicRecordingDownloadPrepareResp 返回一次性浏览器下载凭证。
+type MicRecordingDownloadPrepareResp {
+    Ticket string `json:"ticket"` // 两分钟内有效且只能使用一次
+}
+
+// MicRecordingDownloadReq 由浏览器原生表单提交下载凭证。
+type MicRecordingDownloadReq {
+    Ticket string `form:"ticket"` // 一次性下载凭证
 }
 
 type DeviceInteractActionRespReq  {

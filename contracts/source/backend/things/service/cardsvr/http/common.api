@@ -54,6 +54,6 @@ type(
 
     CardStatus {
         StatusID    string `json:"statusID,optional"`    // 卡状态描述
-        StatusShowID int64  `json:"statusShowID,optional"` // 卡状态显示值
+        StatusShowID int64  `json:"statusShowID,optional,string"` // 卡状态显示值
     }
 )

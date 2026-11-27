@@ -20,6 +20,18 @@ info(
 
 service api {
     @doc(
+        summary: "精准搜索项目邀请用户"
+        description: "业务说明：项目负责人或企业管理员按手机号、账号或邮箱精准查找已注册用户，仅返回必要资料。搜索不创建企业或项目成员关系。"
+        authType: "all"
+        group: "things/data/project"
+        resource: "things/data/project"
+        action: "view"
+        recordLogMode: "1"
+    )
+    @handler userSearch
+    post /user-search (ProjectInviteUserSearchReq) returns (InviteUserCore)
+
+    @doc(
         summary: "删除授权项目权限"
         description: "删除用户或角色对指定项目的访问权限。权限删除后用户将无法访问该项目及其下的区域、设备等资源。支持按用户ID或角色批量删除。"
         authType: "admin"
@@ -90,6 +102,66 @@ service api {
     )
     @handler projectGetList
     post /get-list (DataProjectGetListReq) returns (DataProjectGetListResp)
+
+    @doc(
+        summary: "生成项目二维码邀请"
+        description: "业务说明：项目负责人生成短期项目邀请二维码；只读权限必须同时提交区域授权范围。"
+        authType: "all"
+        group: "things/data/project"
+        resource: "things/data/project"
+        action: "create"
+        recordLogMode: "3"
+    )
+    @handler inviteCreate
+    post /invite/create (ProjectInviteCreateReq) returns (ProjectInviteCreateResp)
+
+    @doc(
+        summary: "接受项目二维码邀请"
+        description: "业务说明：登录用户接受有效项目邀请，复用现有项目和区域权限模型完成幂等授权。"
+        authType: "all"
+        group: "things/data/project"
+        resource: "things/data/project"
+        action: "create"
+        recordLogMode: "2"
+    )
+    @handler inviteAccept
+    post /invite/accept (ProjectInviteAcceptReq) returns (ProjectInviteAcceptResp)
+
+    @doc(
+        summary: "撤销项目二维码邀请"
+        description: "业务说明：项目负责人撤销自己生成的项目邀请二维码，撤销后不能继续接受。"
+        authType: "all"
+        group: "things/data/project"
+        resource: "things/data/project"
+        action: "delete"
+        recordLogMode: "3"
+    )
+    @handler inviteRevoke
+    post /invite/revoke (ProjectInviteTokenReq) returns ()
+}
+
+@server(
+    group: things/data/project/invite
+    prefix: /api/v1/things/data/project/invite
+    accessCodePrefix: "thingsDataManage"
+    accessNamePrefix: "项目邀请"
+    accessGroup: "数据权限"
+    middleware: InitCtxsWare
+    defaultAuthType: "public"
+    defaultNeedAuth: "false"
+)
+service api {
+    @doc(
+        summary: "校验项目二维码邀请"
+        description: "业务说明：无需登录校验项目邀请二维码，仅返回项目、邀请人、权限和区域摘要，不写入成员关系。"
+        authType: "public"
+        group: "things/data/project/invite"
+        resource: "things/data/project/invite"
+        action: "view"
+        recordLogMode: "3"
+    )
+    @handler inviteCheck
+    post /check (ProjectInviteTokenReq) returns (ProjectInviteCheckResp)
 }
 
 @server(
@@ -329,6 +401,39 @@ service api {
 }
 
 type (
+    ProjectInviteCreateReq {
+        ProjectID int64 `json:"projectID,string"` //项目ID
+        AuthType int64 `json:"authType"` //权限：1管理、2读写、3只读
+        Areas []*ProjectInviteArea `json:"areas,optional"` //只读权限的区域范围
+    }
+    ProjectInviteArea {
+        AreaID int64 `json:"areaID,string"` //区域ID
+        IsAuthChildren int64 `json:"isAuthChildren,optional"` //是否包含下级区域，1是2否
+        AreaName string `json:"areaName,optional"` //区域名称（展示摘要）
+    }
+    ProjectInviteCreateResp {
+        InviteToken string `json:"inviteToken"` //邀请凭证
+        ExpiresAt int64 `json:"expiresAt"` //过期时间（毫秒）
+    }
+    ProjectInviteTokenReq {
+        InviteToken string `json:"inviteToken"` //邀请凭证
+    }
+    ProjectInviteAcceptReq {
+        InviteToken string `json:"inviteToken"` //邀请凭证
+    }
+    ProjectInviteAcceptResp {
+        ProjectID int64 `json:"projectID,string"` //加入的项目ID
+        ProjectName string `json:"projectName"` //项目名称
+    }
+    ProjectInviteCheckResp {
+        Valid bool `json:"valid"` //是否有效
+        ProjectID int64 `json:"projectID,string,optional"` //项目ID
+        ProjectName string `json:"projectName,optional"` //项目名称
+        SharerName string `json:"sharerName,optional"` //邀请人名称
+        AuthType int64 `json:"authType,optional"` //权限类型
+        Areas []*ProjectInviteArea `json:"areas,optional"` //只读区域范围
+        ExpiresAt int64 `json:"expiresAt,optional"` //过期时间（毫秒）
+    }
     DataUserGetListReq {
         Page      *PageInfo `json:"page,optional"`            // 分页信息
         AreaIDs   []int64   `json:"areaIDs,string"`           // 区域ID列表（必填）
@@ -339,3 +444,17 @@ type (
         PageResp
     }
 )
+
+// ProjectInviteUserSearchReq 项目邀请前的精准查找，项目取服务端校验后的真实归属。
+type ProjectInviteUserSearchReq {
+    ProjectID int64 `json:"projectID,string"` //目标项目ID
+    Account string `json:"account"` //精确匹配的手机号、账号或邮箱
+}
+
+// InviteUserCore 邀请所需最小用户资料，不返回联系方式或其他企业信息。
+type InviteUserCore {
+    UserID int64 `json:"userID,string"` //全局注册用户ID
+    UserName string `json:"userName"` //用户账号
+    NickName string `json:"nickName"` //用户昵称
+    Avatar string `json:"avatar"` //用户头像
+}

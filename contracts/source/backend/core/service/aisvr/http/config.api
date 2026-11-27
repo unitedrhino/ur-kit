@@ -10,7 +10,7 @@ info (
 // ---- 配置类型定义 ----
 
 type ConfigInfo {
-	ID         int64  `json:"id,optional"`         // 配置ID
+	ID         int64  `json:"id,optional,string"`         // 配置ID
 	tenantCode string `json:"tenantCode,optional"` // 租户编码
 	cfgType    string `json:"cfgType,optional"`    // 配置类型：llm/tts/asr/vad
 	name       string `json:"name,optional"`       // 配置名称
@@ -26,7 +26,7 @@ type ConfigInfo {
 
 type ConfigGetOneReq {
 	tenantCode string `json:"tenantCode,optional"` // 租户编码
-	ID         int64  `json:"id"`                  // 配置ID
+	ID         int64  `json:"id,string"`                  // 配置ID
 }
 
 type ConfigGetDefaultReq {
@@ -48,7 +48,7 @@ type ConfigGetListResp {
 
 type ConfigDeleteReq {
 	tenantCode string `json:"tenantCode,optional"` // 租户编码
-	ID         int64  `json:"id"`                  // 配置ID
+	ID         int64  `json:"id,string"`                  // 配置ID
 }
 
 type ConfigTestReq {

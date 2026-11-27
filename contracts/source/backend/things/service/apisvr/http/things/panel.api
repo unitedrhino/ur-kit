@@ -1,0 +1,245 @@
+// 文件说明：面板管理、三层绑定和运行解析 HTTP 合同，复杂值保持模型原始 JSON 类型。
+info(title: "设备面板管理" desc: "HTML面板资产与单设备宿主" author: "联犀" version: "v1")
+
+type (
+  PanelPage {
+    Page int64 `json:"page,optional"` // 页码，从 1 开始
+    Size int64 `json:"size,optional"` // 每页数量，最大 100
+  }
+  PanelListReq {
+    TargetType string `json:"targetType,optional"` // 选择绑定面板时与targetID成对传入，检查目标有效模型；管理列表省略
+    TargetID string `json:"targetID,optional"` // 当前设备真实ID、产品标识或品类ID，不接受客户端模型
+    Page *PanelPage `json:"page,optional"` // 分页信息
+    Name string `json:"name,optional"` // 名称模糊筛选
+    OwnerScope string `json:"ownerScope,optional"` // current/common，省略查询可见并集
+  }
+  PanelIDReq {
+    PanelID string `json:"panelID"` // 稳定面板资产 ID
+  }
+  PanelImportReq {
+    FilePath string `json:"filePath"` // 当前用户临时上传返回的 ZIP 路径
+    OwnerScope string `json:"ownerScope,optional"` // 兼容旧调用方；平台自动公共，其他企业自动当前企业
+    Name string `json:"name,optional"` // 非空时覆盖清单名称，同时以 desc 替换原备注；最长80字
+    Desc string `json:"desc,optional"` // name 非空时写入清单，允许空值清除备注；最长2000字
+  }
+  PanelUpdateReq {
+    PanelID string `json:"panelID"` // 原位更新的面板ID，保持全部绑定不变
+    ExpectedPackageHash string `json:"expectedPackageHash"` // 打开弹窗时的完整摘要；不匹配拒绝更新，需刷新确认
+    FilePath string `json:"filePath"` // 当前账号临时上传的ZIP路径；根目录必须有meta.json和index.html
+    Name string `json:"name,optional"` // 非空时替换清单名称及备注，最长80字
+    Desc string `json:"desc,optional"` // name非空时替换备注，允许清空，最长2000字
+  }
+  PanelTargetReq {
+    TargetType string `json:"targetType"` // device/product/category 目标层级
+    TargetID string `json:"targetID"` // 真实设备 ID、产品标识或品类 ID
+    Platform string `json:"platform,optional"` // 目标终端，默认 web
+    SdkVersion string `json:"sdkVersion,optional"` // 宿主 SDK 版本，默认 1.0.0
+  }
+  PanelBindingUpdateReq {
+    TargetType string `json:"targetType"` // 目标层级
+    TargetID string `json:"targetID"` // 目标真实标识
+    Mode string `json:"mode"` // inherit/panel/builtin 绑定模式
+    PanelID string `json:"panelID,optional"` // panel 模式的资产 ID
+    ExpectedRevision int64 `json:"expectedRevision"` // 读取时的配置版本，无记录为 0
+    AcknowledgeFallback bool `json:"acknowledgeFallback,optional"` // 是否确认继承对象降级
+    ImpactToken string `json:"impactToken,optional"` // 服务端上次返回的影响确认摘要
+  }
+  PanelBindingsListReq {
+    PanelID string `json:"panelID"` // 查询直接引用的资产 ID
+    TargetType string `json:"targetType,optional"` // 可选目标类型筛选
+    Page *PanelPage `json:"page,optional"` // 分页信息
+  }
+  PanelResolveReq {
+    ProductID string `json:"productID"` // 产品标识
+    DeviceName string `json:"deviceName,optional"` // 产品内设备名，省略只解析产品默认
+    Platform string `json:"platform"` // web/h5/appAndroid/appIos/mini
+    SdkVersion string `json:"sdkVersion"` // 宿主支持的 SDK 版本
+  }
+  PanelInfo {
+    Compatibility map[string]interface{} `json:"compatibility,optional"` // 指定绑定目标时返回status/issues/unavailableOptional；未指定不返回
+    CoverURL string `json:"coverURL,optional"` // 已鉴权的封面短期绝对URL；旧包无封面时省略
+    Id string `json:"id,optional"` // 资产字符串 ID
+    Name string `json:"name,optional"` // 面板名称
+    Desc string `json:"desc,optional"` // 作者说明
+    OwnerScope string `json:"ownerScope,optional"` // 资源归属
+    ContentVersion string `json:"contentVersion,optional"` // 作者内容版本
+    SdkVersion string `json:"sdkVersion,optional"` // SDK 合同版本
+    Platforms []string `json:"platforms,optional"` // 支持终端
+    Requirements []map[string]interface{} `json:"requirements,optional"` // 物模型能力合同
+    PackageHash string `json:"packageHash,optional"` // 规范化内容摘要
+    BindingCount int64 `json:"bindingCount,optional"` // 所有层直接引用数
+    CreatedTime int64 `json:"createdTime,optional"` // 创建毫秒时间
+  }
+  PanelListResp {
+    List []PanelInfo `json:"list,optional"` // 资产列表
+    Total int64 `json:"total,optional"` // 结果总数
+    Page int64 `json:"page,optional"` // 当前页码
+    PageSize int64 `json:"pageSize,optional"` // 当前页大小
+  }
+  PanelDetailResp {
+    Panel PanelInfo `json:"panel,optional"` // 资产元数据
+    Manifest map[string]interface{} `json:"manifest,optional"` // 包清单
+    BindingSummary map[string]int64 `json:"bindingSummary,optional"` // 直接引用分类计数
+    Preview map[string]interface{} `json:"preview,optional"` // 短期只读模拟预览入口
+  }
+  PanelImportResp {
+    PanelID string `json:"panelID,optional"` // 新建或复用的资产 ID
+    PackageHash string `json:"packageHash,optional"` // 规范化摘要
+    Manifest map[string]interface{} `json:"manifest,optional"` // 清单元数据
+    Reused bool `json:"reused,optional"` // 同内容是否复用
+  }
+  PanelExportResp {
+    DownloadURL string `json:"downloadURL,optional"` // 短期 ZIP 下载地址
+    FileName string `json:"fileName,optional"` // 建议下载文件名
+    ExpiresAt int64 `json:"expiresAt,optional"` // 授权到期毫秒时间
+    PackageHash string `json:"packageHash,optional"` // 规范化摘要
+  }
+  PanelBindingResp {
+    Binding map[string]interface{} `json:"binding,optional"` // 本层 mode/panelID/revision 配置
+    Resolved map[string]interface{} `json:"resolved,optional"` // 不含资源授权的继承结果
+    Compatibility map[string]interface{} `json:"compatibility,optional"` // 有效模型校验
+  }
+  PanelBindingUpdateResp {
+    Applied bool `json:"applied,optional"` // 是否已经写入
+    Revision int64 `json:"revision,optional"` // 配置当前版本
+    Reason string `json:"reason,optional"` // 待确认时 CONFIRMATION_REQUIRED
+    Resolved map[string]interface{} `json:"resolved,optional"` // 写入后的实际解析结果
+    Compatibility map[string]interface{} `json:"compatibility,optional"` // 模型校验摘要
+    Impact map[string]interface{} `json:"impact,optional"` // 下级影响计数及可见样本
+    ImpactToken string `json:"impactToken,optional"` // 二次确认令牌
+    ImpactExpiresAt int64 `json:"impactExpiresAt,optional"` // 确认令牌到期毫秒时间
+  }
+  PanelBindingsListResp {
+    List []map[string]interface{} `json:"list,optional"` // 可见直接引用
+    Total int64 `json:"total,optional"` // 可见引用总数
+    Page int64 `json:"page,optional"` // 页码
+    PageSize int64 `json:"pageSize,optional"` // 每页数量
+    HasHiddenBindings bool `json:"hasHiddenBindings,optional"` // 是否还有不可列出的引用
+  }
+  PanelResolveResp {
+    Mode string `json:"mode,optional"` // panel/builtin
+    Source map[string]interface{} `json:"source,optional"` // 实际命中目标
+    Reason string `json:"reason,optional"` // 正常或降级语义原因
+    Message string `json:"message,optional"` // 可展示说明
+    ProductID string `json:"productID,optional"` // 服务端确认产品
+    DeviceID string `json:"deviceID,optional"` // 服务端确认设备 ID
+    DeviceName string `json:"deviceName,optional"` // 产品内设备名
+    PanelID string `json:"panelID,optional"` // 可运行资产 ID
+    PackageHash string `json:"packageHash,optional"` // 资产规范化摘要
+    Manifest map[string]interface{} `json:"manifest,optional"` // 包清单
+    Compatibility map[string]interface{} `json:"compatibility,optional"` // 有效模型校验
+    Capabilities map[string]interface{} `json:"capabilities,optional"` // 宿主支持能力及原因
+    EntryURL string `json:"entryURL,optional"` // 限定资产资源入口
+    AssetExpiresAt int64 `json:"assetExpiresAt,optional"` // 资源授权到期毫秒时间
+    Download map[string]interface{} `json:"download,optional"` // App 完整包下载清单
+  }
+)
+
+@server(group: things/panel/info prefix: /api/v1/things/panel middleware: CheckTokenWare,InitCtxsWare defaultAuthType: "admin" defaultNeedAuth: "true")
+service api {
+  @doc(summary: "查询面板资产列表" description: "分页返回当前企业私有及公共可见资产。支持名称和归属筛选；引用数包含不可列出的直接引用，不泄露其他企业目标。" authType: "admin" group: "things/panel/info" resource: "things/panel/info" action: "view" recordLogMode: "1")
+  @handler panelInfoGetList
+  post /info/get-list (PanelListReq) returns (PanelListResp)
+}
+
+@server(group: things/panel/info prefix: /api/v1/things/panel middleware: CheckTokenWare,InitCtxsWare defaultAuthType: "admin" defaultNeedAuth: "true")
+service api {
+  @doc(summary: "查询面板详情与模拟预览入口" description: "读取不可变清单、内容摘要和引用计数，并签发五分钟只读资源入口供隔离模拟器加载。预览入口不授予设备控制权限。" authType: "admin" group: "things/panel/info" resource: "things/panel/info" action: "view" recordLogMode: "1")
+  @handler panelInfoGetOne
+  post /info/get-one (PanelIDReq) returns (PanelDetailResp)
+}
+
+@server(group: things/panel/info prefix: /api/v1/things/panel middleware: CheckTokenWare,InitCtxsWare defaultAuthType: "admin" defaultNeedAuth: "true")
+service api {
+  @doc(summary: "校验并导入不可变面板包" description: "只接收当前用户临时上传的ZIP，根目录必须有meta.json及index.html；不接受单HTML或仅有旧清单的包。校验路径、资源、大小及物模型合同并归一化。平台自动归为公共资产，其他企业归为当前企业，显式越权 common 仍拒绝。可用 name/desc 改写导入清单后重新计算摘要，同归属同内容复用；不自动绑定，失败不改变原资产或绑定。" authType: "admin" group: "things/panel/info" resource: "things/panel/info" action: "import" recordLogMode: "1")
+  @handler panelPackageImport
+  post /package/import (PanelImportReq) returns (PanelImportResp)
+}
+
+@server(group: things/panel/info prefix: /api/v1/things/panel middleware: CheckTokenWare,InitCtxsWare defaultAuthType: "admin" defaultNeedAuth: "true")
+service api {
+  @doc(summary: "导入新版本更新面板" description: "仅资产所属企业管理员或平台公共资产管理员可更新。使用 expectedPackageHash 校验并发，稳定 panelID 保留全部直接及继承绑定；包校验、上传或并发失败均保留原版本。已有任意引用时要求 requirements、platforms、sdkVersion 不变，避免影响不可见企业及继承设备；无引用可更换合同。相同内容返回 reused，其他资产已使用同摘要则拒绝，不自动合并身份。旧资源授权在原五分钟内仍读取原版本，新解析读取新版本。" authType: "admin" group: "things/panel/info" resource: "things/panel/info" action: "update" recordLogMode: "1")
+  @handler panelPackageUpdate
+  post /package/update (PanelUpdateReq) returns (PanelImportResp)
+}
+
+@server(group: things/panel/info prefix: /api/v1/things/panel middleware: CheckTokenWare,InitCtxsWare defaultAuthType: "admin" defaultNeedAuth: "true")
+service api {
+  @doc(summary: "导出可再次导入的面板 ZIP" description: "返回五分钟有效的ZIP下载地址、文件名和当前资产packageHash，根目录包含meta.json。存量资产在服务启动时统一迁移，保留ID及全部绑定；导出不执行旧格式转换，回导保持当前内容摘要。不含绑定、凭据或模拟状态。" authType: "admin" group: "things/panel/info" resource: "things/panel/info" action: "export" recordLogMode: "1")
+  @handler panelPackageExport
+  post /package/export (PanelIDReq) returns (PanelExportResp)
+}
+
+@server(group: things/panel/info prefix: /api/v1/things/panel middleware: CheckTokenWare,InitCtxsWare defaultAuthType: "admin" defaultNeedAuth: "true")
+service api {
+  @doc(summary: "删除没有直接引用的面板资产" description: "仅资产所属管理员可删除；任一直接引用均拒绝删除，包含当前用户不可列出的目标，不级联解绑。" authType: "admin" group: "things/panel/info" resource: "things/panel/info" action: "delete" recordLogMode: "1")
+  @handler panelInfoDelete
+  post /info/delete (PanelIDReq) returns (ShareEmpty)
+}
+
+@server(group: things/panel/binding prefix: /api/v1/things/panel middleware: CheckTokenWare,InitCtxsWare defaultAuthType: "admin" defaultNeedAuth: "true")
+service api {
+  @doc(summary: "读取目标本层配置和继承结果" description: "以真实设备ID、产品标识或品类ID校验管理权限，返回本层模式与乐观锁版本、继承来源和有效模型兼容摘要。无记录 revision=0。" authType: "admin" group: "things/panel/binding" resource: "things/panel/binding" action: "view" recordLogMode: "1")
+  @handler panelBindingGetOne
+  post /binding/get-one (PanelTargetReq) returns (PanelBindingResp)
+}
+
+@server(group: things/panel/binding prefix: /api/v1/things/panel middleware: CheckTokenWare,InitCtxsWare defaultAuthType: "admin" defaultNeedAuth: "true")
+service api {
+  @doc(summary: "版本校验后保存绑定并确认降级影响" description: "保存 inherit/panel/builtin，expectedRevision 必须匹配；panel 必须可见且满足有效模型。下级降级时返回 applied=false、impact 与短期 impactToken，用户明确确认后携原参数及令牌重试；期间模型或绑定变化使确认失效。" authType: "admin" group: "things/panel/binding" resource: "things/panel/binding" action: "update" recordLogMode: "1")
+  @handler panelBindingUpdate
+  post /binding/update (PanelBindingUpdateReq) returns (PanelBindingUpdateResp)
+}
+
+@server(group: things/panel/binding prefix: /api/v1/things/panel middleware: CheckTokenWare,InitCtxsWare defaultAuthType: "admin" defaultNeedAuth: "true")
+service api {
+  @doc(summary: "查询面板的有权直接引用" description: "分页列出有权限的直接绑定。hasHiddenBindings 表示其他范围仍有引用；删除检查计入所有引用，不泄露隐藏目标详情。" authType: "admin" group: "things/panel/binding" resource: "things/panel/binding" action: "view" recordLogMode: "1")
+  @handler panelBindingGetList
+  post /binding/get-list (PanelBindingsListReq) returns (PanelBindingsListResp)
+}
+
+@server(group: things/panel/info prefix: /api/v1/things/panel middleware: CheckTokenWare,InitCtxsWare defaultAuthType: "all" defaultNeedAuth: "true")
+service api {
+  @doc(summary: "按设备产品品类解析运行面板" description: "按设备数据权限依次解析设备、产品、品类及最近祖先。inherit 才继续；panel/builtin 停止，高层资产失效直接回系统默认并说明原因。Web/H5 返回限资产入口，App 附完整包校验清单；仅产品上下文不签发设备运行资源。" authType: "all" group: "things/panel/info" resource: "things/panel/info" action: "view" recordLogMode: "1")
+  @handler panelResolve
+  post /resolve (PanelResolveReq) returns (PanelResolveResp)
+}
+
+// 小程序整页H5登录交接，入口票据一次消费；不在URL中携带平台令牌。
+type (
+  PanelLaunchCreateReq {
+    ProductID string `json:"productID"` // 设备所属产品
+    DeviceName string `json:"deviceName"` // 当前真实设备名，不接受自定义跳转地址
+  }
+  PanelLaunchCreateResp {
+    Mode string `json:"mode"` // panel时返回票据；无可用H5面板时builtin
+    Reason string `json:"reason,optional"` // 无面板或不兼容原因
+    Ticket string `json:"ticket,optional"` // 45秒有效的一次性H5交接票据，不是平台token
+    ExpiresAt int64 `json:"expiresAt,optional"` // 票据到期毫秒时间
+  }
+  PanelLaunchExchangeReq {
+    Ticket string `json:"ticket"` // create返回的64位随机票据，仅可兑换一次
+  }
+  PanelLaunchExchangeResp {
+    Token string `json:"token"` // 原登录身份凭据；仅通过HTTPS响应交给第一方H5宿主，不写入URL
+    AppID string `json:"appID"` // 原应用身份，不能由兑换者改写
+    TenantCode string `json:"tenantCode"` // 原企业上下文
+    ProjectID string `json:"projectID"` // 原项目上下文
+    ProductID string `json:"productID"` // 固定面板目标
+    DeviceName string `json:"deviceName"` // 固定面板目标
+  }
+)
+
+@server(group: things/panel/info prefix: /api/v1/things/panel middleware: CheckTokenWare,InitCtxsWare defaultAuthType: "all" defaultNeedAuth: "false")
+service api {
+  @doc(summary: "为小程序创建整页H5面板入口" description: "按当前登录身份校验真实设备与H5面板绑定，复用已有resolve能力；无可用面板时builtin。有效入口生成45秒一次性票据，服务端短暂保存原登录上下文，禁止客户端指定目标URL或用户编号。票据不延长原令牌有效期、不增加业务权限。" authType: "all" isNeedAuth: "false" group: "things/panel/info" resource: "things/panel/info" action: "view" recordLogMode: "3")
+  @handler panelLaunchCreate
+  post /launch/create (PanelLaunchCreateReq) returns (PanelLaunchCreateResp)
+}
+
+@server(group: things/panel/info prefix: /api/v1/things/panel middleware: InitCtxsWare defaultAuthType: "public" defaultNeedAuth: "false")
+service api {
+  @doc(summary: "H5一次性兑换面板登录交接" description: "通过随机票据原子读取并删除原登录上下文；过期、伪造或重放均拒绝。只用于第一方H5宿主加载当前设备，后续平台接口继续校验原令牌和当前权限。不得记录票据、响应凭据或请求正文。" authType: "public" isNeedAuth: "false" group: "things/panel/info" resource: "things/panel/info" action: "view" recordLogMode: "3")
+  @handler panelLaunchExchange
+  post /launch/exchange (PanelLaunchExchangeReq) returns (PanelLaunchExchangeResp)
+}

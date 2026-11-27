@@ -22,7 +22,20 @@ type AvDeviceChannelConfig {
     PushAddr       string `json:"push_addr,optional"`      // RTMP 推流地址，与 owl config.push_addr 对齐
 }
 
+type AvChannelAccessSource {
+    ChannelID string `json:"channelID"` // 实际协议通道标识
+    Transport string `json:"transport"` // 接入协议
+    Status string `json:"status"` // 来源状态
+    VerifiedAt int64 `json:"verifiedAt"` // 后端真实出流验证时间，Unix 秒
+}
+
 type AvDeviceChannel {
+    LogicalChannelID string `json:"logicalChannelID,optional"` // 已确认的业务通道映射
+    PreferredAccessChannelID string `json:"preferredAccessChannelID,optional"` // 后续预览首选来源，不影响录像
+    Accesses []AvChannelAccessSource `json:"accesses,optional"` // 可选择的协议来源
+    VideoSource string `json:"videoSource,optional"` // ONVIF 视频源 Token
+    SubProfileToken string `json:"subProfileToken,optional"` // 同一通道的子码流 Profile
+    SubSourceURL string `json:"subSourceURL,optional"` // 子码流地址，不含凭据
     ChannelID    string                   `json:"channelID"`              // 通道 ID
     DeviceID     string                   `json:"deviceID"`               // 所属设备 ID
     ChannelName  string                   `json:"channelName"`            // 通道名称
@@ -39,6 +52,7 @@ type AvDeviceChannel {
     Status       string                   `json:"status"`                 // 在线状态
     LiveStatus   string                   `json:"liveStatus,optional"`    // 直播状态
     RecordStatus string                   `json:"recordStatus,optional"`  // 录像状态
+    PlaybackCacheStatus string `json:"playbackCacheStatus,optional"` // 历史流缓存状态 caching/stopped/unknown，与实时录像独立
     RecordMode   string                   `json:"recordMode,optional"`    // 录像模式：always（始终录像）/ai（AI 告警触发）/none（关闭）；历史兼容值 off 视同 none
     CreatedTime  int64                    `json:"createdTime"`            // 创建时间
 }
@@ -80,6 +94,9 @@ type AvDeviceChannelGetOneReq {
 }
 
 type AvDeviceChannelGetListReq {
+    WithRecordStatus bool `json:"withRecordStatus,optional"` // 按媒体节点实际状态查询实时录像与历史缓存，查询失败返回 unknown
+    ChannelIDs []string `json:"channelIDs,optional"` // 仅查询指定通道，仍受当前企业权限限制
+    IncludeAccess bool `json:"includeAccess,optional"` // 读取原始目录，默认返回业务通道
     PageInfo
     DeviceID    string `json:"deviceID,optional"`     // 按设备过滤
     ChannelName string `json:"channelName,optional"` // 按名称模糊查询

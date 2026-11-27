@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package protocolcheck;
+option go_package = "gitee.com/unitedrhino/things/share/rpcs/protocolcheck/pb;protocolcheck";
+
+// ProtocolCheck 由协议网关提供已保存配置的实际连通检查。
+service ProtocolCheck {
+  rpc Check(ProtocolCheckRequest) returns (ProtocolCheckResponse);
+}
+
+// ProtocolCheckRequest 指定已授权的配置范围和版本。
+message ProtocolCheckRequest {
+  string scope = 1; // 企业或项目范围。
+  int64 projectID = 2; // 项目编号，企业范围为零。
+  string protocolCode = 3; // 协议编码。
+  int64 configID = 4; // 配置实例编号，零为默认实例。
+  int64 revision = 5; // 待检查的已保存配置版本。
+  string grant = 6; // 由平台签发的一次性检查凭证。
+  string tenantCode = 7; // 已授权的企业。
+  int64 userID = 8; // 已授权用户。
+}
+
+// ProtocolCheckResponse 不包含设备明细或任何凭证。
+message ProtocolCheckResponse {
+  bool ok = 1; // 是否成功访问上游服务。
+  string message = 2; // 不包含上游原始敏感信息的结果说明。
+}

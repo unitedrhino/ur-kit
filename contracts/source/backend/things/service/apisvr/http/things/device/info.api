@@ -80,7 +80,7 @@ service api {
     post /delete (DeviceInfoDeleteReq) returns ()
     @doc(
         summary: "获取设备列表"
-        description: "查询设备列表，支持丰富的过滤条件：产品、设备名/别名、在线状态、区域、分组、标签、物模型属性值等。支持分页查询，可选择是否同时获取属性最新值、区域信息、分组信息、网关信息等。用于设备管理列表页展示。"
+        description: "查询设备列表，支持丰富的过滤条件：产品、设备名/别名、在线状态、区域、分组、标签、物模型属性值等。支持分页查询，可选择是否同时获取属性最新值、区域信息、项目基础信息、分组信息、网关信息等。用于设备管理列表页展示。"
         authType: "admin"
         group: "things/device/info"
         resource: "things/device/info"
@@ -91,7 +91,7 @@ service api {
     post /get-list (DeviceInfoGetListReq) returns (DeviceInfoGetListResp)
     @doc(
         summary: "获取设备详情"
-        description: "获取单个设备的完整信息，包括基本信息、在线状态、位置、标签、物模型别名、协议配置等。可选择同时获取属性最新值、配置信息（profile）、所属区域、所属分组、绑定的网关等关联信息。"
+        description: "获取单个设备的完整信息，包括基本信息、在线状态、位置、标签、物模型别名、协议配置等。可选择同时获取属性最新值、配置信息（profile）、所属区域、项目基础信息、所属分组、绑定的网关等关联信息。"
         authType: "admin"
         group: "things/device/info"
         resource: "things/device/info"
@@ -292,6 +292,13 @@ type (
         Signature string `json:"signature"`// 文件签名值
     }
 
+    ProjectBasicInfo {
+        ProjectID int64 `json:"projectID,string,optional"` //项目ID
+        ProjectName string `json:"projectName,optional"` //项目名称
+        AdminUserID int64 `json:"adminUserID,string,optional"` //项目负责人用户ID
+        Desc *string `json:"desc,optional"` //项目备注
+    }
+
     DeviceInfo  {
         ID    int64  `json:"id,string,optional,omitempty"`
         TenantCode string `json:"tenantCode,optional,omitempty"`
@@ -349,6 +356,7 @@ type (
         Distributor *IDPath `json:"distributor,optional,omitempty"`
         Gateway *DeviceInfo `json:"gateway,optional,omitempty"`//子设备绑定的网关信息,只读
         Area *AreaInfo `json:"area,optional,omitempty"` //区域信息,只读
+        Project *ProjectBasicInfo `json:"project,optional,omitempty"` //项目基础信息,只读
         Groups []*GroupCore `json:"groups,optional,omitempty"`//所在分组信息,只读
         GroupPurpose string `json:"groupPurpose,optional,omitempty"`//更新的时候使用,将设备该用途下的分组进行更新
         GroupIDs []int64 `json:"groupIDs,optional,string,omitempty"`//如果要更新分组,必须填写groupPurpose
@@ -460,6 +468,7 @@ type (
         WithOwner bool  `json:"withOwner,optional"`//同时获取拥有人的信息
         WithGateway bool  `json:"withGateway,optional"`//同时返回子设备绑定的网关信息
         WithArea bool `json:"withArea,optional"` //同时返回区域信息
+        WithProject bool `json:"withProject,optional"` //同时返回项目基础信息
         IsOnlyCore bool `json:"isOnlyCore,optional"` //只返回核心信息
     }
     DeviceInfoBatchUpdateReq  {
@@ -538,6 +547,7 @@ type (
         NetType int64 `json:"netType,optional,range=[0:10]"`                                           //通讯方式:1:其他,2:wi-fi,3:2G/3G/4G,4:5G,5:BLE,6:LoRaWAN,7:wifi+ble,8:有线网,9:4G+BLE
         NetTypes []int64 `json:"netTypes,optional"`                                           //通讯方式列表:支持按一个或多个网络类型过滤
         WithArea bool `json:"withArea,optional"` //同时返回区域信息
+        WithProject bool `json:"withProject,optional"` //同时返回项目基础信息
         IsOnlyCore bool `json:"isOnlyCore,optional"` //只返回核心信息
         Iccid          string   `json:"iccid,optional,omitempty"`                        //SIM卡卡号
         WithGroups []string  `json:"withGroups,optional"`

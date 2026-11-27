@@ -11,10 +11,10 @@ info (
 	type CloneInfo {
 		cloneGroupName string `json:"cloneGroupName,optional"` // 所属CloneGroup名称
 		thirdID        string `json:"thirdID,optional"`        // 第三方业务ID（用户个人分身=userID；设备分身=projectID）
-	ID            int64  `json:"id,optional"` // 分身ID
+	ID            int64  `json:"id,optional,string"` // 分身ID
 	tenantCode    string `json:"tenantCode,optional"` // 租户编码
-	agentID       int64  `json:"agentID"` // 关联Agent ID
-	cloneGroupID  int64  `json:"cloneGroupID,optional"` // 所属CloneGroup ID
+	agentID       int64  `json:"agentID,string"` // 关联Agent ID
+	cloneGroupID  int64  `json:"cloneGroupID,optional,string"` // 所属CloneGroup ID
 	code          string `json:"code,optional"` // 分身编码（全局唯一，可为空）
 	name          string `json:"name"` // 分身名称
 	desc          string `json:"desc,optional"` // 描述
@@ -29,8 +29,8 @@ info (
 		isGetAll     bool     `json:"isGetAll,optional"`     // 是否返回所有（管理员看全租户，默认 false=个人视图）
 	page         PageInfo `json:"page"` // 分页信息
 	tenantCode   string   `json:"tenantCode,optional"` // 租户编码过滤
-	agentID      int64    `json:"agentID,optional"` // 按Agent ID过滤
-	cloneGroupID int64    `json:"cloneGroupID,optional"` // 按CloneGroup ID过滤
+	agentID      int64    `json:"agentID,optional,string"` // 按Agent ID过滤
+	cloneGroupID int64    `json:"cloneGroupID,optional,string"` // 按CloneGroup ID过滤
 	name         string   `json:"name,optional"` // 名称模糊搜索
 	status       int64    `json:"status,optional"` // 状态过滤
 	code         string   `json:"code,optional"` // 按code精确查询
@@ -43,8 +43,8 @@ type CloneGetListResp {
 
 // ---- 记忆管理类型定义 ----
 type CloneMemoryInfo {
-	ID          int64   `json:"id"` // 记忆ID
-	cloneID     int64   `json:"cloneID"` // 分身ID
+	ID          int64   `json:"id,string"` // 记忆ID
+	cloneID     int64   `json:"cloneID,string"` // 分身ID
 	sessionID   string  `json:"sessionID,optional"` // 会话ID
 	memoryType  string  `json:"memoryType"` // 记忆类型 fact/preference/event/summary
 	content     string  `json:"content"` // 记忆内容
@@ -56,7 +56,7 @@ type CloneMemoryInfo {
 }
 
 type CloneMemorySearchReq {
-	cloneID    int64  `json:"cloneID"` // 分身ID
+	cloneID    int64  `json:"cloneID,string"` // 分身ID
 	query      string `json:"query"` // 搜索关键词
 	memoryType string `json:"memoryType,optional"` // 记忆类型过滤
 	topK       int64  `json:"topK,optional"` // 返回条数（默认10）
@@ -67,7 +67,7 @@ type CloneMemorySearchResp {
 }
 
 type CloneMemoryAddReq {
-	cloneID    int64   `json:"cloneID"` // 分身ID
+	cloneID    int64   `json:"cloneID,string"` // 分身ID
 	memoryType string  `json:"memoryType"` // 记忆类型
 	content    string  `json:"content"` // 记忆内容
 	keywords   string  `json:"keywords,optional"` // 关键词（JSON字符串）
@@ -75,8 +75,8 @@ type CloneMemoryAddReq {
 }
 
 type CloneMemoryDeleteReq {
-	cloneID  int64 `json:"cloneID"` // 分身ID
-	memoryID int64 `json:"memoryID"` // 记忆ID
+	cloneID  int64 `json:"cloneID,string"` // 分身ID
+	memoryID int64 `json:"memoryID,string"` // 记忆ID
 }
 
 // ---- 分身服务定义 ----
@@ -298,7 +298,7 @@ service ai {
 // ===== Clone 记忆管理 V2 类型定义 =====
 
 type MemoryRecordGetListReq {
-	cloneID     int64    `json:"cloneID"`         // 分身ID
+	cloneID     int64    `json:"cloneID,string"`         // 分身ID
 	page        PageInfo `json:"page"`            // 分页信息
 	query       string   `json:"query,optional"`  // 搜索关键词（摘要/内容模糊匹配）
 	memoryLevel string   `json:"memoryLevel,optional"` // 记忆层级 l1/l2/profile
@@ -310,7 +310,7 @@ type MemoryRecordGetListReq {
 
 type MemoryRecordInfo {
 	ID          int64  `json:"id,string"`            // 记忆ID
-	cloneID     int64  `json:"cloneID"`              // 分身ID（owner_id）
+	cloneID     int64  `json:"cloneID,string"`              // 分身ID（owner_id）
 	memoryLevel string `json:"memoryLevel"`          // 记忆层级
 	memoryKind  string `json:"memoryKind"`           // 记忆类别
 	sessionID   string `json:"sessionID,optional"`   // 来源会话ID
@@ -328,7 +328,7 @@ type MemoryRecordGetListResp {
 }
 
 type MemoryEntityGetListReq {
-	cloneID    int64    `json:"cloneID"`               // 分身ID
+	cloneID    int64    `json:"cloneID,string"`               // 分身ID
 	page       PageInfo `json:"page"`                  // 分页信息
 	entityType string   `json:"entityType,optional"`   // 实体类型过滤
 	entityKey  string   `json:"entityKey,optional"`    // 实体键过滤
@@ -349,7 +349,7 @@ type MemoryEntityGetListResp {
 }
 
 type MemoryTraceGetListReq {
-	cloneID  int64    `json:"cloneID"`          // 分身ID
+	cloneID  int64    `json:"cloneID,string"`          // 分身ID
 	page     PageInfo `json:"page"`             // 分页信息
 	query    string   `json:"query,optional"`   // 查询内容模糊搜索
 }
@@ -369,7 +369,7 @@ type MemoryTraceGetListResp {
 }
 
 type MemoryProfileGetOneReq {
-	cloneID int64 `json:"cloneID"` // 分身ID
+	cloneID int64 `json:"cloneID,string"` // 分身ID
 }
 
 type MemoryProfileInfo {
@@ -380,7 +380,7 @@ type MemoryProfileInfo {
 }
 
 type MemoryDreamRunReq {
-	cloneID     int64  `json:"cloneID"`               // 分身ID
+	cloneID     int64  `json:"cloneID,string"`               // 分身ID
 	triggerType string `json:"triggerType,optional"`   // 触发类型 manual/repair
 }
 
@@ -393,7 +393,7 @@ type MemoryDreamRunResp {
 }
 
 type MemoryDreamRunGetListReq {
-	cloneID  int64    `json:"cloneID"`             // 分身ID
+	cloneID  int64    `json:"cloneID,string"`             // 分身ID
 	page     PageInfo `json:"page"`                // 分页信息
 	status   string   `json:"status,optional"`     // 状态过滤 running/success/skipped/failed
 }
@@ -416,7 +416,7 @@ type MemoryDreamRunGetListResp {
 }
 
 type MemoryArchiveGetListReq {
-	cloneID       int64    `json:"cloneID"`               // 分身ID
+	cloneID       int64    `json:"cloneID,string"`               // 分身ID
 	page          PageInfo `json:"page"`                  // 分页信息
 	archiveReason string   `json:"archiveReason,optional"` // 归档原因过滤
 }
@@ -437,8 +437,8 @@ type MemoryArchiveGetListResp {
 // ---- 快照类型定义 ----
 
 type CloneSnapshotInfo {
-	ID          int64  `json:"id,optional"`          // 快照ID
-	cloneID     int64  `json:"cloneID"`              // 分身ID
+	ID          int64  `json:"id,optional,string"`          // 快照ID
+	cloneID     int64  `json:"cloneID,string"`              // 分身ID
 	checksum    string `json:"checksum,optional"`    // 校验和
 	description string `json:"description,optional"` // 快照描述
 	sizeBytes   int64  `json:"sizeBytes,optional"`   // 快照大小（字节）
@@ -449,30 +449,30 @@ type CloneSnapshotInfo {
 }
 
 type CloneSnapshotCreateReq {
-	cloneID     int64  `json:"cloneID"`              // 分身ID
+	cloneID     int64  `json:"cloneID,string"`              // 分身ID
 	description string `json:"description,optional"` // 快照描述
 	isAuto      int64  `json:"isAuto,optional"`      // 是否自动创建 1-是 2-否
 }
 
 type CloneSnapshotCreateResp {
-	ID       int64  `json:"id"`       // 快照ID
+	ID       int64  `json:"id,string"`       // 快照ID
 	Checksum string `json:"checksum"` // 校验和
 }
 
 type CloneSnapshotRestoreReq {
-	snapshotID int64 `json:"snapshotID"` // 快照ID
+	snapshotID int64 `json:"snapshotID,string"` // 快照ID
 }
 
 type CloneSnapshotDeleteReq {
-	snapshotID int64 `json:"snapshotID"` // 快照ID
+	snapshotID int64 `json:"snapshotID,string"` // 快照ID
 }
 
 type CloneSnapshotGetOneReq {
-	snapshotID int64 `json:"snapshotID"` // 快照ID
+	snapshotID int64 `json:"snapshotID,string"` // 快照ID
 }
 
 type CloneSnapshotGetListReq {
-	cloneID int64     `json:"cloneID"`       // 分身ID
+	cloneID int64     `json:"cloneID,string"`       // 分身ID
 	page    PageInfo  `json:"page"`          // 分页信息
 }
 

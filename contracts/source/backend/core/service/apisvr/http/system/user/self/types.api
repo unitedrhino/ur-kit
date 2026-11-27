@@ -51,8 +51,9 @@ type (
 		Password    string `json:"password,optional"` //密码
 		OldPassword string `json:"oldPassword,optional"` //pwd方式需要填写 如果原来没有设置过密码可以不填 输入原密码修改密码(sha256格式并需要输入图像验证码)
 	}
+	// UserBindAccountReq 保留既有账号绑定请求类型，避免重新生成代码时收窄兼容白名单。
 	UserBindAccountReq {
-		Type    string `json:"type,options=phone|email|wxOpen|wxIn|wxMiniP|dingApp"` //验证方式:phone手机号注册 wxOpen 微信开放平台登录 wxIn 微信内 wxMiniP 微信小程序
+		Type    string `json:"type,options=phone|email|wxOpen|wxIn|wxMiniP|dingApp|huawei"` //验证方式:phone手机号注册 wxOpen 微信开放平台登录 wxIn 微信内 wxMiniP 微信小程序 huawei 华为账号
 		Account string `json:"account,optional"` //手机号注册时填写手机号 email填写邮箱
 		Code    string `json:"code,optional"` //验证码    微信登录填code 账号密码登录时填写密码
 		CodeID  string `json:"codeID,optional"` //验证码编号 微信登录填state
@@ -64,7 +65,7 @@ type (
 	UserCaptchaReq {
 		Account string `json:"account,optional"` //短信验证时填写手机号,邮箱验证时填写邮箱
 		Type    string `json:"type,options=phone|image|email"` //验证方式:短信验证,图片验证码
-		Use     string `json:"use,options=login|register|changePwd|forgetPwd|bindAccount"` //用途
+		Use     string `json:"use,options=login|register|changePwd|forgetPwd|bindAccount|accountSecurityOld|accountSecurityNew"` //用途
 		Code    string `json:"code,optional"` //验证码    微信邮箱验证登录填code
 		CodeID  string `json:"codeID,optional"` //验证码编号 微信邮箱验证登录填state
 	}
@@ -72,6 +73,38 @@ type (
 		CodeID string `json:"codeID"` //验证码编号
 		Url    string `json:"url,optional"` //图片验证码url
 		Expire int64  `json:"expire"` //过期时间
+	}
+	UserSecurityPrepareReq {
+		Operation string `json:"operation,options=link|replace"`
+		Type string `json:"type,options=wxOpen|huawei|apple|google|phone|email"`
+		Account string `json:"account,optional"`
+		Code string `json:"code,optional"`
+		CodeID string `json:"codeID,optional"`
+		OldType string `json:"oldType,optional"`
+		OldCode string `json:"oldCode,optional"`
+		OldCodeID string `json:"oldCodeID,optional"`
+		SecondType string `json:"secondType,optional"`
+		SecondCode string `json:"secondCode,optional"`
+		SecondCodeID string `json:"secondCodeID,optional"`
+	}
+	UserSecurityOldPhoneReq {
+		Code string `json:"code"` // 原手机号短信验证码
+		CodeID string `json:"codeID"` // 原手机号验证码编号
+	}
+	UserSecurityOldPhoneResp {
+		ProofID string `json:"proofID"` // 短效验证凭证
+		ExpiresAt int64 `json:"expiresAt"` // 凭证失效时间，Unix 秒
+	}
+	UserSecurityPrepareResp {
+		RequestID string `json:"requestID"`
+		MaskedAccount string `json:"maskedAccount"`
+		ExpiresAt int64 `json:"expiresAt"`
+		MaskedTarget string `json:"maskedTarget"`
+		MergeRequired bool `json:"mergeRequired"`
+		MergeHasAssets bool `json:"mergeHasAssets"`
+	}
+	UserSecurityConfirmReq {
+		RequestID string `json:"requestID"`
 	}
 	UserThirdAuthStartReq {
 		Provider string `json:"provider,options=huawei|google|github|apple"`
@@ -226,3 +259,91 @@ type (
 		IsEnabled int64  `json:"isEnabled"` //是否启用 1:启用 2:禁用
 	}
 )
+
+// 小程序扫码登录，手机票据与电脑查询凭证严格分离。
+type (
+ UserWxMiniQrStartReq {}
+ UserWxMiniQrPollReq {
+  Ticket string `json:"ticket"` // 二维码票据。
+  PollToken string `json:"pollToken"` // 仅电脑持有的查询凭证。
+  Action string `json:"action,options=status|exchange|cancel"` // 查询、兑换或取消。
+ }
+ UserWxMiniQrApproveReq {
+  Ticket string `json:"ticket"` // 小程序启动参数中的扫码票据。
+  Action string `json:"action,options=claim|confirm|reject"` // 领取、确认或拒绝。
+ }
+ UserWxMiniQrResp {
+  Ticket string `json:"ticket,optional"` // 创建时返回扫码票据。
+  PollToken string `json:"pollToken,optional"` // 创建时仅向电脑返回查询凭证。
+  UrlLink string `json:"urlLink,optional"` // 小程序确认页的微信 URL Link。
+  Status string `json:"status"` // 当前扫码状态。
+  ExpiresAt int64 `json:"expiresAt,optional"` // 过期毫秒时间戳。
+  AppName string `json:"appName,optional"` // 目标应用名称。
+  Login *UserLoginResp `json:"login,optional"` // 仅电脑兑换成功后返回。
+ }
+)
+
+// ThirdBindingInfo 为本人设置页提供第三方绑定状态，不返回完整第三方身份或密钥。
+type ThirdBindingInfo {
+ ID string `json:"id,optional"` // 已绑定关系标识；未绑定时为空。
+ Provider string `json:"provider"` // 授权渠道。
+ ThirdAppID string `json:"thirdAppID"` // 第三方应用标识。
+ AppName string `json:"appName,optional"` // 来源应用名称。
+ AccountHint string `json:"accountHint,optional"` // 脱敏第三方身份。
+ Bound bool `json:"bound"` // 是否已经绑定。
+ CanAuthorize bool `json:"canAuthorize"` // 当前配置是否允许重新授权。
+ CreatedTime int64 `json:"createdTime,string,optional"` // 绑定时间，毫秒。
+}
+type ThirdBindingListResp { List []*ThirdBindingInfo `json:"list"` }
+type ThirdBindingStartReq {
+ ID string `json:"id,optional"` // 换绑的本人关系标识；新绑定时不传。
+ Provider string `json:"provider,optional"` // 新绑定使用当前应用已配置渠道。
+}
+type ThirdBindingIDReq { ID string `json:"id"` }
+type ThirdBindingStateReq { State string `json:"state"` }
+type ThirdBindingCompleteReq {
+ State string `json:"state"`
+ Code string `json:"code"` // 第三方一次性授权码。
+}
+type ThirdBindingApproveReq {
+ State string `json:"state"`
+ Action string `json:"action,options=confirm|reject"`
+ Code string `json:"code,optional"` // 确认时提供当前微信授权码。
+}
+type ThirdBindingResp {
+ State string `json:"state,optional"` // 一次性授权会话。
+ Status string `json:"status"`
+ Provider string `json:"provider,optional"`
+ AuthURL string `json:"authUrl,optional"`
+ UrlLink string `json:"urlLink,optional"`
+ ExpiresAt int64 `json:"expiresAt,string,optional"`
+ AccountName string `json:"accountName,optional"` // 接收绑定的联犀账号昵称。
+ AppName string `json:"appName,optional"`
+}
+
+// 账号绑定第二版独立契约，不更改在架应用使用的第一版类型。
+type UserSecurityV2PrepareReq {
+    Operation string `json:"operation,optional,options=link|replace"`
+    Type string `json:"type,optional,options=wxOpen|huawei|apple|google|phone|email"`
+    Account string `json:"account,optional"`
+    Code string `json:"code,optional"`
+    CodeID string `json:"codeID,optional"`
+    OldType string `json:"oldType,optional"`
+    OldCode string `json:"oldCode,optional"`
+    OldCodeID string `json:"oldCodeID,optional"`
+    RequestID string `json:"requestID,optional"`
+    RecoveryToken string `json:"recoveryToken,optional"`
+}
+type UserSecurityV2PrepareResp {
+    RequestID string `json:"requestID"`
+    RecoveryToken string `json:"recoveryToken"`
+    Status string `json:"status"`
+    MaskedTarget string `json:"maskedTarget"`
+    ExpiresAt int64 `json:"expiresAt"`
+    VerificationMethods []string `json:"verificationMethods"`
+    MaskedEmail string `json:"maskedEmail"`
+}
+type UserSecurityV2TicketReq {
+    RequestID string `json:"requestID"`
+    RecoveryToken string `json:"recoveryToken"`
+}

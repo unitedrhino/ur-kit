@@ -14,7 +14,7 @@ type (
         Iccid        string    `json:"iccid"`                 // SIM 卡号
         Imsi         string    `json:"imsi,optional"`         // SIM 识别码
         StatusID     string    `json:"statusID,optional"`     // 卡状态描述
-        StatusShowID int64     `json:"statusShowID,optional"` // 卡状态显示值
+        StatusShowID int64     `json:"statusShowID,optional,string"` // 卡状态显示值
         Months       []float64 `json:"months,optional"`       // 1~12 月流量（MB），下标 0 对应 1 月
     }
 

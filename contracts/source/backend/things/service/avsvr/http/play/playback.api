@@ -12,12 +12,14 @@ info(
 import "../common.api"
 
 type AvPlaybackStartReq {
+    Protocol string `json:"protocol,optional"` // 浏览器协议，未传时默认 ws_flv；rtsp 保留原编码
     ChannelID string `json:"channelID"` // 通道 ID（GB28181 通道）
     StartTime int64  `json:"startTime"` // 回放开始时间（秒级 UNIX 时间戳）
     EndTime   int64  `json:"endTime"`   // 回放结束时间（秒级 UNIX 时间戳）
 }
 
 type AvPlaybackControlReq {
+    PlaybackID string `json:"playbackID,optional"` // 指定当前页面的回放会话，并按当前企业及通道校验归属
     ChannelID string  `json:"channelID"`        // 通道 ID
     Action    string  `json:"action"`           // 控制动作：pause/resume/seek/scale
     SeekTime  int64   `json:"seekTime,optional"` // 拖动目标位置（秒偏移，action=seek 时使用）
@@ -27,6 +29,7 @@ type AvPlaybackControlReq {
 
 type AvPlaybackStopReq {
     ChannelID string `json:"channelID"` // 通道 ID
+    PlaybackID string `json:"playbackID,optional"` // 只停止指定观看会话；旧客户端仅在通道回放唯一时允许省略
 }
 
 type AvDownloadStartReq {
@@ -40,11 +43,18 @@ type AvDownloadProgressReq {
     ChannelID string `json:"channelID"` // 通道 ID
     StartTime int64  `json:"startTime"` // 下载开始时间（秒级 UNIX 时间戳，与 download/start 一致）
     EndTime   int64  `json:"endTime"`   // 下载结束时间（秒级 UNIX 时间戳，与 download/start 一致）
+    StreamID string `json:"streamID,optional"` // 本次下载返回的流标识，旧客户端可不传
+    StartedAt int64 `json:"startedAt,optional"` // 本次下载返回的服务器启动时间，秒级 UNIX 时间戳
+}
+
+type AvDownloadStartResp {
+    StreamID string `json:"streamID"` // 本次下载流标识，用于定位该任务生成的录像文件
+    StartedAt int64 `json:"startedAt"` // 本次启动的服务器时间，秒级 UNIX 时间戳，用于排除历史文件
 }
 
 type AvDownloadProgressResp {
-    Progress float64 `json:"progress"` // 下载进度（0~1）
-    Finished bool    `json:"finished"` // 是否已完成
+    Progress float64 `json:"progress"` // 下载进度（0~1），成品入库前最多 0.99
+    Finished bool    `json:"finished"` // 本次完整文件是否已生成入库
 }
 
 @server(
@@ -97,7 +107,7 @@ service av-api {
         recordLogMode: "1"
     )
     @handler AvDownloadStart
-    post /api/v1/av/playback/download/start (AvDownloadStartReq) returns (EmptyResp)
+    post /api/v1/av/playback/download/start (AvDownloadStartReq) returns (AvDownloadStartResp)
 
     @doc(
         summary: "查询录像下载进度"

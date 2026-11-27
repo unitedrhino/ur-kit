@@ -17,13 +17,13 @@ type(
         Sort int64 `json:"sort,optional"`//排序方式：0 从小到大, 1 从大到小
     }
     CommonResp{
-        ID int64 `json:"id,optional"`         // id
+        ID int64 `json:"id,optional,string"`         // id
     }
     IDList{
         IDs []int64 `json:"ids"`
     }
     WithID{
-        ID int64 `json:"id,optional"`         // id
+        ID int64 `json:"id,optional,string"`         // id
     }
     WithIDStr{
         ID int64 `json:"id,string,optional"`         // id
@@ -32,7 +32,7 @@ type(
         Code string `json:"code,optional"`
     }
     WithIDOrCode{
-        ID int64 `json:"id,optional"`         // id
+        ID int64 `json:"id,optional,string"`         // id
         Code string `json:"code,optional"`
     }
     WithGroupCode{

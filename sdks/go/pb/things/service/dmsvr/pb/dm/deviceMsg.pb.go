@@ -2044,6 +2044,7 @@ type PropertyLogGetListReq struct {
 	Order         int64  `protobuf:"varint,11,opt,name=order,proto3" json:"order,omitempty"`            //时间排序 1:aes(默认,从久到近排序) 2:desc(时间从近到久排序)
 	PartitionBy   string `protobuf:"bytes,13,opt,name=partitionBy,proto3" json:"partitionBy,omitempty"` //切分数据,可以填写deviceName
 	NoFirstTs     bool   `protobuf:"varint,22,opt,name=noFirstTs,proto3" json:"noFirstTs,omitempty"`    //时间戳填充不填充最早的值,聚合模式使用
+	SkipTotal     bool   `protobuf:"varint,24,opt,name=skipTotal,proto3" json:"skipTotal,omitempty"`    // 批量历史查询仅返回各组明细，允许省略总数查询。
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2228,6 +2229,13 @@ func (x *PropertyLogGetListReq) GetPartitionBy() string {
 func (x *PropertyLogGetListReq) GetNoFirstTs() bool {
 	if x != nil {
 		return x.NoFirstTs
+	}
+	return false
+}
+
+func (x *PropertyLogGetListReq) GetSkipTotal() bool {
+	if x != nil {
+		return x.SkipTotal
 	}
 	return false
 }
@@ -3844,7 +3852,7 @@ const file_deviceMsg_proto_rawDesc = "" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"E\n" +
 	"\x0fPropertyAggCore\x12\x16\n" +
 	"\x06dataID\x18\x01 \x01(\tR\x06dataID\x12\x1a\n" +
-	"\bargFuncs\x18\x02 \x03(\tR\bargFuncs\"\xb8\x06\n" +
+	"\bargFuncs\x18\x02 \x03(\tR\bargFuncs\"\xd6\x06\n" +
 	"\x15PropertyLogGetListReq\x12 \n" +
 	"\x04page\x18\x01 \x01(\v2\f.dm.PageInfoR\x04page\x12\x1e\n" +
 	"\n" +
@@ -3874,7 +3882,8 @@ const file_deviceMsg_proto_rawDesc = "" +
 	" \x01(\tR\x04fill\x12\x14\n" +
 	"\x05order\x18\v \x01(\x03R\x05order\x12 \n" +
 	"\vpartitionBy\x18\r \x01(\tR\vpartitionBy\x12\x1c\n" +
-	"\tnoFirstTs\x18\x16 \x01(\bR\tnoFirstTs\x1aK\n" +
+	"\tnoFirstTs\x18\x16 \x01(\bR\tnoFirstTs\x12\x1c\n" +
+	"\tskipTotal\x18\x18 \x01(\bR\tskipTotal\x1aK\n" +
 	"\x10BelongGroupEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12!\n" +
 	"\x05value\x18\x02 \x01(\v2\v.dm.IDsInfoR\x05value:\x028\x01\"\xa5\x04\n" +

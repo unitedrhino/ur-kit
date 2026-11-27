@@ -10,17 +10,17 @@ info (
 // ---- clone任务类型定义 ----
 
 type CloneTaskInfo {
-	ID                 int64  `json:"id,optional"` // 任务ID
+	ID                 int64  `json:"id,optional,string"` // 任务ID
 	tenantCode         string `json:"tenantCode,optional"` // 租户编码
 	cloneGroupID       int64  `json:"cloneGroupID,string"` // 所属CloneGroup ID
 	cloneID            int64  `json:"cloneID,string"` // 绑定的Clone ID
-	agentID            int64  `json:"agentID,optional"` // 冗余:Clone的Agent ID
+	agentID            int64  `json:"agentID,optional,string"` // 冗余:Clone的Agent ID
 	name               string `json:"name"` // 任务名称
 	desc               string `json:"desc,optional"` // 任务描述
 	taskType           string `json:"taskType"` // 任务类型 ai_run/tool_run
 	prompt             string `json:"prompt,optional"` // AI运行的提示词
 	sessionID          string `json:"sessionID,optional"` // 专用会话ID
-	toolID             int64  `json:"toolID,optional"` // AiTool.ID
+	toolID             int64  `json:"toolID,optional,string"` // AiTool.ID
 	toolCodeSnapshot   string `json:"toolCodeSnapshot,optional"` // 快照:工具编码
 	toolVersionSnapshot int64 `json:"toolVersionSnapshot,optional"` // 快照:工具版本
 	toolManifestSnapshot string `json:"toolManifestSnapshot,optional"` // 快照:manifest.json
@@ -56,7 +56,7 @@ type CloneTaskCreateReq {
 	desc               string `json:"desc,optional"` // 任务描述
 	taskType           string `json:"taskType"` // 任务类型 ai_run/tool_run
 	prompt             string `json:"prompt,optional"` // AI运行的提示词(ai_run时必填)
-	toolID             int64  `json:"toolID,optional"` // AiTool ID(tool_run时必填)
+	toolID             int64  `json:"toolID,optional,string"` // AiTool ID(tool_run时必填)
 	toolInputs         string `json:"toolInputs,optional"` // 工具输入JSON(tool_run时选填)
 	triggerType        string `json:"triggerType,optional"` // 触发类型 schedule/subscribe_message，默认schedule
 	subscribeTopic     string `json:"subscribeTopic,optional"` // 订阅消息触发时选择的主题编码
@@ -95,8 +95,8 @@ type CloneTaskUpdateReq {
 type CloneTaskGetListReq {
 	page         PageInfo `json:"page"` // 分页信息
 	cloneGroupID int64    `json:"cloneGroupID,string,optional"` // 按CloneGroup过滤，字符串传输避免精度损失
-	cloneID      int64    `json:"cloneID,optional"` // 按Clone过滤
-	agentID      int64    `json:"agentID,optional"` // 按Agent过滤
+	cloneID      int64    `json:"cloneID,optional,string"` // 按Clone过滤
+	agentID      int64    `json:"agentID,optional,string"` // 按Agent过滤
 	taskType     string   `json:"taskType,optional"` // 按任务类型过滤
 	enabled      int64    `json:"enabled,optional"` // 按启用状态过滤
 	triggerType  string   `json:"triggerType,optional"` // 按触发类型过滤
@@ -117,8 +117,8 @@ type CloneTaskRunFile {
 }
 
 type CloneTaskRunInfo {
-	ID          int64  `json:"id,optional"` // 执行记录ID
-	taskID      int64  `json:"taskID,optional"` // 关联任务ID
+	ID          int64  `json:"id,optional,string"` // 执行记录ID
+	taskID      int64  `json:"taskID,optional,string"` // 关联任务ID
 	runID       string `json:"runID,optional"` // 运行标识UUID
 	triggerType string `json:"triggerType,optional"` // 触发类型 schedule/manual/subscribe_message
 	status      string `json:"status,optional"` // 执行状态 running/success/failed
@@ -130,7 +130,7 @@ type CloneTaskRunInfo {
 	errorMsg    string `json:"errorMsg,optional"` // 错误信息
 	logs        string `json:"logs,optional"` // 执行日志
 	sessionID   string `json:"sessionID,optional"` // 使用的会话ID
-	toolID      int64  `json:"toolID,optional"` // 关联工具ID
+	toolID      int64  `json:"toolID,optional,string"` // 关联工具ID
 	createdTime int64  `json:"createdTime,optional"` // 创建时间
 }
 

@@ -20,6 +20,7 @@ import "things/rule.api" //规则引擎相关功能接口
 import "things/ai.api"
 import "things/ruleEngine/aiTask.api"
 import "things/scene.api"
+import "things/nfc.api"
 import "things/alarm/info.api"
 import "things/alarm/ai.api"
 import "things/alarm/capability.api"
@@ -31,3 +32,5 @@ import "things/area.api" //区域管理（从syssvr迁移）
 import "things/project.api" //项目管理（从syssvr迁移）
 import "things/data.api" //数据权限管理（从syssvr迁移）
 import "things/config.api" //物联网全局配置
+
+import "things/panel.api" // HTML设备面板资产与三层绑定

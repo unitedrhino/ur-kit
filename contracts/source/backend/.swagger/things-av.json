@@ -1,8 +1,338 @@
 {
   "components": {
     "schemas": {
+      "AvAccessChannelMapReq": {
+        "properties": {
+          "channelID": {
+            "description": " 业务通道；与来源相同为新增通道，空为取消映射",
+            "type": "string"
+          },
+          "deviceID": {
+            "description": " 业务主设备",
+            "type": "string"
+          },
+          "sourceChannelID": {
+            "description": " 国标来源通道",
+            "type": "string"
+          }
+        },
+        "required": [
+          "deviceID",
+          "sourceChannelID"
+        ],
+        "title": "AvAccessChannelMapReq",
+        "type": "object"
+      },
+      "AvAccessCreateReq": {
+        "properties": {
+          "app": {
+            "description": " RTMP 应用",
+            "type": "string"
+          },
+          "channelCodes": {
+            "description": " 本次确认保留的预生成编码",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "config": {
+            "$ref": "#/components/schemas/AvDeviceChannelConfig"
+          },
+          "configVersion": {
+            "description": " 提交时必须仍为同一生效版本",
+            "type": "string"
+          },
+          "deviceID": {
+            "description": " 已分配的国标编码",
+            "type": "string"
+          },
+          "deviceName": {
+            "description": " 设备名称",
+            "type": "string"
+          },
+          "deviceType": {
+            "description": " 国标设备类型",
+            "type": "string"
+          },
+          "groupID": {
+            "description": " 所属分组，空表示未分组",
+            "type": "string"
+          },
+          "password": {
+            "description": " SIP/RTSP 访问密码",
+            "type": "string"
+          },
+          "realm": {
+            "description": " SIP 域",
+            "type": "string"
+          },
+          "sipTransport": {
+            "description": " 设备端 SIP 信令 UDP/TCP",
+            "type": "string"
+          },
+          "stream": {
+            "description": " RTMP 流标识",
+            "type": "string"
+          },
+          "streamMode": {
+            "description": " 国标媒体传输 0/1/2",
+            "type": "string"
+          },
+          "targetDeviceID": {
+            "description": " 为已有 ONVIF 业务设备追加国标接入",
+            "type": "string"
+          },
+          "transport": {
+            "description": " GB28181/RTSP/RTMP，ONVIF 使用专用导入接口",
+            "type": "string"
+          },
+          "username": {
+            "description": " RTSP 访问账号",
+            "type": "string"
+          }
+        },
+        "required": [
+          "deviceName",
+          "transport"
+        ],
+        "title": "AvAccessCreateReq",
+        "type": "object"
+      },
+      "AvAccessCreateResp": {
+        "properties": {
+          "channelCodes": {
+            "description": " 国标预生成编码",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "channels": {
+            "description": " 实际创建的流通道",
+            "items": {
+              "$ref": "#/components/schemas/AvDeviceChannel"
+            },
+            "type": "array"
+          },
+          "device": {
+            "$ref": "#/components/schemas/AvDeviceInfo"
+          }
+        },
+        "required": [
+          "device",
+          "channels",
+          "channelCodes"
+        ],
+        "title": "AvAccessCreateResp",
+        "type": "object"
+      },
+      "AvAccessLinkReq": {
+        "properties": {
+          "accessDeviceID": {
+            "description": " 已有国标接入",
+            "type": "string"
+          },
+          "deviceID": {
+            "description": " 原 ONVIF 主设备",
+            "type": "string"
+          },
+          "unlink": {
+            "description": " 解除关系，保留两边档案及历史录像",
+            "format": "boolean",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "deviceID",
+          "accessDeviceID"
+        ],
+        "title": "AvAccessLinkReq",
+        "type": "object"
+      },
+      "AvAccessPasswordGenerateResp": {
+        "properties": {
+          "password": {
+            "description": " 本次随机生成的设备 SIP 注册密码，仅在确认建档时保存",
+            "type": "string"
+          }
+        },
+        "required": [
+          "password"
+        ],
+        "title": "AvAccessPasswordGenerateResp",
+        "type": "object"
+      },
+      "AvAccessPreferenceReq": {
+        "properties": {
+          "channelID": {
+            "description": " 业务通道",
+            "type": "string"
+          },
+          "sourceChannelID": {
+            "description": " 已验证来源，空恢复原通道",
+            "type": "string"
+          }
+        },
+        "required": [
+          "channelID"
+        ],
+        "title": "AvAccessPreferenceReq",
+        "type": "object"
+      },
+      "AvAccessPrepareReq": {
+        "properties": {
+          "channelCount": {
+            "description": " 预生成数量，0 表示不预生成，最大 256",
+            "format": "int64",
+            "type": "integer"
+          },
+          "channelType": {
+            "description": " 131 或 132，默认 132",
+            "type": "string"
+          },
+          "configVersion": {
+            "description": " 新前端确认的运行配置版本，旧请求仍做服务端检查",
+            "type": "string"
+          },
+          "deviceID": {
+            "description": " 管理员指定的国标设备编码",
+            "type": "string"
+          },
+          "deviceType": {
+            "description": " ipc/nvr/dvr/encoder/decoder/alarm/other",
+            "type": "string"
+          }
+        },
+        "required": [
+          "deviceType"
+        ],
+        "title": "AvAccessPrepareReq",
+        "type": "object"
+      },
+      "AvAccessPrepareResp": {
+        "properties": {
+          "channelCodes": {
+            "description": " 所属设备的预生成编码，不计入实际通道",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "configVersion": {
+            "description": " 编号预留时的生效版本",
+            "type": "string"
+          },
+          "deviceID": {
+            "description": " 服务端已保留的 20 位编码",
+            "type": "string"
+          },
+          "realm": {
+            "description": " 平台 SIP 域",
+            "type": "string"
+          },
+          "serverAddress": {
+            "description": " SIP 服务地址",
+            "type": "string"
+          },
+          "serverID": {
+            "description": " 平台 SIP ID",
+            "type": "string"
+          },
+          "serverPort": {
+            "description": " SIP 服务端口",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "deviceID",
+          "channelCodes",
+          "serverID",
+          "serverAddress",
+          "serverPort",
+          "realm"
+        ],
+        "title": "AvAccessPrepareResp",
+        "type": "object"
+      },
+      "AvChannelAccessSource": {
+        "properties": {
+          "channelID": {
+            "description": " 实际协议通道标识",
+            "type": "string"
+          },
+          "status": {
+            "description": " 来源状态",
+            "type": "string"
+          },
+          "transport": {
+            "description": " 接入协议",
+            "type": "string"
+          },
+          "verifiedAt": {
+            "description": " 后端真实出流验证时间，Unix 秒",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "channelID",
+          "transport",
+          "status",
+          "verifiedAt"
+        ],
+        "title": "AvChannelAccessSource",
+        "type": "object"
+      },
+      "AvDeviceAccessState": {
+        "properties": {
+          "catalogError": {
+            "description": " 同步失败代码",
+            "type": "string"
+          },
+          "catalogSynced": {
+            "description": " 国标目录完成状态",
+            "format": "boolean",
+            "type": "boolean"
+          },
+          "deviceID": {
+            "description": " 协议接入标识",
+            "type": "string"
+          },
+          "status": {
+            "description": " 独立连接状态",
+            "type": "string"
+          },
+          "streamNum": {
+            "description": " 协议上报通道数",
+            "format": "int64",
+            "type": "integer"
+          },
+          "transport": {
+            "description": " 接入协议",
+            "type": "string"
+          }
+        },
+        "required": [
+          "deviceID",
+          "transport",
+          "status",
+          "catalogSynced",
+          "streamNum"
+        ],
+        "title": "AvDeviceAccessState",
+        "type": "object"
+      },
       "AvDeviceChannel": {
         "properties": {
+          "accesses": {
+            "description": " 可选择的协议来源",
+            "items": {
+              "$ref": "#/components/schemas/AvChannelAccessSource"
+            },
+            "type": "array"
+          },
           "app": {
             "description": " 应用名（RTMP/RTSP）",
             "type": "string"
@@ -50,6 +380,18 @@
             "description": " 直播状态",
             "type": "string"
           },
+          "logicalChannelID": {
+            "description": " 已确认的业务通道映射",
+            "type": "string"
+          },
+          "playbackCacheStatus": {
+            "description": " 历史流缓存状态 caching/stopped/unknown，与实时录像独立",
+            "type": "string"
+          },
+          "preferredAccessChannelID": {
+            "description": " 后续预览首选来源，不影响录像",
+            "type": "string"
+          },
           "profileToken": {
             "description": " ONVIF 媒体 Profile Token",
             "type": "string"
@@ -76,6 +418,18 @@
           },
           "stream": {
             "description": " 流 ID（RTMP/RTSP）",
+            "type": "string"
+          },
+          "subProfileToken": {
+            "description": " 同一通道的子码流 Profile",
+            "type": "string"
+          },
+          "subSourceURL": {
+            "description": " 子码流地址，不含凭据",
+            "type": "string"
+          },
+          "videoSource": {
+            "description": " ONVIF 视频源 Token",
             "type": "string"
           }
         },
@@ -201,6 +555,13 @@
       },
       "AvDeviceChannelGetListReq": {
         "properties": {
+          "channelIDs": {
+            "description": " 仅查询指定通道，仍受当前企业权限限制",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
           "channelName": {
             "description": " 按名称模糊查询",
             "type": "string"
@@ -212,6 +573,11 @@
           "deviceID": {
             "description": " 按设备过滤",
             "type": "string"
+          },
+          "includeAccess": {
+            "description": " 读取原始目录，默认返回业务通道",
+            "format": "boolean",
+            "type": "boolean"
           },
           "orders": {
             "description": " 排序字段，如 \"created_time desc\"",
@@ -233,6 +599,11 @@
           "status": {
             "description": " 按状态过滤",
             "type": "string"
+          },
+          "withRecordStatus": {
+            "description": " 按媒体节点实际状态查询实时录像与历史缓存，查询失败返回 unknown",
+            "format": "boolean",
+            "type": "boolean"
           }
         },
         "title": "AvDeviceChannelGetListReq",
@@ -359,6 +730,22 @@
       },
       "AvDeviceInfo": {
         "properties": {
+          "accesses": {
+            "description": " 各协议独立状态，不含凭据",
+            "items": {
+              "$ref": "#/components/schemas/AvDeviceAccessState"
+            },
+            "type": "array"
+          },
+          "catalogError": {
+            "description": " 目录结果代码：channelConflict/syncFailed/incomplete/noChannels，空表示无错误",
+            "type": "string"
+          },
+          "catalogSynced": {
+            "description": " 是否已完成国标目录同步，区分零通道和待同步",
+            "format": "boolean",
+            "type": "boolean"
+          },
           "createdTime": {
             "description": " 创建时间",
             "format": "int64",
@@ -372,6 +759,10 @@
             "description": " 设备名称",
             "type": "string"
           },
+          "deviceType": {
+            "description": " 设备类型，与接入形态联动",
+            "type": "string"
+          },
           "expireTime": {
             "description": " 注册过期时间",
             "format": "int64",
@@ -381,12 +772,47 @@
             "description": " 固件版本",
             "type": "string"
           },
+          "gb28181Charset": {
+            "description": " 最近一条有效 XML 消息的字符编码",
+            "type": "string"
+          },
+          "gb28181Realm": {
+            "description": " 国标域，详情在设备未单独配置时返回当前平台域",
+            "type": "string"
+          },
+          "gb28181SipID": {
+            "description": " 国标设备 SIP ID，详情兼容旧记录的设备 ID",
+            "type": "string"
+          },
+          "gb28181Version": {
+            "description": " 设备 REGISTER 的 X-GB-Ver 原值，空表示未声明",
+            "type": "string"
+          },
+          "groupID": {
+            "description": " 所属分组",
+            "type": "string"
+          },
+          "heartbeatCount": {
+            "description": " BasicParam 上报的最大心跳超时次数，0 表示未上报",
+            "format": "int64",
+            "type": "integer"
+          },
+          "heartbeatInterval": {
+            "description": " BasicParam 上报的心跳周期（秒），0 表示未上报",
+            "format": "int64",
+            "type": "integer"
+          },
           "ip": {
             "description": " 设备 IP",
             "type": "string"
           },
           "lastConnectTime": {
             "description": " 最后上线时间",
+            "format": "int64",
+            "type": "integer"
+          },
+          "lastKeepaliveTime": {
+            "description": " 最近一次真实心跳时间（Unix 秒），注册不计为心跳",
             "format": "int64",
             "type": "integer"
           },
@@ -398,6 +824,10 @@
             "description": " 型号",
             "type": "string"
           },
+          "parentDeviceID": {
+            "description": " 附加接入所属的业务设备",
+            "type": "string"
+          },
           "port": {
             "description": " 设备端口",
             "format": "int64",
@@ -407,8 +837,24 @@
             "description": " RTMP 推流鉴权密钥",
             "type": "string"
           },
+          "registerExpires": {
+            "description": " 设备请求的注册有效期（秒），与平台登记到期时间区分",
+            "format": "int64",
+            "type": "integer"
+          },
+          "reservedChannelCodes": {
+            "description": " 已预生成但不计入实际通道的编码",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
           "serialNumber": {
             "description": " ONVIF 设备序列号",
+            "type": "string"
+          },
+          "sipTransport": {
+            "description": " 设备端信令传输方式",
             "type": "string"
           },
           "status": {
@@ -524,6 +970,11 @@
           "deviceName": {
             "description": " 按名称模糊查询",
             "type": "string"
+          },
+          "includeAccess": {
+            "description": " 管理原始接入档案，默认聚合业务设备",
+            "format": "boolean",
+            "type": "boolean"
           },
           "orders": {
             "description": " 排序字段，如 \"created_time desc\"",
@@ -757,6 +1208,153 @@
         "title": "AvDeviceIotBindUnbindReq",
         "type": "object"
       },
+      "AvDeviceSetting": {
+        "properties": {
+          "identifier": {
+            "description": " 服务端生成的控制标识，写入时重新核对设备能力",
+            "type": "string"
+          },
+          "kind": {
+            "description": " 控件种类：number、select、command",
+            "type": "string"
+          },
+          "max": {
+            "description": " 数值上限，只有 number 控件使用",
+            "format": "double",
+            "type": "number"
+          },
+          "min": {
+            "description": " 数值下限，只有 number 控件使用",
+            "format": "double",
+            "type": "number"
+          },
+          "name": {
+            "description": " 标准字段名称或设备返回的厂商命令名",
+            "type": "string"
+          },
+          "options": {
+            "description": " 设备实际返回的枚举选项",
+            "items": {
+              "$ref": "#/components/schemas/AvDeviceSettingOption"
+            },
+            "type": "array"
+          },
+          "readOnly": {
+            "description": " 当前模式下是否只读",
+            "format": "boolean",
+            "type": "boolean"
+          },
+          "requiresReboot": {
+            "description": " 设备声明修改后需重启生效；本接口不会重启设备",
+            "format": "boolean",
+            "type": "boolean"
+          },
+          "source": {
+            "description": " 控制来源：imaging、videoSource、preset",
+            "type": "string"
+          },
+          "value": {
+            "description": " 当前读取值；命令不虚构开关状态",
+            "type": "string"
+          }
+        },
+        "required": [
+          "identifier",
+          "name",
+          "source",
+          "kind",
+          "value",
+          "min",
+          "max",
+          "options",
+          "readOnly",
+          "requiresReboot"
+        ],
+        "title": "AvDeviceSetting",
+        "type": "object"
+      },
+      "AvDeviceSettingOption": {
+        "properties": {
+          "name": {
+            "description": " 选项名称或角度，前端按已知语义本地化",
+            "type": "string"
+          },
+          "value": {
+            "description": " 设备声明的原始可选值",
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "name"
+        ],
+        "title": "AvDeviceSettingOption",
+        "type": "object"
+      },
+      "AvDeviceSettingsReq": {
+        "properties": {
+          "channelID": {
+            "description": " 当前企业已接入的通道 ID，不接受设备地址或凭据",
+            "type": "string"
+          }
+        },
+        "required": [
+          "channelID"
+        ],
+        "title": "AvDeviceSettingsReq",
+        "type": "object"
+      },
+      "AvDeviceSettingsResp": {
+        "properties": {
+          "controls": {
+            "description": " 实际查询到且可识别的协议控制项，不包含普通云台预置位",
+            "items": {
+              "$ref": "#/components/schemas/AvDeviceSetting"
+            },
+            "type": "array"
+          },
+          "iotDeviceName": {
+            "description": " 已绑定物联网设备标识，供既有物模型接口使用",
+            "type": "string"
+          },
+          "productID": {
+            "description": " 已绑定的物联网产品 ID，空表示没有绑定",
+            "type": "string"
+          },
+          "queryError": {
+            "description": " 协议能力读取失败的明确提示，不以空能力冒充查询成功",
+            "type": "string"
+          }
+        },
+        "required": [
+          "controls"
+        ],
+        "title": "AvDeviceSettingsResp",
+        "type": "object"
+      },
+      "AvDeviceSettingsUpdateReq": {
+        "properties": {
+          "channelID": {
+            "description": " 当前企业的目标通道",
+            "type": "string"
+          },
+          "identifier": {
+            "description": " 读取接口返回的控制标识",
+            "type": "string"
+          },
+          "value": {
+            "description": " 请求写入的数值、枚举值或命令执行标记",
+            "type": "string"
+          }
+        },
+        "required": [
+          "channelID",
+          "identifier",
+          "value"
+        ],
+        "title": "AvDeviceSettingsUpdateReq",
+        "type": "object"
+      },
       "AvDownloadProgressReq": {
         "properties": {
           "channelID": {
@@ -772,6 +1370,15 @@
             "description": " 下载开始时间（秒级 UNIX 时间戳，与 download/start 一致）",
             "format": "int64",
             "type": "integer"
+          },
+          "startedAt": {
+            "description": " 本次下载返回的服务器启动时间，秒级 UNIX 时间戳",
+            "format": "int64",
+            "type": "integer"
+          },
+          "streamID": {
+            "description": " 本次下载返回的流标识，旧客户端可不传",
+            "type": "string"
           }
         },
         "required": [
@@ -785,12 +1392,12 @@
       "AvDownloadProgressResp": {
         "properties": {
           "finished": {
-            "description": " 是否已完成",
+            "description": " 本次完整文件是否已生成入库",
             "format": "boolean",
             "type": "boolean"
           },
           "progress": {
-            "description": " 下载进度（0~1）",
+            "description": " 下载进度（0~1），成品入库前最多 0.99",
             "format": "double",
             "type": "number"
           }
@@ -830,6 +1437,25 @@
           "endTime"
         ],
         "title": "AvDownloadStartReq",
+        "type": "object"
+      },
+      "AvDownloadStartResp": {
+        "properties": {
+          "startedAt": {
+            "description": " 本次启动的服务器时间，秒级 UNIX 时间戳，用于排除历史文件",
+            "format": "int64",
+            "type": "integer"
+          },
+          "streamID": {
+            "description": " 本次下载流标识，用于定位该任务生成的录像文件",
+            "type": "string"
+          }
+        },
+        "required": [
+          "streamID",
+          "startedAt"
+        ],
+        "title": "AvDownloadStartResp",
         "type": "object"
       },
       "AvEvent": {
@@ -1453,6 +2079,10 @@
             "description": " 设备 IP",
             "type": "string"
           },
+          "mac": {
+            "description": " 真实网卡 MAC，未返回或多网卡无法确定时为空，不以 UUID 代替",
+            "type": "string"
+          },
           "manufacturer": {
             "description": " 厂商",
             "type": "string"
@@ -1468,6 +2098,10 @@
           },
           "serialNumber": {
             "description": " 序列号",
+            "type": "string"
+          },
+          "serviceAddress": {
+            "description": " WS-Discovery 返回的完整 HTTP/HTTPS 服务地址",
             "type": "string"
           }
         },
@@ -1515,6 +2149,15 @@
             "description": " 设备名称，为空时按探测信息生成",
             "type": "string"
           },
+          "groupByVideoSource": {
+            "description": " 新表单按视频源建通道；旧客户端默认保持 Profile 导入语义",
+            "format": "boolean",
+            "type": "boolean"
+          },
+          "groupID": {
+            "description": " 所属分组",
+            "type": "string"
+          },
           "ip": {
             "description": " 设备 IP",
             "type": "string"
@@ -1529,11 +2172,20 @@
             "type": "integer"
           },
           "profileTokens": {
-            "description": " 用户选中的 Profile Token",
+            "description": " 用户选中的 Profile Token，按视频源导入时每源依次为主、子码流，最多两个",
             "items": {
               "type": "string"
             },
             "type": "array"
+          },
+          "rejectExisting": {
+            "description": " 新表单拒绝重复设备，不覆盖原有配置",
+            "format": "boolean",
+            "type": "boolean"
+          },
+          "serviceAddress": {
+            "description": " 保留发现返回的协议、端口及路径",
+            "type": "string"
           },
           "username": {
             "description": " 用户名",
@@ -1649,6 +2301,10 @@
             "description": " 设备端口",
             "format": "int64",
             "type": "integer"
+          },
+          "serviceAddress": {
+            "description": " 已知服务地址，需与 IP 和管理端口一致",
+            "type": "string"
           },
           "username": {
             "description": " 用户名",
@@ -1767,10 +2423,235 @@
         "title": "AvOnvifPtzControlReq",
         "type": "object"
       },
+      "AvOnvifRecordCapabilitiesResp": {
+        "properties": {
+          "recording": {
+            "description": " 是否提供 Recording Control 服务",
+            "format": "boolean",
+            "type": "boolean"
+          },
+          "replay": {
+            "description": " 是否提供 Replay Control 服务",
+            "format": "boolean",
+            "type": "boolean"
+          },
+          "search": {
+            "description": " 是否提供 Recording Search 服务",
+            "format": "boolean",
+            "type": "boolean"
+          },
+          "supported": {
+            "description": " 是否具备标准录像检索与回放服务",
+            "format": "boolean",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "supported",
+          "recording",
+          "search",
+          "replay"
+        ],
+        "title": "AvOnvifRecordCapabilitiesResp",
+        "type": "object"
+      },
+      "AvOnvifRecordDeviceReq": {
+        "properties": {
+          "deviceID": {
+            "description": " 设备 ID，后端按当前企业校验归属",
+            "type": "string"
+          }
+        },
+        "required": [
+          "deviceID"
+        ],
+        "title": "AvOnvifRecordDeviceReq",
+        "type": "object"
+      },
+      "AvOnvifRecordItem": {
+        "properties": {
+          "channelID": {
+            "description": " 平台通道 ID",
+            "type": "string"
+          },
+          "endTime": {
+            "description": " 片段结束秒",
+            "format": "int64",
+            "type": "integer"
+          },
+          "name": {
+            "description": " 录像描述",
+            "type": "string"
+          },
+          "recordingToken": {
+            "description": " 设备提供的真实录像源标识",
+            "type": "string"
+          },
+          "startTime": {
+            "description": " 设备事件确认存在的片段起始秒",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "channelID",
+          "recordingToken",
+          "name",
+          "startTime",
+          "endTime"
+        ],
+        "title": "AvOnvifRecordItem",
+        "type": "object"
+      },
+      "AvOnvifRecordListReq": {
+        "properties": {
+          "channelID": {
+            "description": " 已导入的 ONVIF 通道 ID",
+            "type": "string"
+          },
+          "endTime": {
+            "description": " 结束 Unix 秒",
+            "format": "int64",
+            "type": "integer"
+          },
+          "startTime": {
+            "description": " 起始 Unix 秒，查询跨度不超过一天",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "channelID",
+          "startTime",
+          "endTime"
+        ],
+        "title": "AvOnvifRecordListReq",
+        "type": "object"
+      },
+      "AvOnvifRecordListResp": {
+        "properties": {
+          "list": {
+            "description": " 实际存在的录像片段，空结果不代表设备不支持",
+            "items": {
+              "$ref": "#/components/schemas/AvOnvifRecordItem"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "list"
+        ],
+        "title": "AvOnvifRecordListResp",
+        "type": "object"
+      },
+      "AvOnvifReplayControlReq": {
+        "properties": {
+          "action": {
+            "description": " pause/resume/seek/scale",
+            "type": "string"
+          },
+          "scale": {
+            "description": " 0.25–4 倍速，设备可以拒绝不支持的值",
+            "format": "double",
+            "type": "number"
+          },
+          "seekTime": {
+            "description": " 相对片段起点的秒偏移",
+            "format": "int64",
+            "type": "integer"
+          },
+          "sessionID": {
+            "description": " 仅可操作当前企业的会话",
+            "type": "string"
+          }
+        },
+        "required": [
+          "sessionID",
+          "action"
+        ],
+        "title": "AvOnvifReplayControlReq",
+        "type": "object"
+      },
+      "AvOnvifReplayStartReq": {
+        "properties": {
+          "channelID": {
+            "description": " 已导入的 ONVIF 通道 ID",
+            "type": "string"
+          },
+          "endTime": {
+            "description": " 结束 Unix 秒",
+            "format": "int64",
+            "type": "integer"
+          },
+          "recordingToken": {
+            "description": " 查询返回的真实录像源标识",
+            "type": "string"
+          },
+          "startTime": {
+            "description": " 起始 Unix 秒，查询跨度不超过一天",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "recordingToken"
+        ],
+        "title": "AvOnvifReplayStartReq",
+        "type": "object"
+      },
+      "AvOnvifReplayStartResp": {
+        "properties": {
+          "app": {
+            "description": " 应用名",
+            "type": "string"
+          },
+          "items": {
+            "description": " 播放地址列表（通常一条）",
+            "items": {
+              "$ref": "#/components/schemas/AvStreamLiveAddr"
+            },
+            "type": "array"
+          },
+          "playbackID": {
+            "description": " 国标历史回放的独立观看会话，避免与 ONVIF 的 sessionID 判断混用",
+            "type": "string"
+          },
+          "sessionID": {
+            "description": " 本次独立回放会话，用于精确控制与停止",
+            "type": "string"
+          },
+          "stream": {
+            "description": " 流 ID",
+            "type": "string"
+          }
+        },
+        "required": [
+          "sessionID"
+        ],
+        "title": "AvOnvifReplayStartResp",
+        "type": "object"
+      },
+      "AvOnvifReplayStopReq": {
+        "properties": {
+          "sessionID": {
+            "description": " 幂等停止本次录像回放，不影响实时预览",
+            "type": "string"
+          }
+        },
+        "required": [
+          "sessionID"
+        ],
+        "title": "AvOnvifReplayStopReq",
+        "type": "object"
+      },
       "AvPlayLiveKeepaliveReq": {
         "properties": {
           "channelID": {
             "description": " 通道 ID",
+            "type": "string"
+          },
+          "sessionID": {
+            "description": " 指定时只续租本次会话；省略保持旧版最新会话续租",
             "type": "string"
           },
           "streamID": {
@@ -1787,12 +2668,20 @@
       },
       "AvPlayLiveStartReq": {
         "properties": {
+          "accessChannelID": {
+            "description": " 显式选择已关联的接入来源，空值沿用原通道",
+            "type": "string"
+          },
           "channelID": {
             "description": " 通道 ID",
             "type": "string"
           },
           "protocol": {
             "description": " 期望协议，默认 webrtc",
+            "type": "string"
+          },
+          "streamType": {
+            "description": " ONVIF 编码选择，空值兼容主码流；sub 仅使用通道已保存的子码流",
             "type": "string"
           }
         },
@@ -1806,6 +2695,10 @@
         "properties": {
           "channelID": {
             "description": " 通道 ID",
+            "type": "string"
+          },
+          "sessionID": {
+            "description": " 指定时只停止本次会话；省略保持旧版源级停止",
             "type": "string"
           },
           "streamID": {
@@ -1861,6 +2754,29 @@
         "title": "AvPlayLiveStreamListResp",
         "type": "object"
       },
+      "AvPlayResolveReq": {
+        "properties": {
+          "channelID": {
+            "description": " 业务通道，允许已关联的固定接入来源",
+            "type": "string"
+          },
+          "protocol": {
+            "description": " 目标播放协议",
+            "type": "string"
+          },
+          "sessionID": {
+            "description": " 当前观看会话，必须属于当前企业和通道",
+            "type": "string"
+          }
+        },
+        "required": [
+          "sessionID",
+          "channelID",
+          "protocol"
+        ],
+        "title": "AvPlayResolveReq",
+        "type": "object"
+      },
       "AvPlayStreamInfo": {
         "properties": {
           "app": {
@@ -1873,6 +2789,14 @@
               "$ref": "#/components/schemas/AvStreamLiveAddr"
             },
             "type": "array"
+          },
+          "playbackID": {
+            "description": " 国标历史回放的独立观看会话，避免与 ONVIF 的 sessionID 判断混用",
+            "type": "string"
+          },
+          "sessionID": {
+            "description": " 本次直播会话；新客户端用于精确停止和保活，旧响应字段不变",
+            "type": "string"
           },
           "stream": {
             "description": " 流 ID",
@@ -1899,6 +2823,10 @@
           },
           "channelID": {
             "description": " 通道 ID",
+            "type": "string"
+          },
+          "playbackID": {
+            "description": " 指定当前页面的回放会话，并按当前企业及通道校验归属",
             "type": "string"
           },
           "scale": {
@@ -1930,6 +2858,10 @@
             "format": "int64",
             "type": "integer"
           },
+          "protocol": {
+            "description": " 浏览器协议，未传时默认 ws_flv；rtsp 保留原编码",
+            "type": "string"
+          },
           "startTime": {
             "description": " 回放开始时间（秒级 UNIX 时间戳）",
             "format": "int64",
@@ -1948,6 +2880,10 @@
         "properties": {
           "channelID": {
             "description": " 通道 ID",
+            "type": "string"
+          },
+          "playbackID": {
+            "description": " 只停止指定观看会话；旧客户端仅在通道回放唯一时允许省略",
             "type": "string"
           }
         },
@@ -1996,8 +2932,7 @@
           },
           "cruiseID": {
             "description": " 巡航组号",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "enable": {
             "description": " 启用/停止",
@@ -2021,8 +2956,7 @@
           },
           "presetID": {
             "description": " 预置位编号",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "presetName": {
             "description": " 预置位名称",
@@ -2374,6 +3308,28 @@
         "title": "AvRecording",
         "type": "object"
       },
+      "AvSipAdminResp": {
+        "properties": {
+          "active": {
+            "$ref": "#/components/schemas/AvSipConnectionResp"
+          },
+          "draft": {
+            "$ref": "#/components/schemas/AvSipRevision"
+          },
+          "gbDeviceCount": {
+            "description": " 全平台受影响国标设备数",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "active",
+          "draft",
+          "gbDeviceCount"
+        ],
+        "title": "AvSipAdminResp",
+        "type": "object"
+      },
       "AvSipConfig": {
         "properties": {
           "alarmSubscribeCycle": {
@@ -2480,6 +3436,192 @@
         "title": "AvSipConfigSaveReq",
         "type": "object"
       },
+      "AvSipConnection": {
+        "properties": {
+          "domain": {
+            "description": " 后端派生的SIP域",
+            "type": "string"
+          },
+          "port": {
+            "description": " 同号映射的SIP端口",
+            "format": "int64",
+            "type": "integer"
+          },
+          "serverIP": {
+            "description": " 设备可达地址",
+            "type": "string"
+          },
+          "sipID": {
+            "description": " 平台20位编号",
+            "type": "string"
+          }
+        },
+        "required": [
+          "sipID",
+          "domain",
+          "serverIP",
+          "port"
+        ],
+        "title": "AvSipConnection",
+        "type": "object"
+      },
+      "AvSipConnectionResp": {
+        "properties": {
+          "configVersion": {
+            "description": " 生效版本，十进制字符串",
+            "type": "string"
+          },
+          "connection": {
+            "$ref": "#/components/schemas/AvSipConnection"
+          },
+          "hasPendingChange": {
+            "description": " 是否存在草稿",
+            "format": "boolean",
+            "type": "boolean"
+          },
+          "ready": {
+            "description": " 当前进程真实监听是否就绪",
+            "format": "boolean",
+            "type": "boolean"
+          },
+          "status": {
+            "description": " notConfigured/starting/ready/failed",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ready",
+          "status",
+          "configVersion",
+          "connection",
+          "hasPendingChange"
+        ],
+        "title": "AvSipConnectionResp",
+        "type": "object"
+      },
+      "AvSipDraftDiscardReq": {
+        "properties": {
+          "version": {
+            "description": " 精确放弃未应用版本",
+            "type": "string"
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "title": "AvSipDraftDiscardReq",
+        "type": "object"
+      },
+      "AvSipDraftSaveReq": {
+        "properties": {
+          "connection": {
+            "$ref": "#/components/schemas/AvSipConnection"
+          },
+          "expectedActiveVersion": {
+            "description": " 必须匹配生效版本",
+            "type": "string"
+          },
+          "expectedDraftVersion": {
+            "description": " 无草稿为0",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expectedActiveVersion",
+          "expectedDraftVersion",
+          "connection"
+        ],
+        "title": "AvSipDraftSaveReq",
+        "type": "object"
+      },
+      "AvSipHistoryReq": {
+        "properties": {
+          "page": {
+            "description": " 页码，从1开始",
+            "format": "int64",
+            "type": "integer"
+          },
+          "size": {
+            "description": " 每页数量，1至100",
+            "format": "int64",
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "page",
+          "size"
+        ],
+        "title": "AvSipHistoryReq",
+        "type": "object"
+      },
+      "AvSipHistoryResp": {
+        "properties": {
+          "list": {
+            "description": " 不含凭据的版本记录",
+            "items": {
+              "$ref": "#/components/schemas/AvSipRevision"
+            },
+            "type": "array"
+          },
+          "total": {
+            "description": " 总数",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "list",
+          "total"
+        ],
+        "title": "AvSipHistoryResp",
+        "type": "object"
+      },
+      "AvSipRevision": {
+        "properties": {
+          "appliedTime": {
+            "description": " Unix秒，未应用为0",
+            "format": "int64",
+            "type": "integer"
+          },
+          "baseVersion": {
+            "description": " 草稿基线",
+            "type": "string"
+          },
+          "connection": {
+            "$ref": "#/components/schemas/AvSipConnection"
+          },
+          "createdTime": {
+            "description": " Unix秒",
+            "format": "int64",
+            "type": "integer"
+          },
+          "failureReason": {
+            "description": " 脱敏错误",
+            "type": "string"
+          },
+          "status": {
+            "description": " saved/applying/applied/failed/discarded/superseded",
+            "type": "string"
+          },
+          "version": {
+            "description": " 不丢失精度的版本号",
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "baseVersion",
+          "status",
+          "connection",
+          "createdTime",
+          "appliedTime",
+          "failureReason"
+        ],
+        "title": "AvSipRevision",
+        "type": "object"
+      },
       "AvSnapReq": {
         "properties": {
           "channelID": {
@@ -2553,10 +3695,63 @@
         "title": "AvStreamLiveAddr",
         "type": "object"
       },
+      "AvTalkCapabilityReq": {
+        "properties": {
+          "channelID": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "channelID"
+        ],
+        "title": "AvTalkCapabilityReq",
+        "type": "object"
+      },
+      "AvTalkCapabilityResp": {
+        "properties": {
+          "codec": {
+            "description": " 已协商的音频编码",
+            "type": "string"
+          },
+          "reason": {
+            "description": " 稳定原因编码，供页面翻译",
+            "type": "string"
+          },
+          "supported": {
+            "format": "boolean",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "supported"
+        ],
+        "title": "AvTalkCapabilityResp",
+        "type": "object"
+      },
+      "AvTalkKeepaliveReq": {
+        "properties": {
+          "channelID": {
+            "type": "string"
+          },
+          "sessionID": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "channelID",
+          "sessionID"
+        ],
+        "title": "AvTalkKeepaliveReq",
+        "type": "object"
+      },
       "AvTalkStartReq": {
         "properties": {
           "channelID": {
             "description": " 通道 ID",
+            "type": "string"
+          },
+          "offerSDP": {
+            "description": " 浏览器音频 SDP；未传时保留旧国标启停合同",
             "type": "string"
           }
         },
@@ -2566,10 +3761,47 @@
         "title": "AvTalkStartReq",
         "type": "object"
       },
+      "AvTalkStartResp": {
+        "properties": {
+          "answerSDP": {
+            "description": " WebRTC 音频应答，不包含设备账号密码",
+            "type": "string"
+          },
+          "app": {
+            "description": " 应用名",
+            "type": "string"
+          },
+          "items": {
+            "description": " 播放地址列表（通常一条）",
+            "items": {
+              "$ref": "#/components/schemas/AvStreamLiveAddr"
+            },
+            "type": "array"
+          },
+          "playbackID": {
+            "description": " 国标历史回放的独立观看会话，避免与 ONVIF 的 sessionID 判断混用",
+            "type": "string"
+          },
+          "sessionID": {
+            "description": " 本次对讲会话，停止时精确匹配",
+            "type": "string"
+          },
+          "stream": {
+            "description": " 流 ID",
+            "type": "string"
+          }
+        },
+        "title": "AvTalkStartResp",
+        "type": "object"
+      },
       "AvTalkStopReq": {
         "properties": {
           "channelID": {
             "description": " 通道 ID",
+            "type": "string"
+          },
+          "sessionID": {
+            "description": " 浏览器会话标识；为空时沿用旧国标会话清理",
             "type": "string"
           }
         },
@@ -2723,6 +3955,25 @@
             "description": " 0 表示成功",
             "format": "int32",
             "type": "integer"
+          },
+          "enable_mp4": {
+            "description": " 从首包启用本流 MP4 录制",
+            "format": "boolean",
+            "type": "boolean"
+          },
+          "mp4_as_player": {
+            "description": " 录制器计入读者，保护无人观看的下载",
+            "format": "boolean",
+            "type": "boolean"
+          },
+          "mp4_max_second": {
+            "description": " 本流单文件最大时长（秒）",
+            "format": "int64",
+            "type": "integer"
+          },
+          "mp4_save_path": {
+            "description": " 媒体节点的配置录像根目录",
+            "type": "string"
           },
           "msg": {
             "description": " 错误信息",
@@ -3007,6 +4258,218 @@
   },
   "openapi": "3.0.3",
   "paths": {
+    "/api/v1/av/config/sip/admin/get-one": {
+      "post": {
+        "description": "业务说明：仅平台范围管理员查看生效参数、待生效草稿和全平台受影响设备数量。",
+        "operationId": "postApiV1AvConfigSipAdminGet-one",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmptyReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/AvSipAdminResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "获取平台接入配置管理状态",
+        "tags": [
+          "av-api"
+        ],
+        "x-action": "view",
+        "x-auth-type": "platform",
+        "x-group": "things/av",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "av"
+      }
+    },
+    "/api/v1/av/config/sip/connection/get-one": {
+      "post": {
+        "description": "业务说明：读取当前进程已就绪的非敏感SIP参数，未就绪禁止复制，不返回任何共享或设备密码。",
+        "operationId": "postApiV1AvConfigSipConnectionGet-one",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmptyReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/AvSipConnectionResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "获取当前生效接入参数",
+        "tags": [
+          "av-api"
+        ],
+        "x-action": "view",
+        "x-auth-type": "all",
+        "x-group": "things/av",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "av"
+      }
+    },
+    "/api/v1/av/config/sip/draft/discard": {
+      "post": {
+        "description": "业务说明：仅放弃指定未应用版本，应用中拒绝放弃，保留审计历史。",
+        "operationId": "postApiV1AvConfigSipDraftDiscard",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AvSipDraftDiscardReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/EmptyResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "放弃待生效接入配置",
+        "tags": [
+          "av-api"
+        ],
+        "x-action": "update",
+        "x-auth-type": "platform",
+        "x-group": "things/av",
+        "x-log-mode": "1",
+        "x-oper-type": "update",
+        "x-resource": "av"
+      }
+    },
+    "/api/v1/av/config/sip/draft/save": {
+      "post": {
+        "description": "业务说明：校验基线版本并保存非敏感草稿，SIP域由平台编号前十位派生，不改变运行配置。",
+        "operationId": "postApiV1AvConfigSipDraftSave",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AvSipDraftSaveReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/AvSipRevision"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "保存待生效接入配置",
+        "tags": [
+          "av-api"
+        ],
+        "x-action": "update",
+        "x-auth-type": "platform",
+        "x-group": "things/av",
+        "x-log-mode": "1",
+        "x-oper-type": "update",
+        "x-resource": "av"
+      }
+    },
     "/api/v1/av/config/sip/get-one": {
       "post": {
         "description": "业务说明：读取当前 GB28181 SIP 平台配置。",
@@ -3060,9 +4523,62 @@
         "x-resource": "av"
       }
     },
+    "/api/v1/av/config/sip/history/get-list": {
+      "post": {
+        "description": "业务说明：平台范围管理员分页查看无凭据的草稿及应用结果，时间使用Unix秒。",
+        "operationId": "postApiV1AvConfigSipHistoryGet-list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AvSipHistoryReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/AvSipHistoryResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "查询接入配置变更记录",
+        "tags": [
+          "av-api"
+        ],
+        "x-action": "view",
+        "x-auth-type": "platform",
+        "x-group": "things/av",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "av"
+      }
+    },
     "/api/v1/av/config/sip/save": {
       "post": {
-        "description": "业务说明：保存 GB28181 SIP 平台配置，覆盖原有配置。",
+        "description": "业务说明：兼容旧入口，保存待生效连接配置；保持现有密码及策略，普通重启不应用草稿。",
         "operationId": "postApiV1AvConfigSipSave",
         "requestBody": {
           "content": {
@@ -3106,10 +4622,328 @@
           "av-api"
         ],
         "x-action": "update",
+        "x-auth-type": "platform",
+        "x-group": "things/av",
+        "x-log-mode": "1",
+        "x-oper-type": "update",
+        "x-resource": "av"
+      }
+    },
+    "/api/v1/av/device/access/channel/update": {
+      "post": {
+        "description": "业务说明：将国标目录通道映射到同设备已有视频通道，或显式接纳为新通道；冲突时保留原映射。",
+        "operationId": "postApiV1AvDeviceAccessChannelUpdate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AvAccessChannelMapReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/EmptyResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "关联视频通道",
+        "tags": [
+          "av-api"
+        ],
+        "x-action": "update",
         "x-auth-type": "admin",
         "x-group": "things/av",
         "x-log-mode": "1",
         "x-oper-type": "update",
+        "x-resource": "av"
+      }
+    },
+    "/api/v1/av/device/access/create": {
+      "post": {
+        "description": "业务说明：原子创建国标设备档案或 RTSP、RTMP 设备及通道，保存后等待真实注册或媒体接收。",
+        "operationId": "postApiV1AvDeviceAccessCreate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AvAccessCreateReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/AvAccessCreateResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "创建设备与接入通道",
+        "tags": [
+          "av-api"
+        ],
+        "x-action": "create",
+        "x-auth-type": "admin",
+        "x-group": "things/av",
+        "x-log-mode": "1",
+        "x-oper-type": "create",
+        "x-resource": "av"
+      }
+    },
+    "/api/v1/av/device/access/link/update": {
+      "post": {
+        "description": "业务说明：显式关联或解除同一企业 ONVIF 与国标设备的归属，不删除档案及历史录像，活跃来源需先停止。",
+        "operationId": "postApiV1AvDeviceAccessLinkUpdate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AvAccessLinkReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/EmptyResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "更新设备接入关联",
+        "tags": [
+          "av-api"
+        ],
+        "x-action": "update",
+        "x-auth-type": "admin",
+        "x-group": "things/av",
+        "x-log-mode": "1",
+        "x-oper-type": "update",
+        "x-resource": "av"
+      }
+    },
+    "/api/v1/av/device/access/password/generate": {
+      "post": {
+        "description": "业务说明：生成单台设备的随机 SIP 注册密码供添加表单使用，允许自定义；不保存密码、不修改已有设备，响应不记录操作日志。",
+        "operationId": "postApiV1AvDeviceAccessPasswordGenerate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmptyReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/AvAccessPasswordGenerateResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "生成设备 SIP 注册密码",
+        "tags": [
+          "av-api"
+        ],
+        "x-action": "create",
+        "x-auth-type": "admin",
+        "x-group": "things/av",
+        "x-log-mode": "3",
+        "x-oper-type": "create",
+        "x-resource": "av"
+      }
+    },
+    "/api/v1/av/device/access/preference/update": {
+      "post": {
+        "description": "业务说明：仅允许已成功出流验证的来源设为后续预览首选，不更改录像计划或中断已有窗口。",
+        "operationId": "postApiV1AvDeviceAccessPreferenceUpdate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AvAccessPreferenceReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/EmptyResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "设置首选预览接入",
+        "tags": [
+          "av-api"
+        ],
+        "x-action": "update",
+        "x-auth-type": "admin",
+        "x-group": "things/av",
+        "x-log-mode": "1",
+        "x-oper-type": "update",
+        "x-resource": "av"
+      }
+    },
+    "/api/v1/av/device/access/prepare": {
+      "post": {
+        "description": "业务说明：保留设备与视频通道国标编码并返回非敏感 SIP 参数，预生成编码不代表设备已接入。",
+        "operationId": "postApiV1AvDeviceAccessPrepare",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AvAccessPrepareReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/AvAccessPrepareResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "预分配国标接入编码",
+        "tags": [
+          "av-api"
+        ],
+        "x-action": "create",
+        "x-auth-type": "admin",
+        "x-group": "things/av",
+        "x-log-mode": "1",
+        "x-oper-type": "create",
         "x-resource": "av"
       }
     },
@@ -3855,6 +5689,112 @@
         "x-resource": "av"
       }
     },
+    "/api/v1/av/device/settings/get-one": {
+      "post": {
+        "description": "业务说明：读取当前通道所属设备实际支持的图像参数、视频旋转及厂商快捷控制，返回已保存的物联网绑定供前端加载真实物模型。",
+        "operationId": "postApiV1AvDeviceSettingsGet-one",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AvDeviceSettingsReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/AvDeviceSettingsResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "获取音视频设备实际设置能力",
+        "tags": [
+          "av-api"
+        ],
+        "x-action": "view",
+        "x-auth-type": "admin",
+        "x-group": "things/av",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "av"
+      }
+    },
+    "/api/v1/av/device/settings/update": {
+      "post": {
+        "description": "业务说明：校验通道归属并重新读取实际能力，仅修改设备支持且取值合法的单个设置；保留其他配置，不自动重启设备。",
+        "operationId": "postApiV1AvDeviceSettingsUpdate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AvDeviceSettingsUpdateReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/EmptyResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "修改音视频设备实际设置",
+        "tags": [
+          "av-api"
+        ],
+        "x-action": "operate",
+        "x-auth-type": "admin",
+        "x-group": "things/av",
+        "x-log-mode": "2",
+        "x-oper-type": "operate",
+        "x-resource": "av"
+      }
+    },
     "/api/v1/av/event/get-list": {
       "post": {
         "description": "业务说明：按设备、通道、事件类型等条件分页查询音视频事件列表。",
@@ -4597,9 +6537,274 @@
         "x-resource": "av"
       }
     },
+    "/api/v1/av/onvif/record/capabilities/get-one": {
+      "post": {
+        "description": "业务说明：查询当前企业已接入设备的标准录像、检索和回放服务；连接失败返回错误，服务缺失返回不支持。",
+        "operationId": "postApiV1AvOnvifRecordCapabilitiesGet-one",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AvOnvifRecordDeviceReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/AvOnvifRecordCapabilitiesResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "探测 ONVIF 录像能力",
+        "tags": [
+          "av-api"
+        ],
+        "x-action": "view",
+        "x-auth-type": "admin",
+        "x-group": "things/av",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "av"
+      }
+    },
+    "/api/v1/av/onvif/record/get-list": {
+      "post": {
+        "description": "业务说明：按通道和单日时间范围读取 Profile G 录像存在性事件并返回真实片段，保留录像空洞。",
+        "operationId": "postApiV1AvOnvifRecordGet-list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AvOnvifRecordListReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/AvOnvifRecordListResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "查询 ONVIF 设备录像",
+        "tags": [
+          "av-api"
+        ],
+        "x-action": "view",
+        "x-auth-type": "admin",
+        "x-group": "things/av",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "av"
+      }
+    },
+    "/api/v1/av/onvif/replay/control": {
+      "post": {
+        "description": "业务说明：按当前企业独立会话进行暂停、恢复、定位和倍速控制；设备拒绝时返回明确错误。",
+        "operationId": "postApiV1AvOnvifReplayControl",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AvOnvifReplayControlReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/EmptyResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "控制 ONVIF 录像回放",
+        "tags": [
+          "av-api"
+        ],
+        "x-action": "operate",
+        "x-auth-type": "admin",
+        "x-group": "things/av",
+        "x-log-mode": "1",
+        "x-oper-type": "operate",
+        "x-resource": "av"
+      }
+    },
+    "/api/v1/av/onvif/replay/start": {
+      "post": {
+        "description": "业务说明：校验录像源归属，以标准 RTSP 绝对时间范围读取设备录像并转推媒体服务器，返回无设备凭据的播放地址。",
+        "operationId": "postApiV1AvOnvifReplayStart",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AvOnvifReplayStartReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/AvOnvifReplayStartResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "启动 ONVIF 录像回放",
+        "tags": [
+          "av-api"
+        ],
+        "x-action": "operate",
+        "x-auth-type": "admin",
+        "x-group": "things/av",
+        "x-log-mode": "1",
+        "x-oper-type": "operate",
+        "x-resource": "av"
+      }
+    },
+    "/api/v1/av/onvif/replay/stop": {
+      "post": {
+        "description": "业务说明：按当前企业独立会话幂等释放设备与媒体服务器连接，不改变实时预览和设备端录像。",
+        "operationId": "postApiV1AvOnvifReplayStop",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AvOnvifReplayStopReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/EmptyResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "停止 ONVIF 录像回放",
+        "tags": [
+          "av-api"
+        ],
+        "x-action": "operate",
+        "x-auth-type": "admin",
+        "x-group": "things/av",
+        "x-log-mode": "1",
+        "x-oper-type": "operate",
+        "x-resource": "av"
+      }
+    },
     "/api/v1/av/play/live/keepalive": {
       "post": {
-        "description": "业务说明：对指定播放流发送保活心跳，避免被服务端自动清理。",
+        "description": "业务说明：提供 sessionID 时仅续租当前企业、通道及流下的本次直播会话，未找到不回退其他会话；省略时保持旧版续租最新会话语义。",
         "operationId": "postApiV1AvPlayLiveKeepalive",
         "requestBody": {
           "content": {
@@ -4652,7 +6857,7 @@
     },
     "/api/v1/av/play/live/start": {
       "post": {
-        "description": "业务说明：按通道 ID 启动实时播放，返回各协议播放地址。",
+        "description": "业务说明：按通道 ID 启动实时播放，ONVIF 可选择已保存的主码流或子码流，未传 streamType 时保持主码流，返回各协议播放地址。",
         "operationId": "postApiV1AvPlayLiveStart",
         "requestBody": {
           "content": {
@@ -4705,7 +6910,7 @@
     },
     "/api/v1/av/play/live/stop": {
       "post": {
-        "description": "业务说明：停止指定通道的实时播放流。",
+        "description": "业务说明：提供 sessionID 时精确停止当前企业、通道及流下的本次直播会话，未找到不会回退整源停止；省略 sessionID 时保持旧版通道或源级停止语义。",
         "operationId": "postApiV1AvPlayLiveStop",
         "requestBody": {
           "content": {
@@ -4798,6 +7003,59 @@
           }
         },
         "summary": "获取实时流列表",
+        "tags": [
+          "av-api"
+        ],
+        "x-action": "view",
+        "x-auth-type": "admin",
+        "x-group": "things/av",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "av"
+      }
+    },
+    "/api/v1/av/play/resolve": {
+      "post": {
+        "description": "业务说明：按当前企业与通道权限校验未过期的直播或国标回放会话，复用源流解析目标协议，不新建会话或设备邀请。",
+        "operationId": "postApiV1AvPlayResolve",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AvPlayResolveReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/AvPlayStreamInfo"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "解析已有播放会话",
         "tags": [
           "av-api"
         ],
@@ -4942,7 +7200,7 @@
                       "type": "integer"
                     },
                     "data": {
-                      "$ref": "#/components/schemas/EmptyResp"
+                      "$ref": "#/components/schemas/AvDownloadStartResp"
                     },
                     "msg": {
                       "title": "返回的消息",
@@ -5975,9 +8233,115 @@
         "x-resource": "av"
       }
     },
+    "/api/v1/av/talk/capability": {
+      "post": {
+        "description": "业务说明：查询目标通道实际音频回传能力；设备认证和网络失败返回明确错误。",
+        "operationId": "postApiV1AvTalkCapability",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AvTalkCapabilityReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/AvTalkCapabilityResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "检测对讲能力",
+        "tags": [
+          "av-api"
+        ],
+        "x-action": "operate",
+        "x-auth-type": "admin",
+        "x-group": "things/av",
+        "x-log-mode": "3",
+        "x-oper-type": "operate",
+        "x-resource": "av"
+      }
+    },
+    "/api/v1/av/talk/keepalive": {
+      "post": {
+        "description": "业务说明：仅续期当前用户的精确浏览器对讲会话，不延长视频或其他用户会话。",
+        "operationId": "postApiV1AvTalkKeepalive",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AvTalkKeepaliveReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/EmptyResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "保持对讲会话",
+        "tags": [
+          "av-api"
+        ],
+        "x-action": "operate",
+        "x-auth-type": "admin",
+        "x-group": "things/av",
+        "x-log-mode": "3",
+        "x-oper-type": "operate",
+        "x-resource": "av"
+      }
+    },
     "/api/v1/av/talk/start": {
       "post": {
-        "description": "业务说明：ZLM 开启音频发流端口，SIP 邀请设备建立 s=Talk 会话，返回音频流播放地址。",
+        "description": "业务说明：有音频 SDP 时建立浏览器麦克风到设备的独立回传会话；未传 SDP 时兼容旧国标接口。",
         "operationId": "postApiV1AvTalkStart",
         "requestBody": {
           "content": {
@@ -6002,7 +8366,7 @@
                       "type": "integer"
                     },
                     "data": {
-                      "$ref": "#/components/schemas/AvPlayStreamInfo"
+                      "$ref": "#/components/schemas/AvTalkStartResp"
                     },
                     "msg": {
                       "title": "返回的消息",

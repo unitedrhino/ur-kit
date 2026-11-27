@@ -1,0 +1,90 @@
+import "common.api"
+
+@server(
+	group: view/builtinimage
+	prefix: /api/v1/view/builtin-image
+	middleware: CheckTokenWare,InitCtxsWare
+)
+service view {
+	@doc(
+		summary: "获取内置图元分类列表"
+		authType: "admin"
+		description: "业务说明：查询新版大屏内置图元库的一级分类、二级分类及各分类图元数量，用于图片面板分类导航与AI图元检索入口。"
+		resource: "viewBuiltinImage"
+		action: "view"
+		group: "可视化管理"
+		recordLogMode: "1"
+	)
+	@handler getBuiltinImageCategoryList
+	post /category/get-list returns (BuiltinImageCategoryListResp)
+	@doc(
+		summary: "分页查询内置图元"
+		authType: "admin"
+		description: "业务说明：按关键词、一级分类、二级分类、标签、格式与识别状态分页查询内置图元，搜索覆盖名称、别名、标签与描述，同等匹配下已确认素材优先返回。用于图片面板浏览、拖拽取图与AI图元检索。"
+		resource: "viewBuiltinImage"
+		action: "view"
+		group: "可视化管理"
+		recordLogMode: "1"
+	)
+	@handler getBuiltinImageList
+	post /get-list (BuiltinImageGetListReq) returns (BuiltinImageGetListResp)
+	@doc(
+		summary: "获取内置图元详情"
+		authType: "admin"
+		description: "业务说明：按稳定ID获取单个内置图元的完整描述、分类、标签与图片地址，用于确认图元详情后填入图片组件配置或AI答复引用。"
+		resource: "viewBuiltinImage"
+		action: "view"
+		group: "可视化管理"
+		recordLogMode: "1"
+	)
+	@handler getBuiltinImageOne
+	post /get-one (BuiltinImageGetOneReq) returns (BuiltinImageView)
+}
+
+type (
+	// 内置图元一级分类，含分类内图元数量与二级分类名称列表
+	BuiltinImageCategory {
+		ID   string   `json:"id"`             //分类id
+		Name string   `json:"name"`           //分类名称
+		Num  int64    `json:"num"`            //分类下图元数量
+		Sub  []string `json:"sub,optional"`   //二级分类名称列表
+	}
+	BuiltinImageCategoryListResp {
+		List []BuiltinImageCategory `json:"list"` //分类列表
+	}
+	BuiltinImageGetListReq {
+		Page        *PageInfo `json:"page,optional"`        //分页信息，默认每页48条，上限100条
+		Keyword     string    `json:"keyword,optional"`     //关键词，匹配名称、别名、标签与描述
+		Category    string    `json:"category,optional"`    //一级分类id筛选
+		SubCategory string    `json:"subCategory,optional"` //二级分类名称筛选
+		Tags        []string  `json:"tags,optional"`        //标签筛选，命中任一即返回
+		Format      string    `json:"format,optional"`      //格式筛选 svg/png/jpg/gif
+		Status      string    `json:"status,optional"`      //识别状态筛选 confirmed/unconfirmed
+	}
+	// 内置图元视图，url 与 thumbUrl 为可直接使用的站点绝对路径
+	BuiltinImageView {
+		ID           string   `json:"id"`                   //图元稳定id
+		Name         string   `json:"name"`                 //图元名称
+		Category     string   `json:"category"`             //一级分类id
+		CategoryName string   `json:"categoryName"`         //一级分类名称
+		SubCategory  string   `json:"subCategory"`          //二级分类名称
+		Description  string   `json:"description"`          //中文描述：是什么、外观特点、适用场景
+		Tags         []string `json:"tags,optional"`        //搜索标签
+		Aliases      []string `json:"aliases,optional"`     //名称别名
+		Format       string   `json:"format"`               //格式 svg/png/jpg/gif
+		Width        int64    `json:"width,optional"`       //原始宽度像素
+		Height       int64    `json:"height,optional"`      //原始高度像素
+		Animated     bool     `json:"animated"`             //是否含动画效果
+		Status       string   `json:"status"`               //识别状态 confirmed/unconfirmed
+		URL          string   `json:"url"`                  //原图地址，可直接用于图片组件dataset
+		ThumbURL     string   `json:"thumbUrl,optional"`    //缩略图地址，列表展示用
+	}
+	BuiltinImageGetListResp {
+		List  []*BuiltinImageView `json:"list"`          //图元列表
+		Total int64               `json:"total"`         //命中总数
+		Num   int64               `json:"num,optional"`  //本次返回数量
+	}
+	BuiltinImageGetOneReq {
+		ID string `json:"id"` //图元稳定id
+	}
+)

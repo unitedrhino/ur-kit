@@ -388,16 +388,17 @@ func (*EventSendResp) Descriptor() ([]byte, []int) {
 
 // ActionSendReq 设备行为调用请求
 type ActionSendReq struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	ProductID     string                 `protobuf:"bytes,1,opt,name=productID,proto3" json:"productID,omitempty"`       //产品id 获取产品id下的所有设备信息
-	DeviceName    string                 `protobuf:"bytes,2,opt,name=deviceName,proto3" json:"deviceName,omitempty"`     //设备名
-	ActionID      string                 `protobuf:"bytes,3,opt,name=actionID,proto3" json:"actionID,omitempty"`         //产品数据模板中行为功能的标识符，由开发者自行根据设备的应用场景定义
-	InputParams   string                 `protobuf:"bytes,4,opt,name=inputParams,proto3" json:"inputParams,omitempty"`   //输入参数
-	OutputParams  string                 `protobuf:"bytes,7,opt,name=outputParams,proto3" json:"outputParams,omitempty"` //输出参数 如果填写该参数会直接返回,不会下发到设备
-	IsAsync       bool                   `protobuf:"varint,5,opt,name=isAsync,proto3" json:"isAsync,omitempty"`          //是否异步获取
-	Option        *SendOption            `protobuf:"bytes,6,opt,name=option,proto3" json:"option,omitempty"`             //异步选项
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	ProductID        string                 `protobuf:"bytes,1,opt,name=productID,proto3" json:"productID,omitempty"`                //产品id 获取产品id下的所有设备信息
+	DeviceName       string                 `protobuf:"bytes,2,opt,name=deviceName,proto3" json:"deviceName,omitempty"`              //设备名
+	ActionID         string                 `protobuf:"bytes,3,opt,name=actionID,proto3" json:"actionID,omitempty"`                  //产品数据模板中行为功能的标识符，由开发者自行根据设备的应用场景定义
+	InputParams      string                 `protobuf:"bytes,4,opt,name=inputParams,proto3" json:"inputParams,omitempty"`            //输入参数
+	OutputParams     string                 `protobuf:"bytes,7,opt,name=outputParams,proto3" json:"outputParams,omitempty"`          //输出参数 如果填写该参数会直接返回,不会下发到设备
+	IsAsync          bool                   `protobuf:"varint,5,opt,name=isAsync,proto3" json:"isAsync,omitempty"`                   //是否异步获取
+	Option           *SendOption            `protobuf:"bytes,6,opt,name=option,proto3" json:"option,omitempty"`                      //异步选项
+	DeliveryDeadline int64                  `protobuf:"varint,8,opt,name=deliveryDeadline,proto3" json:"deliveryDeadline,omitempty"` // NFC 内部即时投递截止时间（Unix 毫秒）；0 保持普通行为，不传给设备固件
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *ActionSendReq) Reset() {
@@ -477,6 +478,13 @@ func (x *ActionSendReq) GetOption() *SendOption {
 		return x.Option
 	}
 	return nil
+}
+
+func (x *ActionSendReq) GetDeliveryDeadline() int64 {
+	if x != nil {
+		return x.DeliveryDeadline
+	}
+	return 0
 }
 
 // ActionSendResp 设备行为调用响应
@@ -1125,14 +1133,15 @@ type PropertyControlSendReq struct {
 	ProductID  string                 `protobuf:"bytes,1,opt,name=productID,proto3" json:"productID,omitempty"`   //产品id
 	DeviceName string                 `protobuf:"bytes,2,opt,name=deviceName,proto3" json:"deviceName,omitempty"` //设备名
 	Data       string                 `protobuf:"bytes,3,opt,name=data,proto3" json:"data,omitempty"`             //属性数据, JSON格式字符串, 注意字段需要在物模型属性里定义
-	//设备影子控制 0:自动,当设备不在线的时候设置设备影子,设备在线时直接下发给设备 1:只实时下发,不在线报错
+	// 设备影子控制 0:自动,当设备不在线的时候设置设备影子,设备在线时直接下发给设备 1:只实时下发,不在线报错
 	// 2:如果有设备影子只修改影子,没有的也不下发 3: 只修改云端的值,不下发设备
-	ShadowControl int64        `protobuf:"varint,4,opt,name=shadowControl,proto3" json:"shadowControl,omitempty"`
-	IsAsync       bool         `protobuf:"varint,6,opt,name=isAsync,proto3" json:"isAsync,omitempty"` //是否异步操作 异步情况通过获取接口来获取
-	WithProfile   *WithProfile `protobuf:"bytes,7,opt,name=withProfile,proto3" json:"withProfile,omitempty"`
-	SyncTimeout   int64        `protobuf:"varint,8,opt,name=syncTimeout,proto3" json:"syncTimeout,omitempty"` //同步超时时间(单位:秒)
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	ShadowControl     int64        `protobuf:"varint,4,opt,name=shadowControl,proto3" json:"shadowControl,omitempty"`
+	IsAsync           bool         `protobuf:"varint,6,opt,name=isAsync,proto3" json:"isAsync,omitempty"` //是否异步操作 异步情况通过获取接口来获取
+	WithProfile       *WithProfile `protobuf:"bytes,7,opt,name=withProfile,proto3" json:"withProfile,omitempty"`
+	SyncTimeout       int64        `protobuf:"varint,8,opt,name=syncTimeout,proto3" json:"syncTimeout,omitempty"`             //同步超时时间(单位:秒)
+	ReportedStateOnly bool         `protobuf:"varint,9,opt,name=reportedStateOnly,proto3" json:"reportedStateOnly,omitempty"` //成功回执只确认命令，属性状态仅由设备上报更新；仅支持 shadowControl=1，隐私控制不支持，默认保留旧行为
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *PropertyControlSendReq) Reset() {
@@ -1212,6 +1221,13 @@ func (x *PropertyControlSendReq) GetSyncTimeout() int64 {
 		return x.SyncTimeout
 	}
 	return 0
+}
+
+func (x *PropertyControlSendReq) GetReportedStateOnly() bool {
+	if x != nil {
+		return x.ReportedStateOnly
+	}
+	return false
 }
 
 // WithProfile 设备配置
@@ -1937,7 +1953,7 @@ const file_deviceInteract_proto_rawDesc = "" +
 	"\aeventID\x18\x03 \x01(\tR\aeventID\x12\x12\n" +
 	"\x04type\x18\x04 \x01(\tR\x04type\x12\x16\n" +
 	"\x06params\x18\x05 \x01(\tR\x06params\"\x0f\n" +
-	"\rEventSendResp\"\xf1\x01\n" +
+	"\rEventSendResp\"\x9d\x02\n" +
 	"\rActionSendReq\x12\x1c\n" +
 	"\tproductID\x18\x01 \x01(\tR\tproductID\x12\x1e\n" +
 	"\n" +
@@ -1947,7 +1963,8 @@ const file_deviceInteract_proto_rawDesc = "" +
 	"\vinputParams\x18\x04 \x01(\tR\vinputParams\x12\"\n" +
 	"\foutputParams\x18\a \x01(\tR\foutputParams\x12\x18\n" +
 	"\aisAsync\x18\x05 \x01(\bR\aisAsync\x12&\n" +
-	"\x06option\x18\x06 \x01(\v2\x0e.dm.SendOptionR\x06option\"\xb0\x01\n" +
+	"\x06option\x18\x06 \x01(\v2\x0e.dm.SendOptionR\x06option\x12*\n" +
+	"\x10deliveryDeadline\x18\b \x01(\x03R\x10deliveryDeadline\"\xb0\x01\n" +
 	"\x0eActionSendResp\x12\x1a\n" +
 	"\bmsgToken\x18\x01 \x01(\tR\bmsgToken\x12\"\n" +
 	"\foutputParams\x18\x02 \x01(\tR\foutputParams\x12\x10\n" +
@@ -2018,7 +2035,7 @@ const file_deviceInteract_proto_rawDesc = "" +
 	"areaIDPath\x12\x18\n" +
 	"\agroupID\x18\a \x01(\x03R\agroupID\"R\n" +
 	"\x1ePropertyGetReportBatchSendResp\x120\n" +
-	"\x04list\x18\x01 \x03(\v2\x1c.dm.PropertyGetReportSendMsgR\x04list\"\xff\x01\n" +
+	"\x04list\x18\x01 \x03(\v2\x1c.dm.PropertyGetReportSendMsgR\x04list\"\xad\x02\n" +
 	"\x16PropertyControlSendReq\x12\x1c\n" +
 	"\tproductID\x18\x01 \x01(\tR\tproductID\x12\x1e\n" +
 	"\n" +
@@ -2028,7 +2045,8 @@ const file_deviceInteract_proto_rawDesc = "" +
 	"\rshadowControl\x18\x04 \x01(\x03R\rshadowControl\x12\x18\n" +
 	"\aisAsync\x18\x06 \x01(\bR\aisAsync\x121\n" +
 	"\vwithProfile\x18\a \x01(\v2\x0f.dm.WithProfileR\vwithProfile\x12 \n" +
-	"\vsyncTimeout\x18\b \x01(\x03R\vsyncTimeout\"9\n" +
+	"\vsyncTimeout\x18\b \x01(\x03R\vsyncTimeout\x12,\n" +
+	"\x11reportedStateOnly\x18\t \x01(\bR\x11reportedStateOnly\"9\n" +
 	"\vWithProfile\x12\x12\n" +
 	"\x04code\x18\x01 \x01(\tR\x04code\x12\x16\n" +
 	"\x06params\x18\x02 \x01(\tR\x06params\"[\n" +

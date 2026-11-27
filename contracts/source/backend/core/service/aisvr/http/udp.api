@@ -10,7 +10,7 @@ info (
 // ---- UDP Token 类型定义 ----
 
 type UdpTokenCreateReq {
-	agentID         int64  `json:"agentID"`                 // 助手ID
+	agentID         int64  `json:"agentID,string"`                 // 助手ID
 	sessionTtlSec   int64  `json:"sessionTtlSec,optional"` // 会话有效期（秒）
 	audioParamsJson string `json:"audioParamsJson,optional"` // 音频参数（JSON）
 	mcpToolsJson    string `json:"mcpToolsJson,optional"`  // MCP工具清单（JSON）

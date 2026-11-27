@@ -2914,6 +2914,15 @@
             "description": " 分类编码",
             "type": "string"
           },
+          "clearFormTemplate": {
+            "description": " 显式清空表单绑定（G1 三态：未传=保留 formTemplateId；true=解绑；formTemplateId\u003e0=设置；仅 draft 允许）",
+            "format": "boolean",
+            "type": "boolean"
+          },
+          "formMode": {
+            "description": " 表单来源模式：builtin内置表单(默认，更新未传=保留原值)/businessDoc业务单据接入（G1：非法值拒绝；published/stopped/history 锁定）",
+            "type": "string"
+          },
           "formTemplateId": {
             "description": " 绑定的表单模板ID（0=未绑定）",
             "type": "string"
@@ -3067,8 +3076,12 @@
       },
       "FlowTaskDetail": {
         "properties": {
+          "formMode": {
+            "description": " 表单来源模式：builtin内置表单/businessDoc业务单据接入（G5：显式返回，禁止以空schema推断）",
+            "type": "string"
+          },
           "formSchema": {
-            "description": " 表单JSON schema（来自绑定表单模板）",
+            "description": " 表单JSON schema（来自绑定表单模板；快照口径=发起时固化内容）",
             "type": "string"
           },
           "instanceId": {
@@ -5768,6 +5781,10 @@
           },
           "page": {
             "$ref": "#/components/schemas/PageInfo"
+          },
+          "projectID": {
+            "description": "可选当前项目过滤，旧端省略保持原契约",
+            "type": "string"
           },
           "raiseUserID": {
             "description": "按提单人过滤",
@@ -8882,6 +8899,181 @@
         "title": "ThirdAppConfig",
         "type": "object"
       },
+      "ThirdBindingApproveReq": {
+        "properties": {
+          "action": {
+            "enum": [
+              "confirm",
+              "reject"
+            ],
+            "type": "string"
+          },
+          "code": {
+            "description": " 确认时提供当前微信授权码。",
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "state",
+          "action"
+        ],
+        "title": "ThirdBindingApproveReq",
+        "type": "object"
+      },
+      "ThirdBindingCompleteReq": {
+        "properties": {
+          "code": {
+            "description": " 第三方一次性授权码。",
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "state",
+          "code"
+        ],
+        "title": "ThirdBindingCompleteReq",
+        "type": "object"
+      },
+      "ThirdBindingIDReq": {
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "title": "ThirdBindingIDReq",
+        "type": "object"
+      },
+      "ThirdBindingInfo": {
+        "properties": {
+          "accountHint": {
+            "description": " 脱敏第三方身份。",
+            "type": "string"
+          },
+          "appName": {
+            "description": " 来源应用名称。",
+            "type": "string"
+          },
+          "bound": {
+            "description": " 是否已经绑定。",
+            "format": "boolean",
+            "type": "boolean"
+          },
+          "canAuthorize": {
+            "description": " 当前配置是否允许重新授权。",
+            "format": "boolean",
+            "type": "boolean"
+          },
+          "createdTime": {
+            "description": " 绑定时间，毫秒。",
+            "type": "string"
+          },
+          "id": {
+            "description": " 已绑定关系标识；未绑定时为空。",
+            "type": "string"
+          },
+          "provider": {
+            "description": " 授权渠道。",
+            "type": "string"
+          },
+          "thirdAppID": {
+            "description": " 第三方应用标识。",
+            "type": "string"
+          }
+        },
+        "required": [
+          "provider",
+          "thirdAppID",
+          "bound",
+          "canAuthorize"
+        ],
+        "title": "ThirdBindingInfo",
+        "type": "object"
+      },
+      "ThirdBindingListResp": {
+        "properties": {
+          "list": {
+            "items": {
+              "$ref": "#/components/schemas/ThirdBindingInfo"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "list"
+        ],
+        "title": "ThirdBindingListResp",
+        "type": "object"
+      },
+      "ThirdBindingResp": {
+        "properties": {
+          "accountName": {
+            "description": " 接收绑定的联犀账号昵称。",
+            "type": "string"
+          },
+          "appName": {
+            "type": "string"
+          },
+          "authUrl": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "state": {
+            "description": " 一次性授权会话。",
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "urlLink": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "ThirdBindingResp",
+        "type": "object"
+      },
+      "ThirdBindingStartReq": {
+        "properties": {
+          "id": {
+            "description": " 换绑的本人关系标识；新绑定时不传。",
+            "type": "string"
+          },
+          "provider": {
+            "description": " 新绑定使用当前应用已配置渠道。",
+            "type": "string"
+          }
+        },
+        "title": "ThirdBindingStartReq",
+        "type": "object"
+      },
+      "ThirdBindingStateReq": {
+        "properties": {
+          "state": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "title": "ThirdBindingStateReq",
+        "type": "object"
+      },
       "ThirdDeptInfoGetListReq": {
         "properties": {
           "page": {
@@ -9634,14 +9826,15 @@
             "type": "string"
           },
           "type": {
-            "description": "验证方式:phone手机号注册 wxOpen 微信开放平台登录 wxIn 微信内 wxMiniP 微信小程序",
+            "description": "验证方式:phone手机号注册 wxOpen 微信开放平台登录 wxIn 微信内 wxMiniP 微信小程序 huawei 华为账号",
             "enum": [
               "phone",
               "email",
               "wxOpen",
               "wxIn",
               "wxMiniP",
-              "dingApp"
+              "dingApp",
+              "huawei"
             ],
             "type": "string"
           }
@@ -10965,6 +11158,249 @@
         "title": "UserSearchResp",
         "type": "object"
       },
+      "UserSecurityConfirmReq": {
+        "properties": {
+          "requestID": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "requestID"
+        ],
+        "title": "UserSecurityConfirmReq",
+        "type": "object"
+      },
+      "UserSecurityOldPhoneReq": {
+        "properties": {
+          "code": {
+            "description": " 原手机号短信验证码",
+            "type": "string"
+          },
+          "codeID": {
+            "description": " 原手机号验证码编号",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "codeID"
+        ],
+        "title": "UserSecurityOldPhoneReq",
+        "type": "object"
+      },
+      "UserSecurityOldPhoneResp": {
+        "properties": {
+          "expiresAt": {
+            "description": " 凭证失效时间，Unix 秒",
+            "format": "int64",
+            "type": "integer"
+          },
+          "proofID": {
+            "description": " 短效验证凭证",
+            "type": "string"
+          }
+        },
+        "required": [
+          "proofID",
+          "expiresAt"
+        ],
+        "title": "UserSecurityOldPhoneResp",
+        "type": "object"
+      },
+      "UserSecurityPrepareReq": {
+        "properties": {
+          "account": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "codeID": {
+            "type": "string"
+          },
+          "oldCode": {
+            "type": "string"
+          },
+          "oldCodeID": {
+            "type": "string"
+          },
+          "oldType": {
+            "type": "string"
+          },
+          "operation": {
+            "enum": [
+              "link",
+              "replace"
+            ],
+            "type": "string"
+          },
+          "secondCode": {
+            "type": "string"
+          },
+          "secondCodeID": {
+            "type": "string"
+          },
+          "secondType": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "wxOpen",
+              "huawei",
+              "apple",
+              "google",
+              "phone",
+              "email"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "operation",
+          "type"
+        ],
+        "title": "UserSecurityPrepareReq",
+        "type": "object"
+      },
+      "UserSecurityPrepareResp": {
+        "properties": {
+          "expiresAt": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "maskedAccount": {
+            "type": "string"
+          },
+          "maskedTarget": {
+            "type": "string"
+          },
+          "mergeHasAssets": {
+            "format": "boolean",
+            "type": "boolean"
+          },
+          "mergeRequired": {
+            "format": "boolean",
+            "type": "boolean"
+          },
+          "requestID": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "requestID",
+          "maskedAccount",
+          "expiresAt",
+          "maskedTarget",
+          "mergeRequired",
+          "mergeHasAssets"
+        ],
+        "title": "UserSecurityPrepareResp",
+        "type": "object"
+      },
+      "UserSecurityV2PrepareReq": {
+        "properties": {
+          "account": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "codeID": {
+            "type": "string"
+          },
+          "oldCode": {
+            "type": "string"
+          },
+          "oldCodeID": {
+            "type": "string"
+          },
+          "oldType": {
+            "type": "string"
+          },
+          "operation": {
+            "enum": [
+              "link",
+              "replace"
+            ],
+            "type": "string"
+          },
+          "recoveryToken": {
+            "type": "string"
+          },
+          "requestID": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "wxOpen",
+              "huawei",
+              "apple",
+              "google",
+              "phone",
+              "email"
+            ],
+            "type": "string"
+          }
+        },
+        "title": "UserSecurityV2PrepareReq",
+        "type": "object"
+      },
+      "UserSecurityV2PrepareResp": {
+        "properties": {
+          "expiresAt": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "maskedEmail": {
+            "type": "string"
+          },
+          "maskedTarget": {
+            "type": "string"
+          },
+          "recoveryToken": {
+            "type": "string"
+          },
+          "requestID": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "verificationMethods": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "requestID",
+          "recoveryToken",
+          "status",
+          "maskedTarget",
+          "expiresAt",
+          "verificationMethods",
+          "maskedEmail"
+        ],
+        "title": "UserSecurityV2PrepareResp",
+        "type": "object"
+      },
+      "UserSecurityV2TicketReq": {
+        "properties": {
+          "recoveryToken": {
+            "type": "string"
+          },
+          "requestID": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "requestID",
+          "recoveryToken"
+        ],
+        "title": "UserSecurityV2TicketReq",
+        "type": "object"
+      },
       "UserSelfAppGetListReq": {
         "properties": {
           "notAppID": {
@@ -11406,6 +11842,98 @@
           "code"
         ],
         "title": "UserThirdRegisterReq",
+        "type": "object"
+      },
+      "UserWxMiniQrApproveReq": {
+        "properties": {
+          "action": {
+            "description": " 领取、确认或拒绝。",
+            "enum": [
+              "claim",
+              "confirm",
+              "reject"
+            ],
+            "type": "string"
+          },
+          "ticket": {
+            "description": " 小程序启动参数中的扫码票据。",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticket",
+          "action"
+        ],
+        "title": "UserWxMiniQrApproveReq",
+        "type": "object"
+      },
+      "UserWxMiniQrPollReq": {
+        "properties": {
+          "action": {
+            "description": " 查询、兑换或取消。",
+            "enum": [
+              "status",
+              "exchange",
+              "cancel"
+            ],
+            "type": "string"
+          },
+          "pollToken": {
+            "description": " 仅电脑持有的查询凭证。",
+            "type": "string"
+          },
+          "ticket": {
+            "description": " 二维码票据。",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticket",
+          "pollToken",
+          "action"
+        ],
+        "title": "UserWxMiniQrPollReq",
+        "type": "object"
+      },
+      "UserWxMiniQrResp": {
+        "properties": {
+          "appName": {
+            "description": " 目标应用名称。",
+            "type": "string"
+          },
+          "expiresAt": {
+            "description": " 过期毫秒时间戳。",
+            "format": "int64",
+            "type": "integer"
+          },
+          "login": {
+            "$ref": "#/components/schemas/UserLoginResp"
+          },
+          "pollToken": {
+            "description": " 创建时仅向电脑返回查询凭证。",
+            "type": "string"
+          },
+          "status": {
+            "description": " 当前扫码状态。",
+            "type": "string"
+          },
+          "ticket": {
+            "description": " 创建时返回扫码票据。",
+            "type": "string"
+          },
+          "urlLink": {
+            "description": " 小程序确认页的微信 URL Link。",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "UserWxMiniQrResp",
+        "type": "object"
+      },
+      "UserWxMiniQrStartReq": {
+        "title": "UserWxMiniQrStartReq",
         "type": "object"
       },
       "WeatherAir": {
@@ -16945,6 +17473,57 @@
         "x-group": "system/flow",
         "x-log-mode": "3",
         "x-oper-type": "view",
+        "x-resource": "flow"
+      }
+    },
+    "/api/v1/system/flow/def/revert-to-draft": {
+      "post": {
+        "description": "业务说明：把已发布【published】或已停用【stopped】的流程定义退回草稿【draft】，以便继续编辑；仅回退状态，不允许同时修改流程内容；同编码同时只允许一条草稿；历史版本【history】不支持回退。",
+        "operationId": "postApiV1SystemFlowDefRevert-to-draft",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WithID"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "撤销发布流程定义",
+        "tags": [
+          "system/flow/def",
+          "systemFlowDef"
+        ],
+        "x-action": "operate",
+        "x-auth-type": "admin",
+        "x-group": "system/flow",
+        "x-log-mode": "1",
+        "x-oper-type": "operate",
         "x-resource": "flow"
       }
     },
@@ -27910,6 +28489,381 @@
         "x-resource": "system/user/self"
       }
     },
+    "/api/v1/system/user/self/security-confirm": {
+      "post": {
+        "description": "短效申请确认成功后，原子变更身份并使旧会话失效。",
+        "operationId": "postApiV1SystemUserSelfSecurity-confirm",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserSecurityConfirmReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "确认账号安全变更",
+        "tags": [
+          "system/user/self",
+          "systemUserSelf"
+        ],
+        "x-action": "bind",
+        "x-auth-type": "all",
+        "x-group": "system/user/self",
+        "x-log-mode": "3",
+        "x-oper-type": "bind",
+        "x-resource": "system/user/self"
+      }
+    },
+    "/api/v1/system/user/self/security-confirm-session": {
+      "post": {
+        "description": "确认后使旧会话失效，并为当前设备签发新登录态。",
+        "operationId": "postApiV1SystemUserSelfSecurity-confirm-session",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserSecurityConfirmReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/UserLoginResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "确认账号安全变更并继续登录",
+        "tags": [
+          "system/user/self",
+          "systemUserSelf"
+        ],
+        "x-action": "bind",
+        "x-auth-type": "all",
+        "x-group": "system/user/self",
+        "x-log-mode": "3",
+        "x-oper-type": "bind",
+        "x-resource": "system/user/self"
+      }
+    },
+    "/api/v1/system/user/self/security-prepare": {
+      "post": {
+        "description": "验证旧凭据及新身份；未登录时仅允许手机号关联新微信或新华为。",
+        "operationId": "postApiV1SystemUserSelfSecurity-prepare",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserSecurityPrepareReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/UserSecurityPrepareResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "创建账号安全变更申请",
+        "tags": [
+          "system/user/self",
+          "systemUserSelf"
+        ],
+        "x-action": "bind",
+        "x-auth-type": "all",
+        "x-group": "system/user/self",
+        "x-log-mode": "3",
+        "x-oper-type": "bind",
+        "x-resource": "system/user/self"
+      }
+    },
+    "/api/v1/system/user/self/security-v2/confirm-session": {
+      "post": {
+        "description": "第二版仅转移登录入口，不合并账号或迁移资产；短效凭证限定申请、应用和设备。",
+        "operationId": "postApiV1SystemUserSelfSecurity-v2Confirm-session",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserSecurityV2TicketReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/UserLoginResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "确认第二版绑定并安全恢复会话",
+        "tags": [
+          "system/user/self",
+          "systemUserSelf"
+        ],
+        "x-action": "bind",
+        "x-auth-type": "all",
+        "x-group": "system/user/self",
+        "x-log-mode": "3",
+        "x-oper-type": "bind",
+        "x-resource": "system/user/self"
+      }
+    },
+    "/api/v1/system/user/self/security-v2/login-existing": {
+      "post": {
+        "description": "第二版仅转移登录入口，不合并账号或迁移资产；短效凭证限定申请、应用和设备。",
+        "operationId": "postApiV1SystemUserSelfSecurity-v2Login-existing",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserSecurityV2TicketReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/UserLoginResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "使用一次性凭证登录来源账号",
+        "tags": [
+          "system/user/self",
+          "systemUserSelf"
+        ],
+        "x-action": "bind",
+        "x-auth-type": "all",
+        "x-group": "system/user/self",
+        "x-log-mode": "3",
+        "x-oper-type": "bind",
+        "x-resource": "system/user/self"
+      }
+    },
+    "/api/v1/system/user/self/security-v2/prepare": {
+      "post": {
+        "description": "第二版仅转移登录入口，不合并账号或迁移资产；短效凭证限定申请、应用和设备。",
+        "operationId": "postApiV1SystemUserSelfSecurity-v2Prepare",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserSecurityV2PrepareReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/UserSecurityV2PrepareResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "验证第二版绑定及换绑申请",
+        "tags": [
+          "system/user/self",
+          "systemUserSelf"
+        ],
+        "x-action": "bind",
+        "x-auth-type": "all",
+        "x-group": "system/user/self",
+        "x-log-mode": "3",
+        "x-oper-type": "bind",
+        "x-resource": "system/user/self"
+      }
+    },
+    "/api/v1/system/user/self/security-verify-old-phone": {
+      "post": {
+        "description": "验证原手机号短信验证码，返回短效凭证供手机号换绑申请使用。",
+        "operationId": "postApiV1SystemUserSelfSecurity-verify-old-phone",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserSecurityOldPhoneReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/UserSecurityOldPhoneResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "验证换绑前的原手机号",
+        "tags": [
+          "system/user/self",
+          "systemUserSelf"
+        ],
+        "x-action": "bind",
+        "x-auth-type": "all",
+        "x-group": "system/user/self",
+        "x-log-mode": "3",
+        "x-oper-type": "bind",
+        "x-resource": "system/user/self"
+      }
+    },
     "/api/v1/system/user/self/tenant/delete": {
       "post": {
         "description": "业务说明：当前用户退出当前所在的租户。退出后用户不再属于该租户，失去该租户的所有权限和数据访问资格。用于用户主动离开租户、清理租户归属等场景。退出后需切换到其他租户或重新加入。",
@@ -28221,6 +29175,424 @@
         "x-group": "system/user/self",
         "x-log-mode": "3",
         "x-oper-type": "login",
+        "x-resource": "system/user/self"
+      }
+    },
+    "/api/v1/system/user/self/third-binding/approve": {
+      "post": {
+        "description": "业务说明：手机显式确认后以当前微信授权码证明身份，不自动登录或转移其他账号绑定。",
+        "operationId": "postApiV1SystemUserSelfThird-bindingApprove",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThirdBindingApproveReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ThirdBindingResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "确认微信小程序绑定授权",
+        "tags": [
+          "system/user/self",
+          "systemUserSelf"
+        ],
+        "x-action": "update",
+        "x-auth-type": "public",
+        "x-group": "system/user/self",
+        "x-log-mode": "3",
+        "x-oper-type": "update",
+        "x-resource": "system/user/self"
+      }
+    },
+    "/api/v1/system/user/self/third-binding/cancel": {
+      "post": {
+        "description": "业务说明：撤销本人尚未执行的授权会话，不删除原绑定。",
+        "operationId": "postApiV1SystemUserSelfThird-bindingCancel",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThirdBindingStateReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ThirdBindingResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "取消第三方绑定授权",
+        "tags": [
+          "system/user/self",
+          "systemUserSelf"
+        ],
+        "x-action": "update",
+        "x-auth-type": "all",
+        "x-group": "system/user/self",
+        "x-log-mode": "3",
+        "x-oper-type": "update",
+        "x-resource": "system/user/self"
+      }
+    },
+    "/api/v1/system/user/self/third-binding/complete": {
+      "post": {
+        "description": "业务说明：验证授权码及会话归属后原子绑定，拒绝转移其他用户的第三方身份。",
+        "operationId": "postApiV1SystemUserSelfThird-bindingComplete",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThirdBindingCompleteReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ThirdBindingResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "完成第三方绑定或换绑",
+        "tags": [
+          "system/user/self",
+          "systemUserSelf"
+        ],
+        "x-action": "update",
+        "x-auth-type": "all",
+        "x-group": "system/user/self",
+        "x-log-mode": "3",
+        "x-oper-type": "update",
+        "x-resource": "system/user/self"
+      }
+    },
+    "/api/v1/system/user/self/third-binding/delete": {
+      "post": {
+        "description": "业务说明：仅解绑本人指定记录，保留至少一种登录方式。",
+        "operationId": "postApiV1SystemUserSelfThird-bindingDelete",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThirdBindingIDReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "解绑本人第三方账号",
+        "tags": [
+          "system/user/self",
+          "systemUserSelf"
+        ],
+        "x-action": "delete",
+        "x-auth-type": "all",
+        "x-group": "system/user/self",
+        "x-log-mode": "3",
+        "x-oper-type": "delete",
+        "x-resource": "system/user/self"
+      }
+    },
+    "/api/v1/system/user/self/third-binding/get-list": {
+      "post": {
+        "description": "业务说明：仅返回当前用户的绑定状态与已配置的可绑定渠道，不返回完整身份或密钥。",
+        "operationId": "postApiV1SystemUserSelfThird-bindingGet-list",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ThirdBindingListResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "获取本人第三方绑定",
+        "tags": [
+          "system/user/self",
+          "systemUserSelf"
+        ],
+        "x-action": "view",
+        "x-auth-type": "all",
+        "x-group": "system/user/self",
+        "x-log-mode": "3",
+        "x-oper-type": "view",
+        "x-resource": "system/user/self"
+      }
+    },
+    "/api/v1/system/user/self/third-binding/get-one": {
+      "post": {
+        "description": "业务说明：当前用户查询本应用发起的短期授权状态。",
+        "operationId": "postApiV1SystemUserSelfThird-bindingGet-one",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThirdBindingStateReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ThirdBindingResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "查询本人第三方绑定会话",
+        "tags": [
+          "system/user/self",
+          "systemUserSelf"
+        ],
+        "x-action": "view",
+        "x-auth-type": "all",
+        "x-group": "system/user/self",
+        "x-log-mode": "3",
+        "x-oper-type": "view",
+        "x-resource": "system/user/self"
+      }
+    },
+    "/api/v1/system/user/self/third-binding/session/get-one": {
+      "post": {
+        "description": "业务说明：手机凭短期票据查看接收绑定的账号与渠道，不获取登录态。",
+        "operationId": "postApiV1SystemUserSelfThird-bindingSessionGet-one",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThirdBindingStateReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ThirdBindingResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "查看微信绑定确认信息",
+        "tags": [
+          "system/user/self",
+          "systemUserSelf"
+        ],
+        "x-action": "view",
+        "x-auth-type": "public",
+        "x-group": "system/user/self",
+        "x-log-mode": "3",
+        "x-oper-type": "view",
+        "x-resource": "system/user/self"
+      }
+    },
+    "/api/v1/system/user/self/third-binding/start": {
+      "post": {
+        "description": "业务说明：当前用户创建一次性授权会话，换绑成功前保留原绑定。",
+        "operationId": "postApiV1SystemUserSelfThird-bindingStart",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThirdBindingStartReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ThirdBindingResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "发起第三方绑定或换绑",
+        "tags": [
+          "system/user/self",
+          "systemUserSelf"
+        ],
+        "x-action": "update",
+        "x-auth-type": "all",
+        "x-group": "system/user/self",
+        "x-log-mode": "3",
+        "x-oper-type": "update",
         "x-resource": "system/user/self"
       }
     },
@@ -28597,6 +29969,168 @@
         "x-group": "system/user/self",
         "x-log-mode": "3",
         "x-oper-type": "view",
+        "x-resource": "system/user/self"
+      }
+    },
+    "/api/v1/system/user/self/wx-mini-qr/approve": {
+      "post": {
+        "description": "业务说明：已认证小程序用户领取扫码会话，绑定手机号后明确确认或拒绝目标电脑登录，不返回电脑登录令牌。",
+        "operationId": "postApiV1SystemUserSelfWx-mini-qrApprove",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserWxMiniQrApproveReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/UserWxMiniQrResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "小程序领取、确认或拒绝电脑登录",
+        "tags": [
+          "system/user/self",
+          "systemUserSelf"
+        ],
+        "x-action": "login",
+        "x-auth-type": "all",
+        "x-group": "system/user/self",
+        "x-log-mode": "3",
+        "x-oper-type": "login",
+        "x-resource": "system/user/self"
+      }
+    },
+    "/api/v1/system/user/self/wx-mini-qr/poll": {
+      "post": {
+        "description": "业务说明：电脑携带独立查询凭证获取状态、取消会话或一次性兑换标准 Web 登录结果，不能提交手机确认动作。",
+        "operationId": "postApiV1SystemUserSelfWx-mini-qrPoll",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserWxMiniQrPollReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/UserWxMiniQrResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "查询或兑换微信小程序扫码登录结果",
+        "tags": [
+          "system/user/self",
+          "systemUserSelf"
+        ],
+        "x-action": "login",
+        "x-auth-type": "public",
+        "x-group": "system/user/self",
+        "x-log-mode": "3",
+        "x-oper-type": "login",
+        "x-resource": "system/user/self"
+      }
+    },
+    "/api/v1/system/user/self/wx-mini-qr/start": {
+      "post": {
+        "description": "业务说明：依据当前应用的小程序配置创建五分钟扫码会话，仅向电脑返回查询凭证，二维码只携带手机票据。",
+        "operationId": "postApiV1SystemUserSelfWx-mini-qrStart",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserWxMiniQrStartReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/UserWxMiniQrResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "创建微信小程序扫码登录会话",
+        "tags": [
+          "system/user/self",
+          "systemUserSelf"
+        ],
+        "x-action": "login",
+        "x-auth-type": "public",
+        "x-group": "system/user/self",
+        "x-log-mode": "3",
+        "x-oper-type": "login",
         "x-resource": "system/user/self"
       }
     },

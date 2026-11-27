@@ -1,0 +1,128 @@
+// 文件说明：面板资产与三层绑定 RPC 合同；复杂只读结果采用业务 JSON 保留物模型原始参数类型。
+syntax = "proto3";
+option go_package = "/dm";
+package dm;
+
+// PanelPage 定义面板业务参数或结果。
+message PanelPage {
+  int64 page = 1; // 页码，从 1 开始
+  int64 size = 2; // 每页数量，最大 100
+}
+
+// PanelListReq 定义面板业务参数或结果。
+message PanelListReq {
+  PanelPage page = 1; // 分页信息
+  string name = 2; // 名称模糊筛选
+  string ownerScope = 3; // current/common，省略查询可见并集
+  string targetType = 4; // 与targetID成对传入，按真实绑定目标检查兼容性
+  string targetID = 5; // 当前设备真实ID、产品标识或品类ID
+}
+
+// PanelIDReq 定义面板业务参数或结果。
+message PanelIDReq {
+  string panelID = 1; // 不可变资产 ID
+}
+
+// PanelImportReq 定义面板业务参数或结果。
+message PanelImportReq {
+  string filePath = 1; // 当前用户临时上传返回的 ZIP 路径
+  string ownerScope = 2; // 兼容旧归属参数，最终由当前身份决定
+  string name = 3; // 非空时覆盖清单名称并启用备注覆盖
+  string desc = 4; // 名称覆盖时使用的备注，空串表示清除
+}
+
+// PanelBuiltinEnsureReq 仅供受信任的系统初始化使用，包内容仍须通过面板合同校验。
+message PanelBuiltinEnsureReq {
+  string productID = 1; // 已核实的公共产品标识
+  bytes packageZip = 2; // 内置面板 ZIP
+}
+
+// PanelUpdateReq 定义原位更新参数，摘要用于阻止覆盖并发修改。
+message PanelUpdateReq {
+  string panelID = 1; // 保留的面板 ID
+  string expectedPackageHash = 2; // 打开更新弹窗时读取的完整摘要
+  string filePath = 3; // 当前账号临时上传的 ZIP 路径
+  string name = 4; // 更新名称，空值沿用包内名称
+  string desc = 5; // 名称非空时替换备注，允许清空
+}
+
+// PanelTargetReq 定义面板业务参数或结果。
+message PanelTargetReq {
+  string targetType = 1; // device/product/category 目标层级
+  string targetID = 2; // 真实设备 ID、产品标识或品类 ID
+  string platform = 3; // 目标终端，默认 web
+  string sdkVersion = 4; // 宿主 SDK 版本，默认 1.0.0
+}
+
+// PanelBindingUpdateReq 定义面板业务参数或结果。
+message PanelBindingUpdateReq {
+  string targetType = 1; // 目标层级
+  string targetID = 2; // 目标真实标识
+  string mode = 3; // inherit/panel/builtin 绑定模式
+  string panelID = 4; // panel 模式的资产 ID
+  int64 expectedRevision = 5; // 读取时的配置版本，无记录为 0
+  bool acknowledgeFallback = 6; // 是否确认继承对象降级
+  string impactToken = 7; // 服务端上次返回的影响确认摘要
+}
+
+// PanelBindingsListReq 定义面板业务参数或结果。
+message PanelBindingsListReq {
+  string panelID = 1; // 查询直接引用的资产 ID
+  string targetType = 2; // 可选目标类型筛选
+  PanelPage page = 3; // 分页信息
+}
+
+// PanelResolveReq 定义面板业务参数或结果。
+message PanelResolveReq {
+  string productID = 1; // 产品标识
+  string deviceName = 2; // 产品内设备名，省略只解析产品默认
+  string platform = 3; // web/h5/appAndroid/appIos/mini
+  string sdkVersion = 4; // 宿主支持的 SDK 版本
+}
+
+// PanelAssetReq 定义面板业务参数或结果。
+message PanelAssetReq {
+  string grant = 1; // 只读资产短期授权
+  string panelID = 2; // 授权限定的资产 ID
+  string path = 3; // 下载清单内的相对文件路径
+}
+
+// PanelResult 定义面板业务参数或结果。
+message PanelResult {
+  string json = 1; // 按面板业务合同序列化的结构化 JSON，HTTP 网关解码后返回，不是任意 API 代理
+}
+
+// PanelAssetResp 定义面板业务参数或结果。
+message PanelAssetResp {
+  bytes body = 1; // 校验后静态资源字节
+  string contentType = 2; // 静态资源 MIME 类型
+  int64 expiresAt = 3; // 资源授权到期毫秒，HTTP私有缓存不得越过此时刻
+}
+
+// PanelManage 提供限定面板资产和绑定管理，不接收任意 API 路径。
+service PanelManage {
+  // 查询面板资产列表
+  rpc panelInfoGetList(PanelListReq) returns (PanelResult);
+  // 查询面板详情与模拟预览入口
+  rpc panelInfoGetOne(PanelIDReq) returns (PanelResult);
+  // 校验并导入不可变面板包
+  rpc panelPackageImport(PanelImportReq) returns (PanelResult);
+  // 幂等创建系统内置面板并在安全条件下绑定产品
+  rpc panelBuiltinEnsure(PanelBuiltinEnsureReq) returns (PanelResult);
+  // 导入新版本并保留面板身份及全部绑定
+  rpc panelPackageUpdate(PanelUpdateReq) returns (PanelResult);
+  // 导出可再次导入的面板 ZIP
+  rpc panelPackageExport(PanelIDReq) returns (PanelResult);
+  // 删除没有直接引用的面板资产
+  rpc panelInfoDelete(PanelIDReq) returns (PanelResult);
+  // 读取目标本层配置和继承结果
+  rpc panelBindingGetOne(PanelTargetReq) returns (PanelResult);
+  // 版本校验后保存绑定并确认降级影响
+  rpc panelBindingUpdate(PanelBindingUpdateReq) returns (PanelResult);
+  // 查询面板的有权直接引用
+  rpc panelBindingGetList(PanelBindingsListReq) returns (PanelResult);
+  // 按设备产品品类解析运行面板
+  rpc panelResolve(PanelResolveReq) returns (PanelResult);
+  // 根据短期资产授权读取已校验静态资源。
+  rpc panelAssetRead(PanelAssetReq) returns (PanelAssetResp);
+}

@@ -13,7 +13,32 @@ import "../common.api"
 
 
 
+type AvDeviceAccessState {
+    DeviceID string `json:"deviceID"` // 协议接入标识
+    Transport string `json:"transport"` // 接入协议
+    Status string `json:"status"` // 独立连接状态
+    CatalogSynced bool `json:"catalogSynced"` // 国标目录完成状态
+    CatalogError string `json:"catalogError,optional"` // 同步失败代码
+    StreamNum int64 `json:"streamNum"` // 协议上报通道数
+}
+
 type AvDeviceInfo {
+    ParentDeviceID string `json:"parentDeviceID,optional"` // 附加接入所属的业务设备
+    Accesses []AvDeviceAccessState `json:"accesses,optional"` // 各协议独立状态，不含凭据
+    GB28181Version string `json:"gb28181Version,optional"` // 设备 REGISTER 的 X-GB-Ver 原值，空表示未声明
+    GB28181Charset string `json:"gb28181Charset,optional"` // 最近一条有效 XML 消息的字符编码
+    RegisterExpires int64 `json:"registerExpires,optional"` // 设备请求的注册有效期（秒），与平台登记到期时间区分
+    HeartbeatInterval int64 `json:"heartbeatInterval,optional"` // BasicParam 上报的心跳周期（秒），0 表示未上报
+    HeartbeatCount int64 `json:"heartbeatCount,optional"` // BasicParam 上报的最大心跳超时次数，0 表示未上报
+    LastKeepaliveTime int64 `json:"lastKeepaliveTime,optional"` // 最近一次真实心跳时间（Unix 秒），注册不计为心跳
+    GB28181SipID string `json:"gb28181SipID,optional"` // 国标设备 SIP ID，详情兼容旧记录的设备 ID
+    GB28181Realm string `json:"gb28181Realm,optional"` // 国标域，详情在设备未单独配置时返回当前平台域
+    DeviceType string `json:"deviceType,optional"` // 设备类型，与接入形态联动
+    GroupID string `json:"groupID,optional"` // 所属分组
+    CatalogSynced bool `json:"catalogSynced,optional"` // 是否已完成国标目录同步，区分零通道和待同步
+    CatalogError string `json:"catalogError,optional"` // 目录结果代码：channelConflict/syncFailed/incomplete/noChannels，空表示无错误
+    ReservedChannelCodes []string `json:"reservedChannelCodes,optional"` // 已预生成但不计入实际通道的编码
+    SIPTransport string `json:"sipTransport,optional"` // 设备端信令传输方式
     DeviceID        string `json:"deviceID"`        // 设备唯一标识
     DeviceName      string `json:"deviceName"`      // 设备名称
     Transport       string `json:"transport"`       // 传输协议
@@ -73,6 +98,7 @@ type AvDeviceInfoGetOneReq {
 }
 
 type AvDeviceInfoGetListReq {
+    IncludeAccess bool `json:"includeAccess,optional"` // 管理原始接入档案，默认聚合业务设备
     PageInfo
     DeviceName string `json:"deviceName,optional"` // 按名称模糊查询
     Transport  string `json:"transport,optional"`  // 按协议过滤

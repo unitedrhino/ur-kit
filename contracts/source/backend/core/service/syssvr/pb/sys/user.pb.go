@@ -1022,6 +1022,160 @@ func (x *UserLoginResp) GetToken() *JwtToken {
 	return nil
 }
 
+// UserWxMiniQrReq 描述扫码会话操作，身份和应用来自认证上下文。
+type UserWxMiniQrReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Action        string                 `protobuf:"bytes,1,opt,name=action,proto3" json:"action,omitempty"`       // 操作：create/status/exchange/cancel/claim/confirm/reject。
+	Ticket        string                 `protobuf:"bytes,2,opt,name=ticket,proto3" json:"ticket,omitempty"`       // 随机扫码票据。
+	PollToken     string                 `protobuf:"bytes,3,opt,name=pollToken,proto3" json:"pollToken,omitempty"` // 仅电脑持有的查询及兑换凭证。
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UserWxMiniQrReq) Reset() {
+	*x = UserWxMiniQrReq{}
+	mi := &file_user_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UserWxMiniQrReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UserWxMiniQrReq) ProtoMessage() {}
+
+func (x *UserWxMiniQrReq) ProtoReflect() protoreflect.Message {
+	mi := &file_user_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UserWxMiniQrReq.ProtoReflect.Descriptor instead.
+func (*UserWxMiniQrReq) Descriptor() ([]byte, []int) {
+	return file_user_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *UserWxMiniQrReq) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *UserWxMiniQrReq) GetTicket() string {
+	if x != nil {
+		return x.Ticket
+	}
+	return ""
+}
+
+func (x *UserWxMiniQrReq) GetPollToken() string {
+	if x != nil {
+		return x.PollToken
+	}
+	return ""
+}
+
+// UserWxMiniQrResp 返回公开会话信息；仅电脑兑换成功时返回标准登录结果。
+type UserWxMiniQrResp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ticket        string                 `protobuf:"bytes,1,opt,name=ticket,proto3" json:"ticket,omitempty"`        // 仅创建时返回的扫码票据。
+	PollToken     string                 `protobuf:"bytes,2,opt,name=pollToken,proto3" json:"pollToken,omitempty"`  // 仅创建时向电脑返回的查询凭证。
+	UrlLink       string                 `protobuf:"bytes,3,opt,name=urlLink,proto3" json:"urlLink,omitempty"`      // 默认首页接收票据的微信 URL Link。
+	Status        string                 `protobuf:"bytes,4,opt,name=status,proto3" json:"status,omitempty"`        // pending/scanned/confirmed/cancelled/exchanging/consumed/expired。
+	ExpiresAt     int64                  `protobuf:"varint,5,opt,name=expiresAt,proto3" json:"expiresAt,omitempty"` // 过期毫秒时间戳。
+	AppName       string                 `protobuf:"bytes,6,opt,name=appName,proto3" json:"appName,omitempty"`      // 目标 Web 应用名称。
+	Login         *UserLoginResp         `protobuf:"bytes,7,opt,name=login,proto3" json:"login,omitempty"`          // 仅兑换成功时返回目标 Web 应用的登录结果。
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UserWxMiniQrResp) Reset() {
+	*x = UserWxMiniQrResp{}
+	mi := &file_user_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UserWxMiniQrResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UserWxMiniQrResp) ProtoMessage() {}
+
+func (x *UserWxMiniQrResp) ProtoReflect() protoreflect.Message {
+	mi := &file_user_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UserWxMiniQrResp.ProtoReflect.Descriptor instead.
+func (*UserWxMiniQrResp) Descriptor() ([]byte, []int) {
+	return file_user_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *UserWxMiniQrResp) GetTicket() string {
+	if x != nil {
+		return x.Ticket
+	}
+	return ""
+}
+
+func (x *UserWxMiniQrResp) GetPollToken() string {
+	if x != nil {
+		return x.PollToken
+	}
+	return ""
+}
+
+func (x *UserWxMiniQrResp) GetUrlLink() string {
+	if x != nil {
+		return x.UrlLink
+	}
+	return ""
+}
+
+func (x *UserWxMiniQrResp) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *UserWxMiniQrResp) GetExpiresAt() int64 {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return 0
+}
+
+func (x *UserWxMiniQrResp) GetAppName() string {
+	if x != nil {
+		return x.AppName
+	}
+	return ""
+}
+
+func (x *UserWxMiniQrResp) GetLogin() *UserLoginResp {
+	if x != nil {
+		return x.Login
+	}
+	return nil
+}
+
 type UserThirdAuthStartReq struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Provider      string                 `protobuf:"bytes,1,opt,name=provider,proto3" json:"provider,omitempty"`
@@ -1032,7 +1186,7 @@ type UserThirdAuthStartReq struct {
 
 func (x *UserThirdAuthStartReq) Reset() {
 	*x = UserThirdAuthStartReq{}
-	mi := &file_user_proto_msgTypes[14]
+	mi := &file_user_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1044,7 +1198,7 @@ func (x *UserThirdAuthStartReq) String() string {
 func (*UserThirdAuthStartReq) ProtoMessage() {}
 
 func (x *UserThirdAuthStartReq) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[14]
+	mi := &file_user_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1057,7 +1211,7 @@ func (x *UserThirdAuthStartReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserThirdAuthStartReq.ProtoReflect.Descriptor instead.
 func (*UserThirdAuthStartReq) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{14}
+	return file_user_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *UserThirdAuthStartReq) GetProvider() string {
@@ -1084,7 +1238,7 @@ type UserThirdAuthStartResp struct {
 
 func (x *UserThirdAuthStartResp) Reset() {
 	*x = UserThirdAuthStartResp{}
-	mi := &file_user_proto_msgTypes[15]
+	mi := &file_user_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1096,7 +1250,7 @@ func (x *UserThirdAuthStartResp) String() string {
 func (*UserThirdAuthStartResp) ProtoMessage() {}
 
 func (x *UserThirdAuthStartResp) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[15]
+	mi := &file_user_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1109,7 +1263,7 @@ func (x *UserThirdAuthStartResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserThirdAuthStartResp.ProtoReflect.Descriptor instead.
 func (*UserThirdAuthStartResp) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{15}
+	return file_user_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *UserThirdAuthStartResp) GetAuthUrl() string {
@@ -1140,7 +1294,7 @@ type UserThirdLoginReq struct {
 
 func (x *UserThirdLoginReq) Reset() {
 	*x = UserThirdLoginReq{}
-	mi := &file_user_proto_msgTypes[16]
+	mi := &file_user_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1152,7 +1306,7 @@ func (x *UserThirdLoginReq) String() string {
 func (*UserThirdLoginReq) ProtoMessage() {}
 
 func (x *UserThirdLoginReq) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[16]
+	mi := &file_user_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1165,7 +1319,7 @@ func (x *UserThirdLoginReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserThirdLoginReq.ProtoReflect.Descriptor instead.
 func (*UserThirdLoginReq) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{16}
+	return file_user_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *UserThirdLoginReq) GetProvider() string {
@@ -1223,7 +1377,7 @@ type UserThirdLoginResp struct {
 
 func (x *UserThirdLoginResp) Reset() {
 	*x = UserThirdLoginResp{}
-	mi := &file_user_proto_msgTypes[17]
+	mi := &file_user_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1235,7 +1389,7 @@ func (x *UserThirdLoginResp) String() string {
 func (*UserThirdLoginResp) ProtoMessage() {}
 
 func (x *UserThirdLoginResp) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[17]
+	mi := &file_user_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1248,7 +1402,7 @@ func (x *UserThirdLoginResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserThirdLoginResp.ProtoReflect.Descriptor instead.
 func (*UserThirdLoginResp) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{17}
+	return file_user_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *UserThirdLoginResp) GetStatus() string {
@@ -1303,7 +1457,7 @@ type UserThirdRegisterReq struct {
 
 func (x *UserThirdRegisterReq) Reset() {
 	*x = UserThirdRegisterReq{}
-	mi := &file_user_proto_msgTypes[18]
+	mi := &file_user_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1315,7 +1469,7 @@ func (x *UserThirdRegisterReq) String() string {
 func (*UserThirdRegisterReq) ProtoMessage() {}
 
 func (x *UserThirdRegisterReq) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[18]
+	mi := &file_user_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1328,7 +1482,7 @@ func (x *UserThirdRegisterReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserThirdRegisterReq.ProtoReflect.Descriptor instead.
 func (*UserThirdRegisterReq) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{18}
+	return file_user_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *UserThirdRegisterReq) GetPendingToken() string {
@@ -1403,7 +1557,7 @@ type UserLogoutReq struct {
 
 func (x *UserLogoutReq) Reset() {
 	*x = UserLogoutReq{}
-	mi := &file_user_proto_msgTypes[19]
+	mi := &file_user_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1415,7 +1569,7 @@ func (x *UserLogoutReq) String() string {
 func (*UserLogoutReq) ProtoMessage() {}
 
 func (x *UserLogoutReq) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[19]
+	mi := &file_user_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1428,7 +1582,7 @@ func (x *UserLogoutReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserLogoutReq.ProtoReflect.Descriptor instead.
 func (*UserLogoutReq) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{19}
+	return file_user_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *UserLogoutReq) GetToken() string {
@@ -1451,7 +1605,7 @@ type UserForgetPwdReq struct {
 
 func (x *UserForgetPwdReq) Reset() {
 	*x = UserForgetPwdReq{}
-	mi := &file_user_proto_msgTypes[20]
+	mi := &file_user_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1463,7 +1617,7 @@ func (x *UserForgetPwdReq) String() string {
 func (*UserForgetPwdReq) ProtoMessage() {}
 
 func (x *UserForgetPwdReq) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[20]
+	mi := &file_user_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1476,7 +1630,7 @@ func (x *UserForgetPwdReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserForgetPwdReq.ProtoReflect.Descriptor instead.
 func (*UserForgetPwdReq) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{20}
+	return file_user_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *UserForgetPwdReq) GetAccount() string {
@@ -1528,7 +1682,7 @@ type UserCaptchaReq struct {
 
 func (x *UserCaptchaReq) Reset() {
 	*x = UserCaptchaReq{}
-	mi := &file_user_proto_msgTypes[21]
+	mi := &file_user_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1540,7 +1694,7 @@ func (x *UserCaptchaReq) String() string {
 func (*UserCaptchaReq) ProtoMessage() {}
 
 func (x *UserCaptchaReq) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[21]
+	mi := &file_user_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1553,7 +1707,7 @@ func (x *UserCaptchaReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserCaptchaReq.ProtoReflect.Descriptor instead.
 func (*UserCaptchaReq) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{21}
+	return file_user_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *UserCaptchaReq) GetAccount() string {
@@ -1609,7 +1763,7 @@ type UserCaptchaResp struct {
 
 func (x *UserCaptchaResp) Reset() {
 	*x = UserCaptchaResp{}
-	mi := &file_user_proto_msgTypes[22]
+	mi := &file_user_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1621,7 +1775,7 @@ func (x *UserCaptchaResp) String() string {
 func (*UserCaptchaResp) ProtoMessage() {}
 
 func (x *UserCaptchaResp) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[22]
+	mi := &file_user_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1634,7 +1788,7 @@ func (x *UserCaptchaResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserCaptchaResp.ProtoReflect.Descriptor instead.
 func (*UserCaptchaResp) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{22}
+	return file_user_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *UserCaptchaResp) GetCodeID() string {
@@ -1672,7 +1826,7 @@ type UserCheckTokenReq struct {
 
 func (x *UserCheckTokenReq) Reset() {
 	*x = UserCheckTokenReq{}
-	mi := &file_user_proto_msgTypes[23]
+	mi := &file_user_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1684,7 +1838,7 @@ func (x *UserCheckTokenReq) String() string {
 func (*UserCheckTokenReq) ProtoMessage() {}
 
 func (x *UserCheckTokenReq) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[23]
+	mi := &file_user_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1697,7 +1851,7 @@ func (x *UserCheckTokenReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserCheckTokenReq.ProtoReflect.Descriptor instead.
 func (*UserCheckTokenReq) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{23}
+	return file_user_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *UserCheckTokenReq) GetToken() string {
@@ -1767,7 +1921,7 @@ type UserCheckTokenResp struct {
 
 func (x *UserCheckTokenResp) Reset() {
 	*x = UserCheckTokenResp{}
-	mi := &file_user_proto_msgTypes[24]
+	mi := &file_user_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1779,7 +1933,7 @@ func (x *UserCheckTokenResp) String() string {
 func (*UserCheckTokenResp) ProtoMessage() {}
 
 func (x *UserCheckTokenResp) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[24]
+	mi := &file_user_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1792,7 +1946,7 @@ func (x *UserCheckTokenResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserCheckTokenResp.ProtoReflect.Descriptor instead.
 func (*UserCheckTokenResp) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{24}
+	return file_user_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *UserCheckTokenResp) GetToken() string {
@@ -1932,7 +2086,7 @@ type UserRegisterReq struct {
 
 func (x *UserRegisterReq) Reset() {
 	*x = UserRegisterReq{}
-	mi := &file_user_proto_msgTypes[25]
+	mi := &file_user_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1944,7 +2098,7 @@ func (x *UserRegisterReq) String() string {
 func (*UserRegisterReq) ProtoMessage() {}
 
 func (x *UserRegisterReq) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[25]
+	mi := &file_user_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1957,7 +2111,7 @@ func (x *UserRegisterReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserRegisterReq.ProtoReflect.Descriptor instead.
 func (*UserRegisterReq) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{25}
+	return file_user_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *UserRegisterReq) GetRegType() string {
@@ -2042,7 +2196,7 @@ type UserBindAccountReq struct {
 
 func (x *UserBindAccountReq) Reset() {
 	*x = UserBindAccountReq{}
-	mi := &file_user_proto_msgTypes[26]
+	mi := &file_user_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2054,7 +2208,7 @@ func (x *UserBindAccountReq) String() string {
 func (*UserBindAccountReq) ProtoMessage() {}
 
 func (x *UserBindAccountReq) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[26]
+	mi := &file_user_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2067,7 +2221,7 @@ func (x *UserBindAccountReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserBindAccountReq.ProtoReflect.Descriptor instead.
 func (*UserBindAccountReq) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{26}
+	return file_user_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *UserBindAccountReq) GetType() string {
@@ -2098,6 +2252,258 @@ func (x *UserBindAccountReq) GetCodeID() string {
 	return ""
 }
 
+type UserSecurityPrepareReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Operation     string                 `protobuf:"bytes,1,opt,name=operation,proto3" json:"operation,omitempty"` // link 或 replace
+	Type          string                 `protobuf:"bytes,2,opt,name=type,proto3" json:"type,omitempty"`           // wxOpen、huawei、apple、google、phone、email
+	Account       string                 `protobuf:"bytes,3,opt,name=account,proto3" json:"account,omitempty"`     // 新手机号或邮箱；匿名首绑微信/华为时为现有手机号
+	Code          string                 `protobuf:"bytes,4,opt,name=code,proto3" json:"code,omitempty"`           // 新联系方式验证码或新第三方授权码
+	CodeID        string                 `protobuf:"bytes,5,opt,name=codeID,proto3" json:"codeID,omitempty"`
+	OldType       string                 `protobuf:"bytes,6,opt,name=oldType,proto3" json:"oldType,omitempty"` // phone、email、pwd、oneClick
+	OldCode       string                 `protobuf:"bytes,7,opt,name=oldCode,proto3" json:"oldCode,omitempty"`
+	OldCodeID     string                 `protobuf:"bytes,8,opt,name=oldCodeID,proto3" json:"oldCodeID,omitempty"`
+	SecondType    string                 `protobuf:"bytes,9,opt,name=secondType,proto3" json:"secondType,omitempty"` // 风险加验的另一项旧凭据
+	SecondCode    string                 `protobuf:"bytes,10,opt,name=secondCode,proto3" json:"secondCode,omitempty"`
+	SecondCodeID  string                 `protobuf:"bytes,11,opt,name=secondCodeID,proto3" json:"secondCodeID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UserSecurityPrepareReq) Reset() {
+	*x = UserSecurityPrepareReq{}
+	mi := &file_user_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UserSecurityPrepareReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UserSecurityPrepareReq) ProtoMessage() {}
+
+func (x *UserSecurityPrepareReq) ProtoReflect() protoreflect.Message {
+	mi := &file_user_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UserSecurityPrepareReq.ProtoReflect.Descriptor instead.
+func (*UserSecurityPrepareReq) Descriptor() ([]byte, []int) {
+	return file_user_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *UserSecurityPrepareReq) GetOperation() string {
+	if x != nil {
+		return x.Operation
+	}
+	return ""
+}
+
+func (x *UserSecurityPrepareReq) GetType() string {
+	if x != nil {
+		return x.Type
+	}
+	return ""
+}
+
+func (x *UserSecurityPrepareReq) GetAccount() string {
+	if x != nil {
+		return x.Account
+	}
+	return ""
+}
+
+func (x *UserSecurityPrepareReq) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
+func (x *UserSecurityPrepareReq) GetCodeID() string {
+	if x != nil {
+		return x.CodeID
+	}
+	return ""
+}
+
+func (x *UserSecurityPrepareReq) GetOldType() string {
+	if x != nil {
+		return x.OldType
+	}
+	return ""
+}
+
+func (x *UserSecurityPrepareReq) GetOldCode() string {
+	if x != nil {
+		return x.OldCode
+	}
+	return ""
+}
+
+func (x *UserSecurityPrepareReq) GetOldCodeID() string {
+	if x != nil {
+		return x.OldCodeID
+	}
+	return ""
+}
+
+func (x *UserSecurityPrepareReq) GetSecondType() string {
+	if x != nil {
+		return x.SecondType
+	}
+	return ""
+}
+
+func (x *UserSecurityPrepareReq) GetSecondCode() string {
+	if x != nil {
+		return x.SecondCode
+	}
+	return ""
+}
+
+func (x *UserSecurityPrepareReq) GetSecondCodeID() string {
+	if x != nil {
+		return x.SecondCodeID
+	}
+	return ""
+}
+
+type UserSecurityPrepareResp struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	RequestID      string                 `protobuf:"bytes,1,opt,name=requestID,proto3" json:"requestID,omitempty"`
+	MaskedAccount  string                 `protobuf:"bytes,2,opt,name=maskedAccount,proto3" json:"maskedAccount,omitempty"`
+	ExpiresAt      int64                  `protobuf:"varint,3,opt,name=expiresAt,proto3" json:"expiresAt,omitempty"`
+	MaskedTarget   string                 `protobuf:"bytes,4,opt,name=maskedTarget,proto3" json:"maskedTarget,omitempty"`      // 仅目标身份的脱敏展示，不包含合并说明
+	MergeRequired  bool                   `protobuf:"varint,5,opt,name=mergeRequired,proto3" json:"mergeRequired,omitempty"`   // 目标身份已属于其他账号，确认前必须展示合并说明
+	MergeHasAssets bool                   `protobuf:"varint,6,opt,name=mergeHasAssets,proto3" json:"mergeHasAssets,omitempty"` // 来源账号有设备或收到的设备分享
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *UserSecurityPrepareResp) Reset() {
+	*x = UserSecurityPrepareResp{}
+	mi := &file_user_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UserSecurityPrepareResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UserSecurityPrepareResp) ProtoMessage() {}
+
+func (x *UserSecurityPrepareResp) ProtoReflect() protoreflect.Message {
+	mi := &file_user_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UserSecurityPrepareResp.ProtoReflect.Descriptor instead.
+func (*UserSecurityPrepareResp) Descriptor() ([]byte, []int) {
+	return file_user_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *UserSecurityPrepareResp) GetRequestID() string {
+	if x != nil {
+		return x.RequestID
+	}
+	return ""
+}
+
+func (x *UserSecurityPrepareResp) GetMaskedAccount() string {
+	if x != nil {
+		return x.MaskedAccount
+	}
+	return ""
+}
+
+func (x *UserSecurityPrepareResp) GetExpiresAt() int64 {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return 0
+}
+
+func (x *UserSecurityPrepareResp) GetMaskedTarget() string {
+	if x != nil {
+		return x.MaskedTarget
+	}
+	return ""
+}
+
+func (x *UserSecurityPrepareResp) GetMergeRequired() bool {
+	if x != nil {
+		return x.MergeRequired
+	}
+	return false
+}
+
+func (x *UserSecurityPrepareResp) GetMergeHasAssets() bool {
+	if x != nil {
+		return x.MergeHasAssets
+	}
+	return false
+}
+
+type UserSecurityConfirmReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RequestID     string                 `protobuf:"bytes,1,opt,name=requestID,proto3" json:"requestID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UserSecurityConfirmReq) Reset() {
+	*x = UserSecurityConfirmReq{}
+	mi := &file_user_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UserSecurityConfirmReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UserSecurityConfirmReq) ProtoMessage() {}
+
+func (x *UserSecurityConfirmReq) ProtoReflect() protoreflect.Message {
+	mi := &file_user_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UserSecurityConfirmReq.ProtoReflect.Descriptor instead.
+func (*UserSecurityConfirmReq) Descriptor() ([]byte, []int) {
+	return file_user_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *UserSecurityConfirmReq) GetRequestID() string {
+	if x != nil {
+		return x.RequestID
+	}
+	return ""
+}
+
 type UserRoleGetListReq struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	UserID        int64                  `protobuf:"varint,1,opt,name=userID,proto3" json:"userID,omitempty"`
@@ -2107,7 +2513,7 @@ type UserRoleGetListReq struct {
 
 func (x *UserRoleGetListReq) Reset() {
 	*x = UserRoleGetListReq{}
-	mi := &file_user_proto_msgTypes[27]
+	mi := &file_user_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2119,7 +2525,7 @@ func (x *UserRoleGetListReq) String() string {
 func (*UserRoleGetListReq) ProtoMessage() {}
 
 func (x *UserRoleGetListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[27]
+	mi := &file_user_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2132,7 +2538,7 @@ func (x *UserRoleGetListReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserRoleGetListReq.ProtoReflect.Descriptor instead.
 func (*UserRoleGetListReq) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{27}
+	return file_user_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *UserRoleGetListReq) GetUserID() int64 {
@@ -2152,7 +2558,7 @@ type UserRoleGetListResp struct {
 
 func (x *UserRoleGetListResp) Reset() {
 	*x = UserRoleGetListResp{}
-	mi := &file_user_proto_msgTypes[28]
+	mi := &file_user_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2164,7 +2570,7 @@ func (x *UserRoleGetListResp) String() string {
 func (*UserRoleGetListResp) ProtoMessage() {}
 
 func (x *UserRoleGetListResp) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[28]
+	mi := &file_user_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2177,7 +2583,7 @@ func (x *UserRoleGetListResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserRoleGetListResp.ProtoReflect.Descriptor instead.
 func (*UserRoleGetListResp) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{28}
+	return file_user_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *UserRoleGetListResp) GetTotal() int64 {
@@ -2205,7 +2611,7 @@ type UserRoleBatchUpdateReq struct {
 
 func (x *UserRoleBatchUpdateReq) Reset() {
 	*x = UserRoleBatchUpdateReq{}
-	mi := &file_user_proto_msgTypes[29]
+	mi := &file_user_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2217,7 +2623,7 @@ func (x *UserRoleBatchUpdateReq) String() string {
 func (*UserRoleBatchUpdateReq) ProtoMessage() {}
 
 func (x *UserRoleBatchUpdateReq) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[29]
+	mi := &file_user_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2230,7 +2636,7 @@ func (x *UserRoleBatchUpdateReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserRoleBatchUpdateReq.ProtoReflect.Descriptor instead.
 func (*UserRoleBatchUpdateReq) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{29}
+	return file_user_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *UserRoleBatchUpdateReq) GetUserID() int64 {
@@ -2263,7 +2669,7 @@ type UserDeptGetListReq struct {
 
 func (x *UserDeptGetListReq) Reset() {
 	*x = UserDeptGetListReq{}
-	mi := &file_user_proto_msgTypes[30]
+	mi := &file_user_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2275,7 +2681,7 @@ func (x *UserDeptGetListReq) String() string {
 func (*UserDeptGetListReq) ProtoMessage() {}
 
 func (x *UserDeptGetListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[30]
+	mi := &file_user_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2288,7 +2694,7 @@ func (x *UserDeptGetListReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserDeptGetListReq.ProtoReflect.Descriptor instead.
 func (*UserDeptGetListReq) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{30}
+	return file_user_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *UserDeptGetListReq) GetUserID() int64 {
@@ -2308,7 +2714,7 @@ type UserDeptGetListResp struct {
 
 func (x *UserDeptGetListResp) Reset() {
 	*x = UserDeptGetListResp{}
-	mi := &file_user_proto_msgTypes[31]
+	mi := &file_user_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2320,7 +2726,7 @@ func (x *UserDeptGetListResp) String() string {
 func (*UserDeptGetListResp) ProtoMessage() {}
 
 func (x *UserDeptGetListResp) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[31]
+	mi := &file_user_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2333,7 +2739,7 @@ func (x *UserDeptGetListResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserDeptGetListResp.ProtoReflect.Descriptor instead.
 func (*UserDeptGetListResp) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{31}
+	return file_user_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *UserDeptGetListResp) GetTotal() int64 {
@@ -2360,7 +2766,7 @@ type UserDeptBatchSaveReq struct {
 
 func (x *UserDeptBatchSaveReq) Reset() {
 	*x = UserDeptBatchSaveReq{}
-	mi := &file_user_proto_msgTypes[32]
+	mi := &file_user_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2372,7 +2778,7 @@ func (x *UserDeptBatchSaveReq) String() string {
 func (*UserDeptBatchSaveReq) ProtoMessage() {}
 
 func (x *UserDeptBatchSaveReq) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[32]
+	mi := &file_user_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2385,7 +2791,7 @@ func (x *UserDeptBatchSaveReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserDeptBatchSaveReq.ProtoReflect.Descriptor instead.
 func (*UserDeptBatchSaveReq) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{32}
+	return file_user_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *UserDeptBatchSaveReq) GetUserID() int64 {
@@ -2411,7 +2817,7 @@ type IDList struct {
 
 func (x *IDList) Reset() {
 	*x = IDList{}
-	mi := &file_user_proto_msgTypes[33]
+	mi := &file_user_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2423,7 +2829,7 @@ func (x *IDList) String() string {
 func (*IDList) ProtoMessage() {}
 
 func (x *IDList) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[33]
+	mi := &file_user_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2436,7 +2842,7 @@ func (x *IDList) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IDList.ProtoReflect.Descriptor instead.
 func (*IDList) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{33}
+	return file_user_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *IDList) GetIds() []int64 {
@@ -2462,7 +2868,7 @@ type UserMessageGetListReq struct {
 
 func (x *UserMessageGetListReq) Reset() {
 	*x = UserMessageGetListReq{}
-	mi := &file_user_proto_msgTypes[34]
+	mi := &file_user_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2474,7 +2880,7 @@ func (x *UserMessageGetListReq) String() string {
 func (*UserMessageGetListReq) ProtoMessage() {}
 
 func (x *UserMessageGetListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[34]
+	mi := &file_user_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2487,7 +2893,7 @@ func (x *UserMessageGetListReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserMessageGetListReq.ProtoReflect.Descriptor instead.
 func (*UserMessageGetListReq) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{34}
+	return file_user_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *UserMessageGetListReq) GetPage() *PageInfo {
@@ -2556,7 +2962,7 @@ type UserMessageGetListResp struct {
 
 func (x *UserMessageGetListResp) Reset() {
 	*x = UserMessageGetListResp{}
-	mi := &file_user_proto_msgTypes[35]
+	mi := &file_user_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2568,7 +2974,7 @@ func (x *UserMessageGetListResp) String() string {
 func (*UserMessageGetListResp) ProtoMessage() {}
 
 func (x *UserMessageGetListResp) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[35]
+	mi := &file_user_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2581,7 +2987,7 @@ func (x *UserMessageGetListResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserMessageGetListResp.ProtoReflect.Descriptor instead.
 func (*UserMessageGetListResp) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{35}
+	return file_user_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *UserMessageGetListResp) GetTotal() int64 {
@@ -2607,7 +3013,7 @@ type UserMessageStatisticsResp struct {
 
 func (x *UserMessageStatisticsResp) Reset() {
 	*x = UserMessageStatisticsResp{}
-	mi := &file_user_proto_msgTypes[36]
+	mi := &file_user_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2619,7 +3025,7 @@ func (x *UserMessageStatisticsResp) String() string {
 func (*UserMessageStatisticsResp) ProtoMessage() {}
 
 func (x *UserMessageStatisticsResp) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[36]
+	mi := &file_user_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2632,7 +3038,7 @@ func (x *UserMessageStatisticsResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserMessageStatisticsResp.ProtoReflect.Descriptor instead.
 func (*UserMessageStatisticsResp) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{36}
+	return file_user_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *UserMessageStatisticsResp) GetList() []*UserMessageStatistics {
@@ -2652,7 +3058,7 @@ type UserProfile struct {
 
 func (x *UserProfile) Reset() {
 	*x = UserProfile{}
-	mi := &file_user_proto_msgTypes[37]
+	mi := &file_user_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2664,7 +3070,7 @@ func (x *UserProfile) String() string {
 func (*UserProfile) ProtoMessage() {}
 
 func (x *UserProfile) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[37]
+	mi := &file_user_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2677,7 +3083,7 @@ func (x *UserProfile) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserProfile.ProtoReflect.Descriptor instead.
 func (*UserProfile) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{37}
+	return file_user_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *UserProfile) GetCode() string {
@@ -2703,7 +3109,7 @@ type UserProfileGetListReq struct {
 
 func (x *UserProfileGetListReq) Reset() {
 	*x = UserProfileGetListReq{}
-	mi := &file_user_proto_msgTypes[38]
+	mi := &file_user_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2715,7 +3121,7 @@ func (x *UserProfileGetListReq) String() string {
 func (*UserProfileGetListReq) ProtoMessage() {}
 
 func (x *UserProfileGetListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[38]
+	mi := &file_user_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2728,7 +3134,7 @@ func (x *UserProfileGetListReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserProfileGetListReq.ProtoReflect.Descriptor instead.
 func (*UserProfileGetListReq) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{38}
+	return file_user_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *UserProfileGetListReq) GetCodes() []string {
@@ -2747,7 +3153,7 @@ type UserProfileGetListResp struct {
 
 func (x *UserProfileGetListResp) Reset() {
 	*x = UserProfileGetListResp{}
-	mi := &file_user_proto_msgTypes[39]
+	mi := &file_user_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2759,7 +3165,7 @@ func (x *UserProfileGetListResp) String() string {
 func (*UserProfileGetListResp) ProtoMessage() {}
 
 func (x *UserProfileGetListResp) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[39]
+	mi := &file_user_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2772,7 +3178,7 @@ func (x *UserProfileGetListResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserProfileGetListResp.ProtoReflect.Descriptor instead.
 func (*UserProfileGetListResp) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{39}
+	return file_user_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *UserProfileGetListResp) GetProfiles() []*UserProfile {
@@ -2794,7 +3200,7 @@ type UserPushClientReportReq struct {
 
 func (x *UserPushClientReportReq) Reset() {
 	*x = UserPushClientReportReq{}
-	mi := &file_user_proto_msgTypes[40]
+	mi := &file_user_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2806,7 +3212,7 @@ func (x *UserPushClientReportReq) String() string {
 func (*UserPushClientReportReq) ProtoMessage() {}
 
 func (x *UserPushClientReportReq) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[40]
+	mi := &file_user_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2819,7 +3225,7 @@ func (x *UserPushClientReportReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserPushClientReportReq.ProtoReflect.Descriptor instead.
 func (*UserPushClientReportReq) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{40}
+	return file_user_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *UserPushClientReportReq) GetPushClientId() string {
@@ -2863,7 +3269,7 @@ type DataProject struct {
 
 func (x *DataProject) Reset() {
 	*x = DataProject{}
-	mi := &file_user_proto_msgTypes[41]
+	mi := &file_user_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2875,7 +3281,7 @@ func (x *DataProject) String() string {
 func (*DataProject) ProtoMessage() {}
 
 func (x *DataProject) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[41]
+	mi := &file_user_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2888,7 +3294,7 @@ func (x *DataProject) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DataProject.ProtoReflect.Descriptor instead.
 func (*DataProject) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{41}
+	return file_user_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *DataProject) GetProjectID() int64 {
@@ -2934,7 +3340,7 @@ type DataArea struct {
 
 func (x *DataArea) Reset() {
 	*x = DataArea{}
-	mi := &file_user_proto_msgTypes[42]
+	mi := &file_user_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2946,7 +3352,7 @@ func (x *DataArea) String() string {
 func (*DataArea) ProtoMessage() {}
 
 func (x *DataArea) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[42]
+	mi := &file_user_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2959,7 +3365,7 @@ func (x *DataArea) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DataArea.ProtoReflect.Descriptor instead.
 func (*DataArea) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{42}
+	return file_user_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *DataArea) GetAreaID() int64 {
@@ -3021,7 +3427,7 @@ type UserDataProjectGetListReq struct {
 
 func (x *UserDataProjectGetListReq) Reset() {
 	*x = UserDataProjectGetListReq{}
-	mi := &file_user_proto_msgTypes[43]
+	mi := &file_user_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3033,7 +3439,7 @@ func (x *UserDataProjectGetListReq) String() string {
 func (*UserDataProjectGetListReq) ProtoMessage() {}
 
 func (x *UserDataProjectGetListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[43]
+	mi := &file_user_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3046,7 +3452,7 @@ func (x *UserDataProjectGetListReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserDataProjectGetListReq.ProtoReflect.Descriptor instead.
 func (*UserDataProjectGetListReq) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{43}
+	return file_user_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *UserDataProjectGetListReq) GetPage() *PageInfo {
@@ -3073,7 +3479,7 @@ type UserDataProjectGetListResp struct {
 
 func (x *UserDataProjectGetListResp) Reset() {
 	*x = UserDataProjectGetListResp{}
-	mi := &file_user_proto_msgTypes[44]
+	mi := &file_user_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3085,7 +3491,7 @@ func (x *UserDataProjectGetListResp) String() string {
 func (*UserDataProjectGetListResp) ProtoMessage() {}
 
 func (x *UserDataProjectGetListResp) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[44]
+	mi := &file_user_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3098,7 +3504,7 @@ func (x *UserDataProjectGetListResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserDataProjectGetListResp.ProtoReflect.Descriptor instead.
 func (*UserDataProjectGetListResp) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{44}
+	return file_user_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *UserDataProjectGetListResp) GetTotal() int64 {
@@ -3126,7 +3532,7 @@ type UserDataAreaGetListReq struct {
 
 func (x *UserDataAreaGetListReq) Reset() {
 	*x = UserDataAreaGetListReq{}
-	mi := &file_user_proto_msgTypes[45]
+	mi := &file_user_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3138,7 +3544,7 @@ func (x *UserDataAreaGetListReq) String() string {
 func (*UserDataAreaGetListReq) ProtoMessage() {}
 
 func (x *UserDataAreaGetListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[45]
+	mi := &file_user_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3151,7 +3557,7 @@ func (x *UserDataAreaGetListReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserDataAreaGetListReq.ProtoReflect.Descriptor instead.
 func (*UserDataAreaGetListReq) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{45}
+	return file_user_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *UserDataAreaGetListReq) GetPage() *PageInfo {
@@ -3185,7 +3591,7 @@ type UserDataAreaGetListResp struct {
 
 func (x *UserDataAreaGetListResp) Reset() {
 	*x = UserDataAreaGetListResp{}
-	mi := &file_user_proto_msgTypes[46]
+	mi := &file_user_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3197,7 +3603,7 @@ func (x *UserDataAreaGetListResp) String() string {
 func (*UserDataAreaGetListResp) ProtoMessage() {}
 
 func (x *UserDataAreaGetListResp) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[46]
+	mi := &file_user_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3210,7 +3616,7 @@ func (x *UserDataAreaGetListResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserDataAreaGetListResp.ProtoReflect.Descriptor instead.
 func (*UserDataAreaGetListResp) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{46}
+	return file_user_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *UserDataAreaGetListResp) GetTotal() int64 {
@@ -3239,7 +3645,7 @@ type UserTenantGetListReq struct {
 
 func (x *UserTenantGetListReq) Reset() {
 	*x = UserTenantGetListReq{}
-	mi := &file_user_proto_msgTypes[47]
+	mi := &file_user_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3251,7 +3657,7 @@ func (x *UserTenantGetListReq) String() string {
 func (*UserTenantGetListReq) ProtoMessage() {}
 
 func (x *UserTenantGetListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[47]
+	mi := &file_user_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3264,7 +3670,7 @@ func (x *UserTenantGetListReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserTenantGetListReq.ProtoReflect.Descriptor instead.
 func (*UserTenantGetListReq) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{47}
+	return file_user_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *UserTenantGetListReq) GetPage() *PageInfo {
@@ -3305,7 +3711,7 @@ type UserTenantGetListResp struct {
 
 func (x *UserTenantGetListResp) Reset() {
 	*x = UserTenantGetListResp{}
-	mi := &file_user_proto_msgTypes[48]
+	mi := &file_user_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3317,7 +3723,7 @@ func (x *UserTenantGetListResp) String() string {
 func (*UserTenantGetListResp) ProtoMessage() {}
 
 func (x *UserTenantGetListResp) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[48]
+	mi := &file_user_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3330,7 +3736,7 @@ func (x *UserTenantGetListResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserTenantGetListResp.ProtoReflect.Descriptor instead.
 func (*UserTenantGetListResp) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{48}
+	return file_user_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *UserTenantGetListResp) GetTotal() int64 {
@@ -3360,7 +3766,7 @@ type UserThird struct {
 
 func (x *UserThird) Reset() {
 	*x = UserThird{}
-	mi := &file_user_proto_msgTypes[49]
+	mi := &file_user_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3372,7 +3778,7 @@ func (x *UserThird) String() string {
 func (*UserThird) ProtoMessage() {}
 
 func (x *UserThird) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[49]
+	mi := &file_user_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3385,7 +3791,7 @@ func (x *UserThird) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserThird.ProtoReflect.Descriptor instead.
 func (*UserThird) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{49}
+	return file_user_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *UserThird) GetAppType() string {
@@ -3434,7 +3840,7 @@ type ProjectAuth struct {
 
 func (x *ProjectAuth) Reset() {
 	*x = ProjectAuth{}
-	mi := &file_user_proto_msgTypes[50]
+	mi := &file_user_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3446,7 +3852,7 @@ func (x *ProjectAuth) String() string {
 func (*ProjectAuth) ProtoMessage() {}
 
 func (x *ProjectAuth) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[50]
+	mi := &file_user_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3459,7 +3865,7 @@ func (x *ProjectAuth) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectAuth.ProtoReflect.Descriptor instead.
 func (*ProjectAuth) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{50}
+	return file_user_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *ProjectAuth) GetArea() map[int64]int64 {
@@ -3494,7 +3900,7 @@ type JwtToken struct {
 
 func (x *JwtToken) Reset() {
 	*x = JwtToken{}
-	mi := &file_user_proto_msgTypes[51]
+	mi := &file_user_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3506,7 +3912,7 @@ func (x *JwtToken) String() string {
 func (*JwtToken) ProtoMessage() {}
 
 func (x *JwtToken) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[51]
+	mi := &file_user_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3519,7 +3925,7 @@ func (x *JwtToken) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use JwtToken.ProtoReflect.Descriptor instead.
 func (*JwtToken) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{51}
+	return file_user_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *JwtToken) GetAccessToken() string {
@@ -3555,7 +3961,7 @@ type UserMessage struct {
 
 func (x *UserMessage) Reset() {
 	*x = UserMessage{}
-	mi := &file_user_proto_msgTypes[52]
+	mi := &file_user_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3567,7 +3973,7 @@ func (x *UserMessage) String() string {
 func (*UserMessage) ProtoMessage() {}
 
 func (x *UserMessage) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[52]
+	mi := &file_user_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3580,7 +3986,7 @@ func (x *UserMessage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserMessage.ProtoReflect.Descriptor instead.
 func (*UserMessage) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{52}
+	return file_user_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *UserMessage) GetId() int64 {
@@ -3621,7 +4027,7 @@ type UserMessageStatistics struct {
 
 func (x *UserMessageStatistics) Reset() {
 	*x = UserMessageStatistics{}
-	mi := &file_user_proto_msgTypes[53]
+	mi := &file_user_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3633,7 +4039,7 @@ func (x *UserMessageStatistics) String() string {
 func (*UserMessageStatistics) ProtoMessage() {}
 
 func (x *UserMessageStatistics) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[53]
+	mi := &file_user_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3646,7 +4052,7 @@ func (x *UserMessageStatistics) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserMessageStatistics.ProtoReflect.Descriptor instead.
 func (*UserMessageStatistics) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{53}
+	return file_user_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *UserMessageStatistics) GetGroup() string {
@@ -3673,7 +4079,7 @@ type UserWithID struct {
 
 func (x *UserWithID) Reset() {
 	*x = UserWithID{}
-	mi := &file_user_proto_msgTypes[54]
+	mi := &file_user_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3685,7 +4091,7 @@ func (x *UserWithID) String() string {
 func (*UserWithID) ProtoMessage() {}
 
 func (x *UserWithID) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[54]
+	mi := &file_user_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3698,7 +4104,7 @@ func (x *UserWithID) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserWithID.ProtoReflect.Descriptor instead.
 func (*UserWithID) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{54}
+	return file_user_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *UserWithID) GetId() int64 {
@@ -3720,7 +4126,7 @@ type UserAccessTokenGetListReq struct {
 
 func (x *UserAccessTokenGetListReq) Reset() {
 	*x = UserAccessTokenGetListReq{}
-	mi := &file_user_proto_msgTypes[55]
+	mi := &file_user_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3732,7 +4138,7 @@ func (x *UserAccessTokenGetListReq) String() string {
 func (*UserAccessTokenGetListReq) ProtoMessage() {}
 
 func (x *UserAccessTokenGetListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[55]
+	mi := &file_user_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3745,7 +4151,7 @@ func (x *UserAccessTokenGetListReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserAccessTokenGetListReq.ProtoReflect.Descriptor instead.
 func (*UserAccessTokenGetListReq) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{55}
+	return file_user_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *UserAccessTokenGetListReq) GetPage() *PageInfo {
@@ -3779,7 +4185,7 @@ type UserAccessTokenGetListResp struct {
 
 func (x *UserAccessTokenGetListResp) Reset() {
 	*x = UserAccessTokenGetListResp{}
-	mi := &file_user_proto_msgTypes[56]
+	mi := &file_user_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3791,7 +4197,7 @@ func (x *UserAccessTokenGetListResp) String() string {
 func (*UserAccessTokenGetListResp) ProtoMessage() {}
 
 func (x *UserAccessTokenGetListResp) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[56]
+	mi := &file_user_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3804,7 +4210,7 @@ func (x *UserAccessTokenGetListResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserAccessTokenGetListResp.ProtoReflect.Descriptor instead.
 func (*UserAccessTokenGetListResp) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{56}
+	return file_user_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *UserAccessTokenGetListResp) GetTotal() int64 {
@@ -3838,7 +4244,7 @@ type UserAccessToken struct {
 
 func (x *UserAccessToken) Reset() {
 	*x = UserAccessToken{}
-	mi := &file_user_proto_msgTypes[57]
+	mi := &file_user_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3850,7 +4256,7 @@ func (x *UserAccessToken) String() string {
 func (*UserAccessToken) ProtoMessage() {}
 
 func (x *UserAccessToken) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[57]
+	mi := &file_user_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3863,7 +4269,7 @@ func (x *UserAccessToken) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserAccessToken.ProtoReflect.Descriptor instead.
 func (*UserAccessToken) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{57}
+	return file_user_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *UserAccessToken) GetId() int64 {
@@ -3942,7 +4348,7 @@ type UserAccessTokenCreateInternalReq struct {
 
 func (x *UserAccessTokenCreateInternalReq) Reset() {
 	*x = UserAccessTokenCreateInternalReq{}
-	mi := &file_user_proto_msgTypes[58]
+	mi := &file_user_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3954,7 +4360,7 @@ func (x *UserAccessTokenCreateInternalReq) String() string {
 func (*UserAccessTokenCreateInternalReq) ProtoMessage() {}
 
 func (x *UserAccessTokenCreateInternalReq) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[58]
+	mi := &file_user_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3967,7 +4373,7 @@ func (x *UserAccessTokenCreateInternalReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserAccessTokenCreateInternalReq.ProtoReflect.Descriptor instead.
 func (*UserAccessTokenCreateInternalReq) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{58}
+	return file_user_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *UserAccessTokenCreateInternalReq) GetUserID() int64 {
@@ -4011,7 +4417,7 @@ type UserAccessTokenCreateInternalResp struct {
 
 func (x *UserAccessTokenCreateInternalResp) Reset() {
 	*x = UserAccessTokenCreateInternalResp{}
-	mi := &file_user_proto_msgTypes[59]
+	mi := &file_user_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4023,7 +4429,7 @@ func (x *UserAccessTokenCreateInternalResp) String() string {
 func (*UserAccessTokenCreateInternalResp) ProtoMessage() {}
 
 func (x *UserAccessTokenCreateInternalResp) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[59]
+	mi := &file_user_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4036,7 +4442,7 @@ func (x *UserAccessTokenCreateInternalResp) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use UserAccessTokenCreateInternalResp.ProtoReflect.Descriptor instead.
 func (*UserAccessTokenCreateInternalResp) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{59}
+	return file_user_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *UserAccessTokenCreateInternalResp) GetId() int64 {
@@ -4078,7 +4484,7 @@ type UserCreateTenantBinding struct {
 
 func (x *UserCreateTenantBinding) Reset() {
 	*x = UserCreateTenantBinding{}
-	mi := &file_user_proto_msgTypes[60]
+	mi := &file_user_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4090,7 +4496,7 @@ func (x *UserCreateTenantBinding) String() string {
 func (*UserCreateTenantBinding) ProtoMessage() {}
 
 func (x *UserCreateTenantBinding) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[60]
+	mi := &file_user_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4103,7 +4509,7 @@ func (x *UserCreateTenantBinding) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserCreateTenantBinding.ProtoReflect.Descriptor instead.
 func (*UserCreateTenantBinding) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{60}
+	return file_user_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *UserCreateTenantBinding) GetTenantCode() string {
@@ -4135,7 +4541,7 @@ type UserImportRow struct {
 
 func (x *UserImportRow) Reset() {
 	*x = UserImportRow{}
-	mi := &file_user_proto_msgTypes[61]
+	mi := &file_user_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4147,7 +4553,7 @@ func (x *UserImportRow) String() string {
 func (*UserImportRow) ProtoMessage() {}
 
 func (x *UserImportRow) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[61]
+	mi := &file_user_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4160,7 +4566,7 @@ func (x *UserImportRow) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserImportRow.ProtoReflect.Descriptor instead.
 func (*UserImportRow) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{61}
+	return file_user_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *UserImportRow) GetRow() int64 {
@@ -4218,7 +4624,7 @@ type UserInfoBatchCreateReq struct {
 
 func (x *UserInfoBatchCreateReq) Reset() {
 	*x = UserInfoBatchCreateReq{}
-	mi := &file_user_proto_msgTypes[62]
+	mi := &file_user_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4230,7 +4636,7 @@ func (x *UserInfoBatchCreateReq) String() string {
 func (*UserInfoBatchCreateReq) ProtoMessage() {}
 
 func (x *UserInfoBatchCreateReq) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[62]
+	mi := &file_user_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4243,7 +4649,7 @@ func (x *UserInfoBatchCreateReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserInfoBatchCreateReq.ProtoReflect.Descriptor instead.
 func (*UserInfoBatchCreateReq) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{62}
+	return file_user_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *UserInfoBatchCreateReq) GetUsers() []*UserImportRow {
@@ -4287,7 +4693,7 @@ type UserImportResult struct {
 
 func (x *UserImportResult) Reset() {
 	*x = UserImportResult{}
-	mi := &file_user_proto_msgTypes[63]
+	mi := &file_user_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4299,7 +4705,7 @@ func (x *UserImportResult) String() string {
 func (*UserImportResult) ProtoMessage() {}
 
 func (x *UserImportResult) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[63]
+	mi := &file_user_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4312,7 +4718,7 @@ func (x *UserImportResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserImportResult.ProtoReflect.Descriptor instead.
 func (*UserImportResult) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{63}
+	return file_user_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *UserImportResult) GetRow() int64 {
@@ -4356,7 +4762,7 @@ type UserInfoBatchCreateResp struct {
 
 func (x *UserInfoBatchCreateResp) Reset() {
 	*x = UserInfoBatchCreateResp{}
-	mi := &file_user_proto_msgTypes[64]
+	mi := &file_user_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4368,7 +4774,7 @@ func (x *UserInfoBatchCreateResp) String() string {
 func (*UserInfoBatchCreateResp) ProtoMessage() {}
 
 func (x *UserInfoBatchCreateResp) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[64]
+	mi := &file_user_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4381,7 +4787,7 @@ func (x *UserInfoBatchCreateResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserInfoBatchCreateResp.ProtoReflect.Descriptor instead.
 func (*UserInfoBatchCreateResp) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{64}
+	return file_user_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *UserInfoBatchCreateResp) GetList() []*UserImportResult {
@@ -4410,6 +4816,556 @@ func (x *UserInfoBatchCreateResp) GetFailCount() int64 {
 		return x.FailCount
 	}
 	return 0
+}
+
+// UserThirdBindingReq 的 action 由网关固定映射，userID 仅取鉴权上下文。
+type UserThirdBindingReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Action        string                 `protobuf:"bytes,1,opt,name=action,proto3" json:"action,omitempty"`
+	Id            string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
+	Provider      string                 `protobuf:"bytes,3,opt,name=provider,proto3" json:"provider,omitempty"`
+	State         string                 `protobuf:"bytes,4,opt,name=state,proto3" json:"state,omitempty"`
+	Code          string                 `protobuf:"bytes,5,opt,name=code,proto3" json:"code,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UserThirdBindingReq) Reset() {
+	*x = UserThirdBindingReq{}
+	mi := &file_user_proto_msgTypes[70]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UserThirdBindingReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UserThirdBindingReq) ProtoMessage() {}
+
+func (x *UserThirdBindingReq) ProtoReflect() protoreflect.Message {
+	mi := &file_user_proto_msgTypes[70]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UserThirdBindingReq.ProtoReflect.Descriptor instead.
+func (*UserThirdBindingReq) Descriptor() ([]byte, []int) {
+	return file_user_proto_rawDescGZIP(), []int{70}
+}
+
+func (x *UserThirdBindingReq) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *UserThirdBindingReq) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *UserThirdBindingReq) GetProvider() string {
+	if x != nil {
+		return x.Provider
+	}
+	return ""
+}
+
+func (x *UserThirdBindingReq) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *UserThirdBindingReq) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
+// ThirdBindingInfo 仅向本人返回脱敏绑定信息。
+type ThirdBindingInfo struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Provider      string                 `protobuf:"bytes,2,opt,name=provider,proto3" json:"provider,omitempty"`
+	ThirdAppID    string                 `protobuf:"bytes,3,opt,name=thirdAppID,proto3" json:"thirdAppID,omitempty"`
+	AppName       string                 `protobuf:"bytes,4,opt,name=appName,proto3" json:"appName,omitempty"`
+	AccountHint   string                 `protobuf:"bytes,5,opt,name=accountHint,proto3" json:"accountHint,omitempty"`
+	Bound         bool                   `protobuf:"varint,6,opt,name=bound,proto3" json:"bound,omitempty"`
+	CanAuthorize  bool                   `protobuf:"varint,7,opt,name=canAuthorize,proto3" json:"canAuthorize,omitempty"`
+	CreatedTime   int64                  `protobuf:"varint,8,opt,name=createdTime,proto3" json:"createdTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ThirdBindingInfo) Reset() {
+	*x = ThirdBindingInfo{}
+	mi := &file_user_proto_msgTypes[71]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ThirdBindingInfo) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ThirdBindingInfo) ProtoMessage() {}
+
+func (x *ThirdBindingInfo) ProtoReflect() protoreflect.Message {
+	mi := &file_user_proto_msgTypes[71]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ThirdBindingInfo.ProtoReflect.Descriptor instead.
+func (*ThirdBindingInfo) Descriptor() ([]byte, []int) {
+	return file_user_proto_rawDescGZIP(), []int{71}
+}
+
+func (x *ThirdBindingInfo) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ThirdBindingInfo) GetProvider() string {
+	if x != nil {
+		return x.Provider
+	}
+	return ""
+}
+
+func (x *ThirdBindingInfo) GetThirdAppID() string {
+	if x != nil {
+		return x.ThirdAppID
+	}
+	return ""
+}
+
+func (x *ThirdBindingInfo) GetAppName() string {
+	if x != nil {
+		return x.AppName
+	}
+	return ""
+}
+
+func (x *ThirdBindingInfo) GetAccountHint() string {
+	if x != nil {
+		return x.AccountHint
+	}
+	return ""
+}
+
+func (x *ThirdBindingInfo) GetBound() bool {
+	if x != nil {
+		return x.Bound
+	}
+	return false
+}
+
+func (x *ThirdBindingInfo) GetCanAuthorize() bool {
+	if x != nil {
+		return x.CanAuthorize
+	}
+	return false
+}
+
+func (x *ThirdBindingInfo) GetCreatedTime() int64 {
+	if x != nil {
+		return x.CreatedTime
+	}
+	return 0
+}
+
+// UserThirdBindingResp 包含绑定列表或授权状态，不携带登录令牌。
+type UserThirdBindingResp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	List          []*ThirdBindingInfo    `protobuf:"bytes,1,rep,name=list,proto3" json:"list,omitempty"`
+	State         string                 `protobuf:"bytes,2,opt,name=state,proto3" json:"state,omitempty"`
+	Status        string                 `protobuf:"bytes,3,opt,name=status,proto3" json:"status,omitempty"`
+	Provider      string                 `protobuf:"bytes,4,opt,name=provider,proto3" json:"provider,omitempty"`
+	AuthUrl       string                 `protobuf:"bytes,5,opt,name=authUrl,proto3" json:"authUrl,omitempty"`
+	UrlLink       string                 `protobuf:"bytes,6,opt,name=urlLink,proto3" json:"urlLink,omitempty"`
+	ExpiresAt     int64                  `protobuf:"varint,7,opt,name=expiresAt,proto3" json:"expiresAt,omitempty"`
+	AccountName   string                 `protobuf:"bytes,8,opt,name=accountName,proto3" json:"accountName,omitempty"`
+	AppName       string                 `protobuf:"bytes,9,opt,name=appName,proto3" json:"appName,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UserThirdBindingResp) Reset() {
+	*x = UserThirdBindingResp{}
+	mi := &file_user_proto_msgTypes[72]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UserThirdBindingResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UserThirdBindingResp) ProtoMessage() {}
+
+func (x *UserThirdBindingResp) ProtoReflect() protoreflect.Message {
+	mi := &file_user_proto_msgTypes[72]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UserThirdBindingResp.ProtoReflect.Descriptor instead.
+func (*UserThirdBindingResp) Descriptor() ([]byte, []int) {
+	return file_user_proto_rawDescGZIP(), []int{72}
+}
+
+func (x *UserThirdBindingResp) GetList() []*ThirdBindingInfo {
+	if x != nil {
+		return x.List
+	}
+	return nil
+}
+
+func (x *UserThirdBindingResp) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *UserThirdBindingResp) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *UserThirdBindingResp) GetProvider() string {
+	if x != nil {
+		return x.Provider
+	}
+	return ""
+}
+
+func (x *UserThirdBindingResp) GetAuthUrl() string {
+	if x != nil {
+		return x.AuthUrl
+	}
+	return ""
+}
+
+func (x *UserThirdBindingResp) GetUrlLink() string {
+	if x != nil {
+		return x.UrlLink
+	}
+	return ""
+}
+
+func (x *UserThirdBindingResp) GetExpiresAt() int64 {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return 0
+}
+
+func (x *UserThirdBindingResp) GetAccountName() string {
+	if x != nil {
+		return x.AccountName
+	}
+	return ""
+}
+
+func (x *UserThirdBindingResp) GetAppName() string {
+	if x != nil {
+		return x.AppName
+	}
+	return ""
+}
+
+// 第二版申请：继续验证时仅传申请、恢复凭证和旧侧证明。
+type UserSecurityV2PrepareReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Operation     string                 `protobuf:"bytes,1,opt,name=operation,proto3" json:"operation,omitempty"`
+	Type          string                 `protobuf:"bytes,2,opt,name=type,proto3" json:"type,omitempty"`
+	Account       string                 `protobuf:"bytes,3,opt,name=account,proto3" json:"account,omitempty"`
+	Code          string                 `protobuf:"bytes,4,opt,name=code,proto3" json:"code,omitempty"`
+	CodeID        string                 `protobuf:"bytes,5,opt,name=codeID,proto3" json:"codeID,omitempty"`
+	OldType       string                 `protobuf:"bytes,6,opt,name=oldType,proto3" json:"oldType,omitempty"`
+	OldCode       string                 `protobuf:"bytes,7,opt,name=oldCode,proto3" json:"oldCode,omitempty"`
+	OldCodeID     string                 `protobuf:"bytes,8,opt,name=oldCodeID,proto3" json:"oldCodeID,omitempty"`
+	RequestID     string                 `protobuf:"bytes,9,opt,name=requestID,proto3" json:"requestID,omitempty"`
+	RecoveryToken string                 `protobuf:"bytes,10,opt,name=recoveryToken,proto3" json:"recoveryToken,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UserSecurityV2PrepareReq) Reset() {
+	*x = UserSecurityV2PrepareReq{}
+	mi := &file_user_proto_msgTypes[73]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UserSecurityV2PrepareReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UserSecurityV2PrepareReq) ProtoMessage() {}
+
+func (x *UserSecurityV2PrepareReq) ProtoReflect() protoreflect.Message {
+	mi := &file_user_proto_msgTypes[73]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UserSecurityV2PrepareReq.ProtoReflect.Descriptor instead.
+func (*UserSecurityV2PrepareReq) Descriptor() ([]byte, []int) {
+	return file_user_proto_rawDescGZIP(), []int{73}
+}
+
+func (x *UserSecurityV2PrepareReq) GetOperation() string {
+	if x != nil {
+		return x.Operation
+	}
+	return ""
+}
+
+func (x *UserSecurityV2PrepareReq) GetType() string {
+	if x != nil {
+		return x.Type
+	}
+	return ""
+}
+
+func (x *UserSecurityV2PrepareReq) GetAccount() string {
+	if x != nil {
+		return x.Account
+	}
+	return ""
+}
+
+func (x *UserSecurityV2PrepareReq) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
+func (x *UserSecurityV2PrepareReq) GetCodeID() string {
+	if x != nil {
+		return x.CodeID
+	}
+	return ""
+}
+
+func (x *UserSecurityV2PrepareReq) GetOldType() string {
+	if x != nil {
+		return x.OldType
+	}
+	return ""
+}
+
+func (x *UserSecurityV2PrepareReq) GetOldCode() string {
+	if x != nil {
+		return x.OldCode
+	}
+	return ""
+}
+
+func (x *UserSecurityV2PrepareReq) GetOldCodeID() string {
+	if x != nil {
+		return x.OldCodeID
+	}
+	return ""
+}
+
+func (x *UserSecurityV2PrepareReq) GetRequestID() string {
+	if x != nil {
+		return x.RequestID
+	}
+	return ""
+}
+
+func (x *UserSecurityV2PrepareReq) GetRecoveryToken() string {
+	if x != nil {
+		return x.RecoveryToken
+	}
+	return ""
+}
+
+// 第二版结果：服务端决定后续动作及可用的当前账号验证方式。
+type UserSecurityV2PrepareResp struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	RequestID           string                 `protobuf:"bytes,1,opt,name=requestID,proto3" json:"requestID,omitempty"`
+	RecoveryToken       string                 `protobuf:"bytes,2,opt,name=recoveryToken,proto3" json:"recoveryToken,omitempty"`
+	Status              string                 `protobuf:"bytes,3,opt,name=status,proto3" json:"status,omitempty"`
+	MaskedTarget        string                 `protobuf:"bytes,4,opt,name=maskedTarget,proto3" json:"maskedTarget,omitempty"`
+	ExpiresAt           int64                  `protobuf:"varint,5,opt,name=expiresAt,proto3" json:"expiresAt,omitempty"`
+	VerificationMethods []string               `protobuf:"bytes,6,rep,name=verificationMethods,proto3" json:"verificationMethods,omitempty"`
+	MaskedEmail         string                 `protobuf:"bytes,7,opt,name=maskedEmail,proto3" json:"maskedEmail,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *UserSecurityV2PrepareResp) Reset() {
+	*x = UserSecurityV2PrepareResp{}
+	mi := &file_user_proto_msgTypes[74]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UserSecurityV2PrepareResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UserSecurityV2PrepareResp) ProtoMessage() {}
+
+func (x *UserSecurityV2PrepareResp) ProtoReflect() protoreflect.Message {
+	mi := &file_user_proto_msgTypes[74]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UserSecurityV2PrepareResp.ProtoReflect.Descriptor instead.
+func (*UserSecurityV2PrepareResp) Descriptor() ([]byte, []int) {
+	return file_user_proto_rawDescGZIP(), []int{74}
+}
+
+func (x *UserSecurityV2PrepareResp) GetRequestID() string {
+	if x != nil {
+		return x.RequestID
+	}
+	return ""
+}
+
+func (x *UserSecurityV2PrepareResp) GetRecoveryToken() string {
+	if x != nil {
+		return x.RecoveryToken
+	}
+	return ""
+}
+
+func (x *UserSecurityV2PrepareResp) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *UserSecurityV2PrepareResp) GetMaskedTarget() string {
+	if x != nil {
+		return x.MaskedTarget
+	}
+	return ""
+}
+
+func (x *UserSecurityV2PrepareResp) GetExpiresAt() int64 {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return 0
+}
+
+func (x *UserSecurityV2PrepareResp) GetVerificationMethods() []string {
+	if x != nil {
+		return x.VerificationMethods
+	}
+	return nil
+}
+
+func (x *UserSecurityV2PrepareResp) GetMaskedEmail() string {
+	if x != nil {
+		return x.MaskedEmail
+	}
+	return ""
+}
+
+// 短效凭证由申请、应用和设备共同限定，数据库仅保存其摘要。
+type UserSecurityV2TicketReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RequestID     string                 `protobuf:"bytes,1,opt,name=requestID,proto3" json:"requestID,omitempty"`
+	RecoveryToken string                 `protobuf:"bytes,2,opt,name=recoveryToken,proto3" json:"recoveryToken,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UserSecurityV2TicketReq) Reset() {
+	*x = UserSecurityV2TicketReq{}
+	mi := &file_user_proto_msgTypes[75]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UserSecurityV2TicketReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UserSecurityV2TicketReq) ProtoMessage() {}
+
+func (x *UserSecurityV2TicketReq) ProtoReflect() protoreflect.Message {
+	mi := &file_user_proto_msgTypes[75]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UserSecurityV2TicketReq.ProtoReflect.Descriptor instead.
+func (*UserSecurityV2TicketReq) Descriptor() ([]byte, []int) {
+	return file_user_proto_rawDescGZIP(), []int{75}
+}
+
+func (x *UserSecurityV2TicketReq) GetRequestID() string {
+	if x != nil {
+		return x.RequestID
+	}
+	return ""
+}
+
+func (x *UserSecurityV2TicketReq) GetRecoveryToken() string {
+	if x != nil {
+		return x.RecoveryToken
+	}
+	return ""
 }
 
 var File_user_proto protoreflect.FileDescriptor
@@ -4498,7 +5454,19 @@ const file_user_proto_rawDesc = "" +
 	"tenantCode\"W\n" +
 	"\rUserLoginResp\x12!\n" +
 	"\x04info\x18\x01 \x01(\v2\r.sys.UserInfoR\x04info\x12#\n" +
-	"\x05token\x18\x02 \x01(\v2\r.sys.JwtTokenR\x05token\"O\n" +
+	"\x05token\x18\x02 \x01(\v2\r.sys.JwtTokenR\x05token\"_\n" +
+	"\x0fUserWxMiniQrReq\x12\x16\n" +
+	"\x06action\x18\x01 \x01(\tR\x06action\x12\x16\n" +
+	"\x06ticket\x18\x02 \x01(\tR\x06ticket\x12\x1c\n" +
+	"\tpollToken\x18\x03 \x01(\tR\tpollToken\"\xdc\x01\n" +
+	"\x10UserWxMiniQrResp\x12\x16\n" +
+	"\x06ticket\x18\x01 \x01(\tR\x06ticket\x12\x1c\n" +
+	"\tpollToken\x18\x02 \x01(\tR\tpollToken\x12\x18\n" +
+	"\aurlLink\x18\x03 \x01(\tR\aurlLink\x12\x16\n" +
+	"\x06status\x18\x04 \x01(\tR\x06status\x12\x1c\n" +
+	"\texpiresAt\x18\x05 \x01(\x03R\texpiresAt\x12\x18\n" +
+	"\aappName\x18\x06 \x01(\tR\aappName\x12(\n" +
+	"\x05login\x18\a \x01(\v2\x12.sys.UserLoginRespR\x05login\"O\n" +
 	"\x15UserThirdAuthStartReq\x12\x1a\n" +
 	"\bprovider\x18\x01 \x01(\tR\bprovider\x12\x1a\n" +
 	"\bplatform\x18\x02 \x01(\tR\bplatform\"H\n" +
@@ -4613,7 +5581,33 @@ const file_user_proto_rawDesc = "" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x18\n" +
 	"\aaccount\x18\x02 \x01(\tR\aaccount\x12\x12\n" +
 	"\x04code\x18\x03 \x01(\tR\x04code\x12\x16\n" +
-	"\x06codeID\x18\x04 \x01(\tR\x06codeID\",\n" +
+	"\x06codeID\x18\x04 \x01(\tR\x06codeID\"\xc6\x02\n" +
+	"\x16UserSecurityPrepareReq\x12\x1c\n" +
+	"\toperation\x18\x01 \x01(\tR\toperation\x12\x12\n" +
+	"\x04type\x18\x02 \x01(\tR\x04type\x12\x18\n" +
+	"\aaccount\x18\x03 \x01(\tR\aaccount\x12\x12\n" +
+	"\x04code\x18\x04 \x01(\tR\x04code\x12\x16\n" +
+	"\x06codeID\x18\x05 \x01(\tR\x06codeID\x12\x18\n" +
+	"\aoldType\x18\x06 \x01(\tR\aoldType\x12\x18\n" +
+	"\aoldCode\x18\a \x01(\tR\aoldCode\x12\x1c\n" +
+	"\toldCodeID\x18\b \x01(\tR\toldCodeID\x12\x1e\n" +
+	"\n" +
+	"secondType\x18\t \x01(\tR\n" +
+	"secondType\x12\x1e\n" +
+	"\n" +
+	"secondCode\x18\n" +
+	" \x01(\tR\n" +
+	"secondCode\x12\"\n" +
+	"\fsecondCodeID\x18\v \x01(\tR\fsecondCodeID\"\xed\x01\n" +
+	"\x17UserSecurityPrepareResp\x12\x1c\n" +
+	"\trequestID\x18\x01 \x01(\tR\trequestID\x12$\n" +
+	"\rmaskedAccount\x18\x02 \x01(\tR\rmaskedAccount\x12\x1c\n" +
+	"\texpiresAt\x18\x03 \x01(\x03R\texpiresAt\x12\"\n" +
+	"\fmaskedTarget\x18\x04 \x01(\tR\fmaskedTarget\x12$\n" +
+	"\rmergeRequired\x18\x05 \x01(\bR\rmergeRequired\x12&\n" +
+	"\x0emergeHasAssets\x18\x06 \x01(\bR\x0emergeHasAssets\"6\n" +
+	"\x16UserSecurityConfirmReq\x12\x1c\n" +
+	"\trequestID\x18\x01 \x01(\tR\trequestID\",\n" +
 	"\x12UserRoleGetListReq\x12\x16\n" +
 	"\x06userID\x18\x01 \x01(\x03R\x06userID\"N\n" +
 	"\x13UserRoleGetListResp\x12\x14\n" +
@@ -4792,16 +5786,68 @@ const file_user_proto_rawDesc = "" +
 	"\x04list\x18\x01 \x03(\v2\x15.sys.UserImportResultR\x04list\x12\"\n" +
 	"\fsuccessCount\x18\x02 \x01(\x03R\fsuccessCount\x12\x1c\n" +
 	"\tskipCount\x18\x03 \x01(\x03R\tskipCount\x12\x1c\n" +
-	"\tfailCount\x18\x04 \x01(\x03R\tfailCount2\xcf\x15\n" +
+	"\tfailCount\x18\x04 \x01(\x03R\tfailCount\"\x83\x01\n" +
+	"\x13UserThirdBindingReq\x12\x16\n" +
+	"\x06action\x18\x01 \x01(\tR\x06action\x12\x0e\n" +
+	"\x02id\x18\x02 \x01(\tR\x02id\x12\x1a\n" +
+	"\bprovider\x18\x03 \x01(\tR\bprovider\x12\x14\n" +
+	"\x05state\x18\x04 \x01(\tR\x05state\x12\x12\n" +
+	"\x04code\x18\x05 \x01(\tR\x04code\"\xf6\x01\n" +
+	"\x10ThirdBindingInfo\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
+	"\bprovider\x18\x02 \x01(\tR\bprovider\x12\x1e\n" +
 	"\n" +
-	"UserManage\x12P\n" +
+	"thirdAppID\x18\x03 \x01(\tR\n" +
+	"thirdAppID\x12\x18\n" +
+	"\aappName\x18\x04 \x01(\tR\aappName\x12 \n" +
+	"\vaccountHint\x18\x05 \x01(\tR\vaccountHint\x12\x14\n" +
+	"\x05bound\x18\x06 \x01(\bR\x05bound\x12\"\n" +
+	"\fcanAuthorize\x18\a \x01(\bR\fcanAuthorize\x12 \n" +
+	"\vcreatedTime\x18\b \x01(\x03R\vcreatedTime\"\x99\x02\n" +
+	"\x14UserThirdBindingResp\x12)\n" +
+	"\x04list\x18\x01 \x03(\v2\x15.sys.ThirdBindingInfoR\x04list\x12\x14\n" +
+	"\x05state\x18\x02 \x01(\tR\x05state\x12\x16\n" +
+	"\x06status\x18\x03 \x01(\tR\x06status\x12\x1a\n" +
+	"\bprovider\x18\x04 \x01(\tR\bprovider\x12\x18\n" +
+	"\aauthUrl\x18\x05 \x01(\tR\aauthUrl\x12\x18\n" +
+	"\aurlLink\x18\x06 \x01(\tR\aurlLink\x12\x1c\n" +
+	"\texpiresAt\x18\a \x01(\x03R\texpiresAt\x12 \n" +
+	"\vaccountName\x18\b \x01(\tR\vaccountName\x12\x18\n" +
+	"\aappName\x18\t \x01(\tR\aappName\"\xa8\x02\n" +
+	"\x18UserSecurityV2PrepareReq\x12\x1c\n" +
+	"\toperation\x18\x01 \x01(\tR\toperation\x12\x12\n" +
+	"\x04type\x18\x02 \x01(\tR\x04type\x12\x18\n" +
+	"\aaccount\x18\x03 \x01(\tR\aaccount\x12\x12\n" +
+	"\x04code\x18\x04 \x01(\tR\x04code\x12\x16\n" +
+	"\x06codeID\x18\x05 \x01(\tR\x06codeID\x12\x18\n" +
+	"\aoldType\x18\x06 \x01(\tR\aoldType\x12\x18\n" +
+	"\aoldCode\x18\a \x01(\tR\aoldCode\x12\x1c\n" +
+	"\toldCodeID\x18\b \x01(\tR\toldCodeID\x12\x1c\n" +
+	"\trequestID\x18\t \x01(\tR\trequestID\x12$\n" +
+	"\rrecoveryToken\x18\n" +
+	" \x01(\tR\rrecoveryToken\"\x8d\x02\n" +
+	"\x19UserSecurityV2PrepareResp\x12\x1c\n" +
+	"\trequestID\x18\x01 \x01(\tR\trequestID\x12$\n" +
+	"\rrecoveryToken\x18\x02 \x01(\tR\rrecoveryToken\x12\x16\n" +
+	"\x06status\x18\x03 \x01(\tR\x06status\x12\"\n" +
+	"\fmaskedTarget\x18\x04 \x01(\tR\fmaskedTarget\x12\x1c\n" +
+	"\texpiresAt\x18\x05 \x01(\x03R\texpiresAt\x120\n" +
+	"\x13verificationMethods\x18\x06 \x03(\tR\x13verificationMethods\x12 \n" +
+	"\vmaskedEmail\x18\a \x01(\tR\vmaskedEmail\"]\n" +
+	"\x17UserSecurityV2TicketReq\x12\x1c\n" +
+	"\trequestID\x18\x01 \x01(\tR\trequestID\x12$\n" +
+	"\rrecoveryToken\x18\x02 \x01(\tR\rrecoveryToken2\xb5\x1a\n" +
+	"\n" +
+	"UserManage\x12G\n" +
+	"\x10UserThirdBinding\x12\x18.sys.UserThirdBindingReq\x1a\x19.sys.UserThirdBindingResp\x12P\n" +
 	"\x13userInfoBatchCreate\x12\x1b.sys.UserInfoBatchCreateReq\x1a\x1c.sys.UserInfoBatchCreateResp\x12=\n" +
 	"\x0euserInfoCreate\x12\x16.sys.UserInfoCreateReq\x1a\x13.sys.UserCreateResp\x12D\n" +
 	"\x0fuserInfoGetList\x12\x17.sys.UserInfoGetListReq\x1a\x18.sys.UserInfoGetListResp\x128\n" +
 	"\x0euserInfoUpdate\x12\x16.sys.userInfoUpdateReq\x1a\x0e.sys.UserEmpty\x127\n" +
 	"\x0euserInfoGetOne\x12\x16.sys.UserInfoGetOneReq\x1a\r.sys.UserInfo\x128\n" +
 	"\x0euserInfoDelete\x12\x16.sys.UserInfoDeleteReq\x1a\x0e.sys.UserEmpty\x122\n" +
-	"\tuserLogin\x12\x11.sys.UserLoginReq\x1a\x12.sys.UserLoginResp\x12M\n" +
+	"\tuserLogin\x12\x11.sys.UserLoginReq\x1a\x12.sys.UserLoginResp\x12;\n" +
+	"\fuserWxMiniQr\x12\x14.sys.UserWxMiniQrReq\x1a\x15.sys.UserWxMiniQrResp\x12M\n" +
 	"\x12userThirdAuthStart\x12\x1a.sys.UserThirdAuthStartReq\x1a\x1b.sys.UserThirdAuthStartResp\x12A\n" +
 	"\x0euserThirdLogin\x12\x16.sys.UserThirdLoginReq\x1a\x17.sys.UserThirdLoginResp\x12B\n" +
 	"\x11userThirdRegister\x12\x19.sys.UserThirdRegisterReq\x1a\x12.sys.UserLoginResp\x120\n" +
@@ -4812,8 +5858,14 @@ const file_user_proto_rawDesc = "" +
 	"\x0euserCheckToken\x12\x16.sys.UserCheckTokenReq\x1a\x17.sys.UserCheckTokenResp\x128\n" +
 	"\fuserRegister\x12\x14.sys.UserRegisterReq\x1a\x12.sys.UserLoginResp\x126\n" +
 	"\ruserChangePwd\x12\x15.sys.UserChangePwdReq\x1a\x0e.sys.UserEmpty\x12:\n" +
-	"\x0fuserBindAccount\x12\x17.sys.UserBindAccountReq\x1a\x0e.sys.UserEmpty\x12<\n" +
-	"\x10userInfoResetPwd\x12\x18.sys.UserInfoResetPwdReq\x1a\x0e.sys.UserEmpty\x12D\n" +
+	"\x0fuserBindAccount\x12\x17.sys.UserBindAccountReq\x1a\x0e.sys.UserEmpty\x12V\n" +
+	"\x15userSecurityV2Prepare\x12\x1d.sys.UserSecurityV2PrepareReq\x1a\x1e.sys.UserSecurityV2PrepareResp\x12P\n" +
+	"\x1cuserSecurityV2ConfirmSession\x12\x1c.sys.UserSecurityV2TicketReq\x1a\x12.sys.UserLoginResp\x12O\n" +
+	"\x1buserSecurityV2LoginExisting\x12\x1c.sys.UserSecurityV2TicketReq\x1a\x12.sys.UserLoginResp\x12<\n" +
+	"\x10userInfoResetPwd\x12\x18.sys.UserInfoResetPwdReq\x1a\x0e.sys.UserEmpty\x12P\n" +
+	"\x13userSecurityPrepare\x12\x1b.sys.UserSecurityPrepareReq\x1a\x1c.sys.UserSecurityPrepareResp\x12B\n" +
+	"\x13userSecurityConfirm\x12\x1b.sys.UserSecurityConfirmReq\x1a\x0e.sys.UserEmpty\x12M\n" +
+	"\x1auserSecurityConfirmSession\x12\x1b.sys.UserSecurityConfirmReq\x1a\x12.sys.UserLoginResp\x12D\n" +
 	"\x0fuserRoleGetList\x12\x17.sys.UserRoleGetListReq\x1a\x18.sys.UserRoleGetListResp\x12B\n" +
 	"\x13userRoleBatchUpdate\x12\x1b.sys.UserRoleBatchUpdateReq\x1a\x0e.sys.UserEmpty\x12B\n" +
 	"\x13userRoleBatchCreate\x12\x1b.sys.UserRoleBatchUpdateReq\x1a\x0e.sys.UserEmpty\x12D\n" +
@@ -4850,7 +5902,7 @@ func file_user_proto_rawDescGZIP() []byte {
 	return file_user_proto_rawDescData
 }
 
-var file_user_proto_msgTypes = make([]protoimpl.MessageInfo, 71)
+var file_user_proto_msgTypes = make([]protoimpl.MessageInfo, 82)
 var file_user_proto_goTypes = []any{
 	(*UserWithCode)(nil),                      // 0: sys.UserWithCode
 	(*UserEmpty)(nil),                         // 1: sys.UserEmpty
@@ -4866,199 +5918,228 @@ var file_user_proto_goTypes = []any{
 	(*UserInfoDeleteReq)(nil),                 // 11: sys.UserInfoDeleteReq
 	(*UserLoginReq)(nil),                      // 12: sys.UserLoginReq
 	(*UserLoginResp)(nil),                     // 13: sys.UserLoginResp
-	(*UserThirdAuthStartReq)(nil),             // 14: sys.UserThirdAuthStartReq
-	(*UserThirdAuthStartResp)(nil),            // 15: sys.UserThirdAuthStartResp
-	(*UserThirdLoginReq)(nil),                 // 16: sys.UserThirdLoginReq
-	(*UserThirdLoginResp)(nil),                // 17: sys.UserThirdLoginResp
-	(*UserThirdRegisterReq)(nil),              // 18: sys.UserThirdRegisterReq
-	(*UserLogoutReq)(nil),                     // 19: sys.UserLogoutReq
-	(*UserForgetPwdReq)(nil),                  // 20: sys.UserForgetPwdReq
-	(*UserCaptchaReq)(nil),                    // 21: sys.UserCaptchaReq
-	(*UserCaptchaResp)(nil),                   // 22: sys.UserCaptchaResp
-	(*UserCheckTokenReq)(nil),                 // 23: sys.UserCheckTokenReq
-	(*UserCheckTokenResp)(nil),                // 24: sys.UserCheckTokenResp
-	(*UserRegisterReq)(nil),                   // 25: sys.UserRegisterReq
-	(*UserBindAccountReq)(nil),                // 26: sys.UserBindAccountReq
-	(*UserRoleGetListReq)(nil),                // 27: sys.UserRoleGetListReq
-	(*UserRoleGetListResp)(nil),               // 28: sys.UserRoleGetListResp
-	(*UserRoleBatchUpdateReq)(nil),            // 29: sys.UserRoleBatchUpdateReq
-	(*UserDeptGetListReq)(nil),                // 30: sys.UserDeptGetListReq
-	(*UserDeptGetListResp)(nil),               // 31: sys.UserDeptGetListResp
-	(*UserDeptBatchSaveReq)(nil),              // 32: sys.UserDeptBatchSaveReq
-	(*IDList)(nil),                            // 33: sys.IDList
-	(*UserMessageGetListReq)(nil),             // 34: sys.UserMessageGetListReq
-	(*UserMessageGetListResp)(nil),            // 35: sys.UserMessageGetListResp
-	(*UserMessageStatisticsResp)(nil),         // 36: sys.UserMessageStatisticsResp
-	(*UserProfile)(nil),                       // 37: sys.UserProfile
-	(*UserProfileGetListReq)(nil),             // 38: sys.UserProfileGetListReq
-	(*UserProfileGetListResp)(nil),            // 39: sys.UserProfileGetListResp
-	(*UserPushClientReportReq)(nil),           // 40: sys.UserPushClientReportReq
-	(*DataProject)(nil),                       // 41: sys.DataProject
-	(*DataArea)(nil),                          // 42: sys.DataArea
-	(*UserDataProjectGetListReq)(nil),         // 43: sys.UserDataProjectGetListReq
-	(*UserDataProjectGetListResp)(nil),        // 44: sys.UserDataProjectGetListResp
-	(*UserDataAreaGetListReq)(nil),            // 45: sys.UserDataAreaGetListReq
-	(*UserDataAreaGetListResp)(nil),           // 46: sys.UserDataAreaGetListResp
-	(*UserTenantGetListReq)(nil),              // 47: sys.UserTenantGetListReq
-	(*UserTenantGetListResp)(nil),             // 48: sys.UserTenantGetListResp
-	(*UserThird)(nil),                         // 49: sys.UserThird
-	(*ProjectAuth)(nil),                       // 50: sys.ProjectAuth
-	(*JwtToken)(nil),                          // 51: sys.JwtToken
-	(*UserMessage)(nil),                       // 52: sys.UserMessage
-	(*UserMessageStatistics)(nil),             // 53: sys.UserMessageStatistics
-	(*UserWithID)(nil),                        // 54: sys.UserWithID
-	(*UserAccessTokenGetListReq)(nil),         // 55: sys.UserAccessTokenGetListReq
-	(*UserAccessTokenGetListResp)(nil),        // 56: sys.UserAccessTokenGetListResp
-	(*UserAccessToken)(nil),                   // 57: sys.UserAccessToken
-	(*UserAccessTokenCreateInternalReq)(nil),  // 58: sys.UserAccessTokenCreateInternalReq
-	(*UserAccessTokenCreateInternalResp)(nil), // 59: sys.UserAccessTokenCreateInternalResp
-	(*UserCreateTenantBinding)(nil),           // 60: sys.UserCreateTenantBinding
-	(*UserImportRow)(nil),                     // 61: sys.UserImportRow
-	(*UserInfoBatchCreateReq)(nil),            // 62: sys.UserInfoBatchCreateReq
-	(*UserImportResult)(nil),                  // 63: sys.UserImportResult
-	(*UserInfoBatchCreateResp)(nil),           // 64: sys.UserInfoBatchCreateResp
-	nil,                                       // 65: sys.UserCheckTokenResp.ProjectAuthEntry
-	nil,                                       // 66: sys.UserCheckTokenResp.DeptAuthEntry
-	nil,                                       // 67: sys.UserCheckTokenResp.DeptPathAuthEntry
-	nil,                                       // 68: sys.UserRegisterReq.ExpandEntry
-	nil,                                       // 69: sys.ProjectAuth.AreaEntry
-	nil,                                       // 70: sys.ProjectAuth.AreaPathEntry
-	(*wrapperspb.StringValue)(nil),            // 71: google.protobuf.StringValue
-	(*UserTenant)(nil),                        // 72: sys.UserTenant
-	(*PageInfo)(nil),                          // 73: sys.PageInfo
-	(*RoleInfo)(nil),                          // 74: sys.RoleInfo
-	(*DeptInfo)(nil),                          // 75: sys.DeptInfo
-	(*TimeRange)(nil),                         // 76: sys.TimeRange
-	(*MessageInfo)(nil),                       // 77: sys.MessageInfo
-	(*wrapperspb.Int64Value)(nil),             // 78: google.protobuf.Int64Value
+	(*UserWxMiniQrReq)(nil),                   // 14: sys.UserWxMiniQrReq
+	(*UserWxMiniQrResp)(nil),                  // 15: sys.UserWxMiniQrResp
+	(*UserThirdAuthStartReq)(nil),             // 16: sys.UserThirdAuthStartReq
+	(*UserThirdAuthStartResp)(nil),            // 17: sys.UserThirdAuthStartResp
+	(*UserThirdLoginReq)(nil),                 // 18: sys.UserThirdLoginReq
+	(*UserThirdLoginResp)(nil),                // 19: sys.UserThirdLoginResp
+	(*UserThirdRegisterReq)(nil),              // 20: sys.UserThirdRegisterReq
+	(*UserLogoutReq)(nil),                     // 21: sys.UserLogoutReq
+	(*UserForgetPwdReq)(nil),                  // 22: sys.UserForgetPwdReq
+	(*UserCaptchaReq)(nil),                    // 23: sys.UserCaptchaReq
+	(*UserCaptchaResp)(nil),                   // 24: sys.UserCaptchaResp
+	(*UserCheckTokenReq)(nil),                 // 25: sys.UserCheckTokenReq
+	(*UserCheckTokenResp)(nil),                // 26: sys.UserCheckTokenResp
+	(*UserRegisterReq)(nil),                   // 27: sys.UserRegisterReq
+	(*UserBindAccountReq)(nil),                // 28: sys.UserBindAccountReq
+	(*UserSecurityPrepareReq)(nil),            // 29: sys.UserSecurityPrepareReq
+	(*UserSecurityPrepareResp)(nil),           // 30: sys.UserSecurityPrepareResp
+	(*UserSecurityConfirmReq)(nil),            // 31: sys.UserSecurityConfirmReq
+	(*UserRoleGetListReq)(nil),                // 32: sys.UserRoleGetListReq
+	(*UserRoleGetListResp)(nil),               // 33: sys.UserRoleGetListResp
+	(*UserRoleBatchUpdateReq)(nil),            // 34: sys.UserRoleBatchUpdateReq
+	(*UserDeptGetListReq)(nil),                // 35: sys.UserDeptGetListReq
+	(*UserDeptGetListResp)(nil),               // 36: sys.UserDeptGetListResp
+	(*UserDeptBatchSaveReq)(nil),              // 37: sys.UserDeptBatchSaveReq
+	(*IDList)(nil),                            // 38: sys.IDList
+	(*UserMessageGetListReq)(nil),             // 39: sys.UserMessageGetListReq
+	(*UserMessageGetListResp)(nil),            // 40: sys.UserMessageGetListResp
+	(*UserMessageStatisticsResp)(nil),         // 41: sys.UserMessageStatisticsResp
+	(*UserProfile)(nil),                       // 42: sys.UserProfile
+	(*UserProfileGetListReq)(nil),             // 43: sys.UserProfileGetListReq
+	(*UserProfileGetListResp)(nil),            // 44: sys.UserProfileGetListResp
+	(*UserPushClientReportReq)(nil),           // 45: sys.UserPushClientReportReq
+	(*DataProject)(nil),                       // 46: sys.DataProject
+	(*DataArea)(nil),                          // 47: sys.DataArea
+	(*UserDataProjectGetListReq)(nil),         // 48: sys.UserDataProjectGetListReq
+	(*UserDataProjectGetListResp)(nil),        // 49: sys.UserDataProjectGetListResp
+	(*UserDataAreaGetListReq)(nil),            // 50: sys.UserDataAreaGetListReq
+	(*UserDataAreaGetListResp)(nil),           // 51: sys.UserDataAreaGetListResp
+	(*UserTenantGetListReq)(nil),              // 52: sys.UserTenantGetListReq
+	(*UserTenantGetListResp)(nil),             // 53: sys.UserTenantGetListResp
+	(*UserThird)(nil),                         // 54: sys.UserThird
+	(*ProjectAuth)(nil),                       // 55: sys.ProjectAuth
+	(*JwtToken)(nil),                          // 56: sys.JwtToken
+	(*UserMessage)(nil),                       // 57: sys.UserMessage
+	(*UserMessageStatistics)(nil),             // 58: sys.UserMessageStatistics
+	(*UserWithID)(nil),                        // 59: sys.UserWithID
+	(*UserAccessTokenGetListReq)(nil),         // 60: sys.UserAccessTokenGetListReq
+	(*UserAccessTokenGetListResp)(nil),        // 61: sys.UserAccessTokenGetListResp
+	(*UserAccessToken)(nil),                   // 62: sys.UserAccessToken
+	(*UserAccessTokenCreateInternalReq)(nil),  // 63: sys.UserAccessTokenCreateInternalReq
+	(*UserAccessTokenCreateInternalResp)(nil), // 64: sys.UserAccessTokenCreateInternalResp
+	(*UserCreateTenantBinding)(nil),           // 65: sys.UserCreateTenantBinding
+	(*UserImportRow)(nil),                     // 66: sys.UserImportRow
+	(*UserInfoBatchCreateReq)(nil),            // 67: sys.UserInfoBatchCreateReq
+	(*UserImportResult)(nil),                  // 68: sys.UserImportResult
+	(*UserInfoBatchCreateResp)(nil),           // 69: sys.UserInfoBatchCreateResp
+	(*UserThirdBindingReq)(nil),               // 70: sys.UserThirdBindingReq
+	(*ThirdBindingInfo)(nil),                  // 71: sys.ThirdBindingInfo
+	(*UserThirdBindingResp)(nil),              // 72: sys.UserThirdBindingResp
+	(*UserSecurityV2PrepareReq)(nil),          // 73: sys.UserSecurityV2PrepareReq
+	(*UserSecurityV2PrepareResp)(nil),         // 74: sys.UserSecurityV2PrepareResp
+	(*UserSecurityV2TicketReq)(nil),           // 75: sys.UserSecurityV2TicketReq
+	nil,                                       // 76: sys.UserCheckTokenResp.ProjectAuthEntry
+	nil,                                       // 77: sys.UserCheckTokenResp.DeptAuthEntry
+	nil,                                       // 78: sys.UserCheckTokenResp.DeptPathAuthEntry
+	nil,                                       // 79: sys.UserRegisterReq.ExpandEntry
+	nil,                                       // 80: sys.ProjectAuth.AreaEntry
+	nil,                                       // 81: sys.ProjectAuth.AreaPathEntry
+	(*wrapperspb.StringValue)(nil),            // 82: google.protobuf.StringValue
+	(*UserTenant)(nil),                        // 83: sys.UserTenant
+	(*PageInfo)(nil),                          // 84: sys.PageInfo
+	(*RoleInfo)(nil),                          // 85: sys.RoleInfo
+	(*DeptInfo)(nil),                          // 86: sys.DeptInfo
+	(*TimeRange)(nil),                         // 87: sys.TimeRange
+	(*MessageInfo)(nil),                       // 88: sys.MessageInfo
+	(*wrapperspb.Int64Value)(nil),             // 89: google.protobuf.Int64Value
 }
 var file_user_proto_depIdxs = []int32{
-	71, // 0: sys.UserInfo.email:type_name -> google.protobuf.StringValue
-	71, // 1: sys.UserInfo.phone:type_name -> google.protobuf.StringValue
-	72, // 2: sys.UserInfo.tenants:type_name -> sys.UserTenant
-	49, // 3: sys.UserInfo.thirds:type_name -> sys.UserThird
+	82, // 0: sys.UserInfo.email:type_name -> google.protobuf.StringValue
+	82, // 1: sys.UserInfo.phone:type_name -> google.protobuf.StringValue
+	83, // 2: sys.UserInfo.tenants:type_name -> sys.UserTenant
+	54, // 3: sys.UserInfo.thirds:type_name -> sys.UserThird
 	4,  // 4: sys.UserInfoCreateReq.info:type_name -> sys.UserInfo
-	60, // 5: sys.UserInfoCreateReq.tenantBindings:type_name -> sys.UserCreateTenantBinding
-	73, // 6: sys.UserInfoGetListReq.page:type_name -> sys.PageInfo
+	65, // 5: sys.UserInfoCreateReq.tenantBindings:type_name -> sys.UserCreateTenantBinding
+	84, // 6: sys.UserInfoGetListReq.page:type_name -> sys.PageInfo
 	4,  // 7: sys.UserInfoGetListResp.list:type_name -> sys.UserInfo
 	4,  // 8: sys.userInfoUpdateReq.info:type_name -> sys.UserInfo
 	4,  // 9: sys.UserLoginResp.info:type_name -> sys.UserInfo
-	51, // 10: sys.UserLoginResp.token:type_name -> sys.JwtToken
-	13, // 11: sys.UserThirdLoginResp.login:type_name -> sys.UserLoginResp
-	65, // 12: sys.UserCheckTokenResp.projectAuth:type_name -> sys.UserCheckTokenResp.ProjectAuthEntry
-	66, // 13: sys.UserCheckTokenResp.deptAuth:type_name -> sys.UserCheckTokenResp.DeptAuthEntry
-	67, // 14: sys.UserCheckTokenResp.deptPathAuth:type_name -> sys.UserCheckTokenResp.DeptPathAuthEntry
-	68, // 15: sys.UserRegisterReq.expand:type_name -> sys.UserRegisterReq.ExpandEntry
-	74, // 16: sys.UserRoleGetListResp.list:type_name -> sys.RoleInfo
-	75, // 17: sys.UserDeptGetListResp.list:type_name -> sys.DeptInfo
-	73, // 18: sys.UserMessageGetListReq.page:type_name -> sys.PageInfo
-	76, // 19: sys.UserMessageGetListReq.createdTime:type_name -> sys.TimeRange
-	52, // 20: sys.UserMessageGetListResp.list:type_name -> sys.UserMessage
-	53, // 21: sys.UserMessageStatisticsResp.list:type_name -> sys.UserMessageStatistics
-	37, // 22: sys.UserProfileGetListResp.profiles:type_name -> sys.UserProfile
-	73, // 23: sys.UserDataProjectGetListReq.page:type_name -> sys.PageInfo
-	41, // 24: sys.UserDataProjectGetListResp.list:type_name -> sys.DataProject
-	73, // 25: sys.UserDataAreaGetListReq.page:type_name -> sys.PageInfo
-	42, // 26: sys.UserDataAreaGetListResp.list:type_name -> sys.DataArea
-	73, // 27: sys.UserTenantGetListReq.page:type_name -> sys.PageInfo
-	72, // 28: sys.UserTenantGetListResp.list:type_name -> sys.UserTenant
-	69, // 29: sys.ProjectAuth.area:type_name -> sys.ProjectAuth.AreaEntry
-	70, // 30: sys.ProjectAuth.areaPath:type_name -> sys.ProjectAuth.AreaPathEntry
-	77, // 31: sys.UserMessage.message:type_name -> sys.MessageInfo
-	73, // 32: sys.UserAccessTokenGetListReq.page:type_name -> sys.PageInfo
-	57, // 33: sys.UserAccessTokenGetListResp.list:type_name -> sys.UserAccessToken
-	78, // 34: sys.UserAccessToken.expTime:type_name -> google.protobuf.Int64Value
-	61, // 35: sys.UserInfoBatchCreateReq.users:type_name -> sys.UserImportRow
-	60, // 36: sys.UserInfoBatchCreateReq.tenantBindings:type_name -> sys.UserCreateTenantBinding
-	63, // 37: sys.UserInfoBatchCreateResp.list:type_name -> sys.UserImportResult
-	50, // 38: sys.UserCheckTokenResp.ProjectAuthEntry.value:type_name -> sys.ProjectAuth
-	62, // 39: sys.UserManage.userInfoBatchCreate:input_type -> sys.UserInfoBatchCreateReq
-	6,  // 40: sys.UserManage.userInfoCreate:input_type -> sys.UserInfoCreateReq
-	7,  // 41: sys.UserManage.userInfoGetList:input_type -> sys.UserInfoGetListReq
-	9,  // 42: sys.UserManage.userInfoUpdate:input_type -> sys.userInfoUpdateReq
-	10, // 43: sys.UserManage.userInfoGetOne:input_type -> sys.UserInfoGetOneReq
-	11, // 44: sys.UserManage.userInfoDelete:input_type -> sys.UserInfoDeleteReq
-	12, // 45: sys.UserManage.userLogin:input_type -> sys.UserLoginReq
-	14, // 46: sys.UserManage.userThirdAuthStart:input_type -> sys.UserThirdAuthStartReq
-	16, // 47: sys.UserManage.userThirdLogin:input_type -> sys.UserThirdLoginReq
-	18, // 48: sys.UserManage.userThirdRegister:input_type -> sys.UserThirdRegisterReq
-	19, // 49: sys.UserManage.userLogout:input_type -> sys.UserLogoutReq
-	20, // 50: sys.UserManage.userForgetPwd:input_type -> sys.UserForgetPwdReq
-	21, // 51: sys.UserManage.userCaptcha:input_type -> sys.UserCaptchaReq
-	23, // 52: sys.UserManage.userCheckToken:input_type -> sys.UserCheckTokenReq
-	25, // 53: sys.UserManage.userRegister:input_type -> sys.UserRegisterReq
-	2,  // 54: sys.UserManage.userChangePwd:input_type -> sys.UserChangePwdReq
-	26, // 55: sys.UserManage.userBindAccount:input_type -> sys.UserBindAccountReq
-	3,  // 56: sys.UserManage.userInfoResetPwd:input_type -> sys.UserInfoResetPwdReq
-	27, // 57: sys.UserManage.userRoleGetList:input_type -> sys.UserRoleGetListReq
-	29, // 58: sys.UserManage.userRoleBatchUpdate:input_type -> sys.UserRoleBatchUpdateReq
-	29, // 59: sys.UserManage.userRoleBatchCreate:input_type -> sys.UserRoleBatchUpdateReq
-	30, // 60: sys.UserManage.userDeptGetList:input_type -> sys.UserDeptGetListReq
-	32, // 61: sys.UserManage.userDeptBatchDelete:input_type -> sys.UserDeptBatchSaveReq
-	32, // 62: sys.UserManage.userDeptBatchCreate:input_type -> sys.UserDeptBatchSaveReq
-	33, // 63: sys.UserManage.userMessageBatchIsRead:input_type -> sys.IDList
-	34, // 64: sys.UserManage.userMessageGetList:input_type -> sys.UserMessageGetListReq
-	1,  // 65: sys.UserManage.userMessageStatistics:input_type -> sys.UserEmpty
-	0,  // 66: sys.UserManage.userProfileGetOne:input_type -> sys.UserWithCode
-	37, // 67: sys.UserManage.userProfileUpdate:input_type -> sys.UserProfile
-	0,  // 68: sys.UserManage.userProfileDelete:input_type -> sys.UserWithCode
-	38, // 69: sys.UserManage.userProfileGetList:input_type -> sys.UserProfileGetListReq
-	40, // 70: sys.UserManage.userPushClientReport:input_type -> sys.UserPushClientReportReq
-	43, // 71: sys.UserManage.userDataProjectGetList:input_type -> sys.UserDataProjectGetListReq
-	45, // 72: sys.UserManage.userDataAreaGetList:input_type -> sys.UserDataAreaGetListReq
-	47, // 73: sys.UserManage.userTenantGetList:input_type -> sys.UserTenantGetListReq
-	57, // 74: sys.UserManage.userAccessTokenCreate:input_type -> sys.UserAccessToken
-	58, // 75: sys.UserManage.userAccessTokenCreateInternal:input_type -> sys.UserAccessTokenCreateInternalReq
-	57, // 76: sys.UserManage.userAccessTokenUpdate:input_type -> sys.UserAccessToken
-	54, // 77: sys.UserManage.userAccessTokenDelete:input_type -> sys.UserWithID
-	54, // 78: sys.UserManage.userAccessTokenGetOne:input_type -> sys.UserWithID
-	55, // 79: sys.UserManage.userAccessTokenGetList:input_type -> sys.UserAccessTokenGetListReq
-	64, // 80: sys.UserManage.userInfoBatchCreate:output_type -> sys.UserInfoBatchCreateResp
-	5,  // 81: sys.UserManage.userInfoCreate:output_type -> sys.UserCreateResp
-	8,  // 82: sys.UserManage.userInfoGetList:output_type -> sys.UserInfoGetListResp
-	1,  // 83: sys.UserManage.userInfoUpdate:output_type -> sys.UserEmpty
-	4,  // 84: sys.UserManage.userInfoGetOne:output_type -> sys.UserInfo
-	1,  // 85: sys.UserManage.userInfoDelete:output_type -> sys.UserEmpty
-	13, // 86: sys.UserManage.userLogin:output_type -> sys.UserLoginResp
-	15, // 87: sys.UserManage.userThirdAuthStart:output_type -> sys.UserThirdAuthStartResp
-	17, // 88: sys.UserManage.userThirdLogin:output_type -> sys.UserThirdLoginResp
-	13, // 89: sys.UserManage.userThirdRegister:output_type -> sys.UserLoginResp
-	1,  // 90: sys.UserManage.userLogout:output_type -> sys.UserEmpty
-	1,  // 91: sys.UserManage.userForgetPwd:output_type -> sys.UserEmpty
-	22, // 92: sys.UserManage.userCaptcha:output_type -> sys.UserCaptchaResp
-	24, // 93: sys.UserManage.userCheckToken:output_type -> sys.UserCheckTokenResp
-	13, // 94: sys.UserManage.userRegister:output_type -> sys.UserLoginResp
-	1,  // 95: sys.UserManage.userChangePwd:output_type -> sys.UserEmpty
-	1,  // 96: sys.UserManage.userBindAccount:output_type -> sys.UserEmpty
-	1,  // 97: sys.UserManage.userInfoResetPwd:output_type -> sys.UserEmpty
-	28, // 98: sys.UserManage.userRoleGetList:output_type -> sys.UserRoleGetListResp
-	1,  // 99: sys.UserManage.userRoleBatchUpdate:output_type -> sys.UserEmpty
-	1,  // 100: sys.UserManage.userRoleBatchCreate:output_type -> sys.UserEmpty
-	31, // 101: sys.UserManage.userDeptGetList:output_type -> sys.UserDeptGetListResp
-	1,  // 102: sys.UserManage.userDeptBatchDelete:output_type -> sys.UserEmpty
-	1,  // 103: sys.UserManage.userDeptBatchCreate:output_type -> sys.UserEmpty
-	1,  // 104: sys.UserManage.userMessageBatchIsRead:output_type -> sys.UserEmpty
-	35, // 105: sys.UserManage.userMessageGetList:output_type -> sys.UserMessageGetListResp
-	36, // 106: sys.UserManage.userMessageStatistics:output_type -> sys.UserMessageStatisticsResp
-	37, // 107: sys.UserManage.userProfileGetOne:output_type -> sys.UserProfile
-	1,  // 108: sys.UserManage.userProfileUpdate:output_type -> sys.UserEmpty
-	1,  // 109: sys.UserManage.userProfileDelete:output_type -> sys.UserEmpty
-	39, // 110: sys.UserManage.userProfileGetList:output_type -> sys.UserProfileGetListResp
-	1,  // 111: sys.UserManage.userPushClientReport:output_type -> sys.UserEmpty
-	44, // 112: sys.UserManage.userDataProjectGetList:output_type -> sys.UserDataProjectGetListResp
-	46, // 113: sys.UserManage.userDataAreaGetList:output_type -> sys.UserDataAreaGetListResp
-	48, // 114: sys.UserManage.userTenantGetList:output_type -> sys.UserTenantGetListResp
-	54, // 115: sys.UserManage.userAccessTokenCreate:output_type -> sys.UserWithID
-	59, // 116: sys.UserManage.userAccessTokenCreateInternal:output_type -> sys.UserAccessTokenCreateInternalResp
-	1,  // 117: sys.UserManage.userAccessTokenUpdate:output_type -> sys.UserEmpty
-	1,  // 118: sys.UserManage.userAccessTokenDelete:output_type -> sys.UserEmpty
-	57, // 119: sys.UserManage.userAccessTokenGetOne:output_type -> sys.UserAccessToken
-	56, // 120: sys.UserManage.userAccessTokenGetList:output_type -> sys.UserAccessTokenGetListResp
-	80, // [80:121] is the sub-list for method output_type
-	39, // [39:80] is the sub-list for method input_type
-	39, // [39:39] is the sub-list for extension type_name
-	39, // [39:39] is the sub-list for extension extendee
-	0,  // [0:39] is the sub-list for field type_name
+	56, // 10: sys.UserLoginResp.token:type_name -> sys.JwtToken
+	13, // 11: sys.UserWxMiniQrResp.login:type_name -> sys.UserLoginResp
+	13, // 12: sys.UserThirdLoginResp.login:type_name -> sys.UserLoginResp
+	76, // 13: sys.UserCheckTokenResp.projectAuth:type_name -> sys.UserCheckTokenResp.ProjectAuthEntry
+	77, // 14: sys.UserCheckTokenResp.deptAuth:type_name -> sys.UserCheckTokenResp.DeptAuthEntry
+	78, // 15: sys.UserCheckTokenResp.deptPathAuth:type_name -> sys.UserCheckTokenResp.DeptPathAuthEntry
+	79, // 16: sys.UserRegisterReq.expand:type_name -> sys.UserRegisterReq.ExpandEntry
+	85, // 17: sys.UserRoleGetListResp.list:type_name -> sys.RoleInfo
+	86, // 18: sys.UserDeptGetListResp.list:type_name -> sys.DeptInfo
+	84, // 19: sys.UserMessageGetListReq.page:type_name -> sys.PageInfo
+	87, // 20: sys.UserMessageGetListReq.createdTime:type_name -> sys.TimeRange
+	57, // 21: sys.UserMessageGetListResp.list:type_name -> sys.UserMessage
+	58, // 22: sys.UserMessageStatisticsResp.list:type_name -> sys.UserMessageStatistics
+	42, // 23: sys.UserProfileGetListResp.profiles:type_name -> sys.UserProfile
+	84, // 24: sys.UserDataProjectGetListReq.page:type_name -> sys.PageInfo
+	46, // 25: sys.UserDataProjectGetListResp.list:type_name -> sys.DataProject
+	84, // 26: sys.UserDataAreaGetListReq.page:type_name -> sys.PageInfo
+	47, // 27: sys.UserDataAreaGetListResp.list:type_name -> sys.DataArea
+	84, // 28: sys.UserTenantGetListReq.page:type_name -> sys.PageInfo
+	83, // 29: sys.UserTenantGetListResp.list:type_name -> sys.UserTenant
+	80, // 30: sys.ProjectAuth.area:type_name -> sys.ProjectAuth.AreaEntry
+	81, // 31: sys.ProjectAuth.areaPath:type_name -> sys.ProjectAuth.AreaPathEntry
+	88, // 32: sys.UserMessage.message:type_name -> sys.MessageInfo
+	84, // 33: sys.UserAccessTokenGetListReq.page:type_name -> sys.PageInfo
+	62, // 34: sys.UserAccessTokenGetListResp.list:type_name -> sys.UserAccessToken
+	89, // 35: sys.UserAccessToken.expTime:type_name -> google.protobuf.Int64Value
+	66, // 36: sys.UserInfoBatchCreateReq.users:type_name -> sys.UserImportRow
+	65, // 37: sys.UserInfoBatchCreateReq.tenantBindings:type_name -> sys.UserCreateTenantBinding
+	68, // 38: sys.UserInfoBatchCreateResp.list:type_name -> sys.UserImportResult
+	71, // 39: sys.UserThirdBindingResp.list:type_name -> sys.ThirdBindingInfo
+	55, // 40: sys.UserCheckTokenResp.ProjectAuthEntry.value:type_name -> sys.ProjectAuth
+	70, // 41: sys.UserManage.UserThirdBinding:input_type -> sys.UserThirdBindingReq
+	67, // 42: sys.UserManage.userInfoBatchCreate:input_type -> sys.UserInfoBatchCreateReq
+	6,  // 43: sys.UserManage.userInfoCreate:input_type -> sys.UserInfoCreateReq
+	7,  // 44: sys.UserManage.userInfoGetList:input_type -> sys.UserInfoGetListReq
+	9,  // 45: sys.UserManage.userInfoUpdate:input_type -> sys.userInfoUpdateReq
+	10, // 46: sys.UserManage.userInfoGetOne:input_type -> sys.UserInfoGetOneReq
+	11, // 47: sys.UserManage.userInfoDelete:input_type -> sys.UserInfoDeleteReq
+	12, // 48: sys.UserManage.userLogin:input_type -> sys.UserLoginReq
+	14, // 49: sys.UserManage.userWxMiniQr:input_type -> sys.UserWxMiniQrReq
+	16, // 50: sys.UserManage.userThirdAuthStart:input_type -> sys.UserThirdAuthStartReq
+	18, // 51: sys.UserManage.userThirdLogin:input_type -> sys.UserThirdLoginReq
+	20, // 52: sys.UserManage.userThirdRegister:input_type -> sys.UserThirdRegisterReq
+	21, // 53: sys.UserManage.userLogout:input_type -> sys.UserLogoutReq
+	22, // 54: sys.UserManage.userForgetPwd:input_type -> sys.UserForgetPwdReq
+	23, // 55: sys.UserManage.userCaptcha:input_type -> sys.UserCaptchaReq
+	25, // 56: sys.UserManage.userCheckToken:input_type -> sys.UserCheckTokenReq
+	27, // 57: sys.UserManage.userRegister:input_type -> sys.UserRegisterReq
+	2,  // 58: sys.UserManage.userChangePwd:input_type -> sys.UserChangePwdReq
+	28, // 59: sys.UserManage.userBindAccount:input_type -> sys.UserBindAccountReq
+	73, // 60: sys.UserManage.userSecurityV2Prepare:input_type -> sys.UserSecurityV2PrepareReq
+	75, // 61: sys.UserManage.userSecurityV2ConfirmSession:input_type -> sys.UserSecurityV2TicketReq
+	75, // 62: sys.UserManage.userSecurityV2LoginExisting:input_type -> sys.UserSecurityV2TicketReq
+	3,  // 63: sys.UserManage.userInfoResetPwd:input_type -> sys.UserInfoResetPwdReq
+	29, // 64: sys.UserManage.userSecurityPrepare:input_type -> sys.UserSecurityPrepareReq
+	31, // 65: sys.UserManage.userSecurityConfirm:input_type -> sys.UserSecurityConfirmReq
+	31, // 66: sys.UserManage.userSecurityConfirmSession:input_type -> sys.UserSecurityConfirmReq
+	32, // 67: sys.UserManage.userRoleGetList:input_type -> sys.UserRoleGetListReq
+	34, // 68: sys.UserManage.userRoleBatchUpdate:input_type -> sys.UserRoleBatchUpdateReq
+	34, // 69: sys.UserManage.userRoleBatchCreate:input_type -> sys.UserRoleBatchUpdateReq
+	35, // 70: sys.UserManage.userDeptGetList:input_type -> sys.UserDeptGetListReq
+	37, // 71: sys.UserManage.userDeptBatchDelete:input_type -> sys.UserDeptBatchSaveReq
+	37, // 72: sys.UserManage.userDeptBatchCreate:input_type -> sys.UserDeptBatchSaveReq
+	38, // 73: sys.UserManage.userMessageBatchIsRead:input_type -> sys.IDList
+	39, // 74: sys.UserManage.userMessageGetList:input_type -> sys.UserMessageGetListReq
+	1,  // 75: sys.UserManage.userMessageStatistics:input_type -> sys.UserEmpty
+	0,  // 76: sys.UserManage.userProfileGetOne:input_type -> sys.UserWithCode
+	42, // 77: sys.UserManage.userProfileUpdate:input_type -> sys.UserProfile
+	0,  // 78: sys.UserManage.userProfileDelete:input_type -> sys.UserWithCode
+	43, // 79: sys.UserManage.userProfileGetList:input_type -> sys.UserProfileGetListReq
+	45, // 80: sys.UserManage.userPushClientReport:input_type -> sys.UserPushClientReportReq
+	48, // 81: sys.UserManage.userDataProjectGetList:input_type -> sys.UserDataProjectGetListReq
+	50, // 82: sys.UserManage.userDataAreaGetList:input_type -> sys.UserDataAreaGetListReq
+	52, // 83: sys.UserManage.userTenantGetList:input_type -> sys.UserTenantGetListReq
+	62, // 84: sys.UserManage.userAccessTokenCreate:input_type -> sys.UserAccessToken
+	63, // 85: sys.UserManage.userAccessTokenCreateInternal:input_type -> sys.UserAccessTokenCreateInternalReq
+	62, // 86: sys.UserManage.userAccessTokenUpdate:input_type -> sys.UserAccessToken
+	59, // 87: sys.UserManage.userAccessTokenDelete:input_type -> sys.UserWithID
+	59, // 88: sys.UserManage.userAccessTokenGetOne:input_type -> sys.UserWithID
+	60, // 89: sys.UserManage.userAccessTokenGetList:input_type -> sys.UserAccessTokenGetListReq
+	72, // 90: sys.UserManage.UserThirdBinding:output_type -> sys.UserThirdBindingResp
+	69, // 91: sys.UserManage.userInfoBatchCreate:output_type -> sys.UserInfoBatchCreateResp
+	5,  // 92: sys.UserManage.userInfoCreate:output_type -> sys.UserCreateResp
+	8,  // 93: sys.UserManage.userInfoGetList:output_type -> sys.UserInfoGetListResp
+	1,  // 94: sys.UserManage.userInfoUpdate:output_type -> sys.UserEmpty
+	4,  // 95: sys.UserManage.userInfoGetOne:output_type -> sys.UserInfo
+	1,  // 96: sys.UserManage.userInfoDelete:output_type -> sys.UserEmpty
+	13, // 97: sys.UserManage.userLogin:output_type -> sys.UserLoginResp
+	15, // 98: sys.UserManage.userWxMiniQr:output_type -> sys.UserWxMiniQrResp
+	17, // 99: sys.UserManage.userThirdAuthStart:output_type -> sys.UserThirdAuthStartResp
+	19, // 100: sys.UserManage.userThirdLogin:output_type -> sys.UserThirdLoginResp
+	13, // 101: sys.UserManage.userThirdRegister:output_type -> sys.UserLoginResp
+	1,  // 102: sys.UserManage.userLogout:output_type -> sys.UserEmpty
+	1,  // 103: sys.UserManage.userForgetPwd:output_type -> sys.UserEmpty
+	24, // 104: sys.UserManage.userCaptcha:output_type -> sys.UserCaptchaResp
+	26, // 105: sys.UserManage.userCheckToken:output_type -> sys.UserCheckTokenResp
+	13, // 106: sys.UserManage.userRegister:output_type -> sys.UserLoginResp
+	1,  // 107: sys.UserManage.userChangePwd:output_type -> sys.UserEmpty
+	1,  // 108: sys.UserManage.userBindAccount:output_type -> sys.UserEmpty
+	74, // 109: sys.UserManage.userSecurityV2Prepare:output_type -> sys.UserSecurityV2PrepareResp
+	13, // 110: sys.UserManage.userSecurityV2ConfirmSession:output_type -> sys.UserLoginResp
+	13, // 111: sys.UserManage.userSecurityV2LoginExisting:output_type -> sys.UserLoginResp
+	1,  // 112: sys.UserManage.userInfoResetPwd:output_type -> sys.UserEmpty
+	30, // 113: sys.UserManage.userSecurityPrepare:output_type -> sys.UserSecurityPrepareResp
+	1,  // 114: sys.UserManage.userSecurityConfirm:output_type -> sys.UserEmpty
+	13, // 115: sys.UserManage.userSecurityConfirmSession:output_type -> sys.UserLoginResp
+	33, // 116: sys.UserManage.userRoleGetList:output_type -> sys.UserRoleGetListResp
+	1,  // 117: sys.UserManage.userRoleBatchUpdate:output_type -> sys.UserEmpty
+	1,  // 118: sys.UserManage.userRoleBatchCreate:output_type -> sys.UserEmpty
+	36, // 119: sys.UserManage.userDeptGetList:output_type -> sys.UserDeptGetListResp
+	1,  // 120: sys.UserManage.userDeptBatchDelete:output_type -> sys.UserEmpty
+	1,  // 121: sys.UserManage.userDeptBatchCreate:output_type -> sys.UserEmpty
+	1,  // 122: sys.UserManage.userMessageBatchIsRead:output_type -> sys.UserEmpty
+	40, // 123: sys.UserManage.userMessageGetList:output_type -> sys.UserMessageGetListResp
+	41, // 124: sys.UserManage.userMessageStatistics:output_type -> sys.UserMessageStatisticsResp
+	42, // 125: sys.UserManage.userProfileGetOne:output_type -> sys.UserProfile
+	1,  // 126: sys.UserManage.userProfileUpdate:output_type -> sys.UserEmpty
+	1,  // 127: sys.UserManage.userProfileDelete:output_type -> sys.UserEmpty
+	44, // 128: sys.UserManage.userProfileGetList:output_type -> sys.UserProfileGetListResp
+	1,  // 129: sys.UserManage.userPushClientReport:output_type -> sys.UserEmpty
+	49, // 130: sys.UserManage.userDataProjectGetList:output_type -> sys.UserDataProjectGetListResp
+	51, // 131: sys.UserManage.userDataAreaGetList:output_type -> sys.UserDataAreaGetListResp
+	53, // 132: sys.UserManage.userTenantGetList:output_type -> sys.UserTenantGetListResp
+	59, // 133: sys.UserManage.userAccessTokenCreate:output_type -> sys.UserWithID
+	64, // 134: sys.UserManage.userAccessTokenCreateInternal:output_type -> sys.UserAccessTokenCreateInternalResp
+	1,  // 135: sys.UserManage.userAccessTokenUpdate:output_type -> sys.UserEmpty
+	1,  // 136: sys.UserManage.userAccessTokenDelete:output_type -> sys.UserEmpty
+	62, // 137: sys.UserManage.userAccessTokenGetOne:output_type -> sys.UserAccessToken
+	61, // 138: sys.UserManage.userAccessTokenGetList:output_type -> sys.UserAccessTokenGetListResp
+	90, // [90:139] is the sub-list for method output_type
+	41, // [41:90] is the sub-list for method input_type
+	41, // [41:41] is the sub-list for extension type_name
+	41, // [41:41] is the sub-list for extension extendee
+	0,  // [0:41] is the sub-list for field type_name
 }
 
 func init() { file_user_proto_init() }
@@ -5077,7 +6158,7 @@ func file_user_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_user_proto_rawDesc), len(file_user_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   71,
+			NumMessages:   82,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

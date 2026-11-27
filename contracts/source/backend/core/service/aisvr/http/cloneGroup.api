@@ -12,7 +12,7 @@ info (
 type CloneGroupInfo {
 	ID             int64  `json:"id,string,optional"` // Clone组ID，字符串避免浏览器精度丢失
 	tenantCode     string `json:"tenantCode,optional"` // 租户编码
-	agentGroupID   int64  `json:"agentGroupID"` // 关联AgentGroup ID
+	agentGroupID   int64  `json:"agentGroupID,string"` // 关联AgentGroup ID
 	thirdID        string `json:"thirdID,optional"` // 第三方业务ID（如 projectID）
 	code           string `json:"code"` // Clone组编码
 	name           string `json:"name"` // Clone组名称
@@ -29,7 +29,7 @@ type CloneGroupInfo {
 
 type CloneGroupGetListReq {
 	page         PageInfo `json:"page"` // 分页信息
-	agentGroupID int64    `json:"agentGroupID,optional"` // 按AgentGroup ID过滤
+	agentGroupID int64    `json:"agentGroupID,optional,string"` // 按AgentGroup ID过滤
 	thirdID      string   `json:"thirdID,optional"` // 按第三方业务ID过滤
 	name         string   `json:"name,optional"` // 名称模糊搜索
 	status       int64    `json:"status,optional"` // 状态过滤

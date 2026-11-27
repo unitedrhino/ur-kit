@@ -12,10 +12,12 @@ info(
 import "../common.api"
 
 type AvOnvifDeviceInfo {
+    ServiceAddress string `json:"serviceAddress,optional"` // WS-Discovery 返回的完整 HTTP/HTTPS 服务地址
     IP           string `json:"ip"`        // 设备 IP
     Port         int64  `json:"port"`      // 设备端口
     Manufacturer string `json:"manufacturer,optional"` // 厂商
     Model        string `json:"model,optional"`    // 型号
+    Mac          string `json:"mac,optional"` // 真实网卡 MAC，未返回或多网卡无法确定时为空，不以 UUID 代替
     Firmware     string `json:"firmware,optional"` // 固件版本
     SerialNumber string `json:"serialNumber,optional"` // 序列号
 }
@@ -30,6 +32,7 @@ type AvOnvifDiscoverResp {
 }
 
 type AvOnvifProbeReq {
+    ServiceAddress string `json:"serviceAddress,optional"` // 已知服务地址，需与 IP 和管理端口一致
     IP       string `json:"ip"`   // 设备 IP
     Port     int64  `json:"port"` // 设备端口
     Username string `json:"username,optional"` // 用户名
@@ -56,12 +59,16 @@ type AvOnvifProfile {
 }
 
 type AvOnvifImportReq {
+    ServiceAddress string `json:"serviceAddress,optional"` // 保留发现返回的协议、端口及路径
+    GroupID string `json:"groupID,optional"` // 所属分组
+    GroupByVideoSource bool `json:"groupByVideoSource,optional"` // 新表单按视频源建通道；旧客户端默认保持 Profile 导入语义
+    RejectExisting bool `json:"rejectExisting,optional"` // 新表单拒绝重复设备，不覆盖原有配置
     IP            string   `json:"ip"`                  // 设备 IP
     Port          int64    `json:"port"`                // 设备端口
     Username      string   `json:"username,optional"`   // 用户名
     Password      string   `json:"password,optional"`   // 密码
     DeviceName    string   `json:"deviceName,optional"` // 设备名称，为空时按探测信息生成
-    ProfileTokens []string `json:"profileTokens"`       // 用户选中的 Profile Token
+    ProfileTokens []string `json:"profileTokens"`       // 用户选中的 Profile Token，按视频源导入时每源依次为主、子码流，最多两个
 }
 
 type AvOnvifImportResp {

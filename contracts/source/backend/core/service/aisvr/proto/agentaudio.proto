@@ -115,9 +115,9 @@ message AgentClientToolResult {
 // AgentAudioControl 为单会话有序内部控制；不包含设备鉴权信息。
 message AgentAudioControl {
   string request_id = 1; // 内部请求关联键，调用者已做持久幂等。
-  string method = 2; // audioStart/audioStop/respCancel。
-  string response_id = 3; // respCancel 必填，其他命令必须为空。
-  string input_id = 4; // audioStart/audioStop 必填，固定采集段；respCancel 必须为空。
+  string method = 2; // audioStart/audioStop/respCancel；mediaLost 为源→模型的媒体事实上报。
+  string response_id = 3; // respCancel/mediaLost 必填，其他命令必须为空。
+  string input_id = 4; // audioStart/audioStop 必填，固定采集段；respCancel/mediaLost 必须为空。
 }
 
 // AgentContentPart 仅传文字或已经登记的原件引用，原件字节由 AISVR 私有存储回读，不传 URL 或鉴权身份。
@@ -162,6 +162,7 @@ message AgentAudioNegotiated {
   AgentCameraBinding camera_binding = 6; // 仅实际串联图像模型确认的原视觉绑定，不广告普通附件输入。
   bool udp_reply_start_receipt = 7; // 精确回显实际装配，忽略新能力不得视为协商成功。
   bool session_retention = 8; // 仅已安装可信固定截止的内部流支持；不向设备广告或授予媒体权限。
+  bool media_loss_reports = 9; // 源宣告能受理"媒体帧被断链抑制"内部上报；旧源省略时上报方不得发送。
 }
 
 // AgentSessionRetention 只由已核权Owner发送，不属于设备信令方法；同原流内请求键独立关联。
@@ -193,6 +194,7 @@ message AgentAudioUp {
     AgentModelControlBinding control_binding = 6; // 原模型有序控制范围CAS；不重写init或切换Provider。
     AgentReplyOutputAdmission reply_output_admission = 7; // 独立原回复门决定，不作为输入控制或设备请求。
     AgentSessionRetention session_retention = 8; // 原Owner私有模型保持，不接收设备自报保持截止。
+    AgentAuthorityResult authority_result = 9; // 原已验证控制端的权限结果，只在原内部流消费，不是模型工具或设备消息。
   }
 }
 
@@ -213,7 +215,20 @@ message AgentAudioDown {
     AgentReplyOutputAdmission reply_output_admission_ack = 8; // 原关联逐字段回显，仅确认源实际收录决定。
     AgentReplyOutputGate reply_output_gate_expired = 9; // 原固定安装期限实际到期；取消或scope退休不得伪作超时。
     AgentSessionRetentionAck retention_ack = 10; // 私有保持策略实际确认，不冒充模型内容或输入停止。
+    AgentAuthorityRequest authority_request = 11; // 回到原控制端核权，不建立到业务服务的反向连接。
   }
+}
+
+// AgentAuthorityRequest 在原可信控制流上请求当前权限；正文由 AISVR 公共合同严格解析。
+message AgentAuthorityRequest {
+  string request_id = 1; // 本次随机关联，不复用设备请求或工具token。
+  bytes query_json = 2; // 有界权限查询，不含音视频或附件正文。
+}
+
+// AgentAuthorityResult 只回答原流中的原请求，未知或迟到结果不能创建权限。
+message AgentAuthorityResult {
+  string request_id = 1; // 精确回显原随机关联。
+  bytes result_json = 2; // 有界确定性结果，不能夹带内部错误详情或长期凭据。
 }
 
 // AgentModelControlBinding 只由原IM Owner发送；AISVR仍回查正式IM授权，不能信任流自报权限。

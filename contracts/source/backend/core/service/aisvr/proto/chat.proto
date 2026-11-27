@@ -31,9 +31,9 @@ message ChatCompletionsReq {
   string tenant_code = 8;
   // user_id 调用方用户 ID（用于记忆隔离与限流）
   int64 user_id = 9;
-  // enable_im_tools 是否注册 IM 历史工具（im.history / im.search）
+  // enable_im_tools 仅保留线协议兼容，不再装配内置 IM 工具；业务工具由 Agent 的 MCP 配置提供。
   bool enable_im_tools = 10;
-  // im_conversation_id IM 会话 ID（IM 历史工具的查询范围）
+  // im_conversation_id 仅保留线协议兼容；历史 MCP 的查询范围由已验证的当前会话决定。
   int64 im_conversation_id = 11;
 }
 

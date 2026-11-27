@@ -1,0 +1,67 @@
+syntax = "v1"
+
+// 音视频设备设置：只返回设备实际公布且已实现控制的能力，以及已保存的物联网绑定标识。
+
+type AvDeviceSettingsReq {
+    ChannelID string `json:"channelID"` // 当前企业已接入的通道 ID，不接受设备地址或凭据
+}
+
+type AvDeviceSettingOption {
+    Value string `json:"value"` // 设备声明的原始可选值
+    Name string `json:"name"` // 选项名称或角度，前端按已知语义本地化
+}
+
+type AvDeviceSetting {
+    Identifier string `json:"identifier"` // 服务端生成的控制标识，写入时重新核对设备能力
+    Name string `json:"name"` // 标准字段名称或设备返回的厂商命令名
+    Source string `json:"source"` // 控制来源：imaging、videoSource、preset
+    Kind string `json:"kind"` // 控件种类：number、select、command
+    Value string `json:"value"` // 当前读取值；命令不虚构开关状态
+    Min float64 `json:"min"` // 数值下限，只有 number 控件使用
+    Max float64 `json:"max"` // 数值上限，只有 number 控件使用
+    Options []AvDeviceSettingOption `json:"options"` // 设备实际返回的枚举选项
+    ReadOnly bool `json:"readOnly"` // 当前模式下是否只读
+    RequiresReboot bool `json:"requiresReboot"` // 设备声明修改后需重启生效；本接口不会重启设备
+}
+
+type AvDeviceSettingsResp {
+    ProductID string `json:"productID,optional"` // 已绑定的物联网产品 ID，空表示没有绑定
+    IotDeviceName string `json:"iotDeviceName,optional"` // 已绑定物联网设备标识，供既有物模型接口使用
+    Controls []AvDeviceSetting `json:"controls"` // 实际查询到且可识别的协议控制项，不包含普通云台预置位
+    QueryError string `json:"queryError,optional"` // 协议能力读取失败的明确提示，不以空能力冒充查询成功
+}
+
+type AvDeviceSettingsUpdateReq {
+    ChannelID string `json:"channelID"` // 当前企业的目标通道
+    Identifier string `json:"identifier"` // 读取接口返回的控制标识
+    Value string `json:"value"` // 请求写入的数值、枚举值或命令执行标记
+}
+
+@server(
+    middleware: CheckTokenWare
+)
+service av-api {
+    @doc(
+        summary: "获取音视频设备实际设置能力"
+        description: "业务说明：读取当前通道所属设备实际支持的图像参数、视频旋转及厂商快捷控制，返回已保存的物联网绑定供前端加载真实物模型。"
+        authType: "admin"
+        resource: "av"
+        action: "view"
+        group: "things/av"
+        recordLogMode: "1"
+    )
+    @handler AvDeviceSettingsGetOne
+    post /api/v1/av/device/settings/get-one (AvDeviceSettingsReq) returns (AvDeviceSettingsResp)
+
+    @doc(
+        summary: "修改音视频设备实际设置"
+        description: "业务说明：校验通道归属并重新读取实际能力，仅修改设备支持且取值合法的单个设置；保留其他配置，不自动重启设备。"
+        authType: "admin"
+        resource: "av"
+        action: "operate"
+        group: "things/av"
+        recordLogMode: "2"
+    )
+    @handler AvDeviceSettingsUpdate
+    post /api/v1/av/device/settings/update (AvDeviceSettingsUpdateReq) returns (EmptyResp)
+}

@@ -17,6 +17,18 @@ info (
 	middleware:      CheckTokenWare,InitCtxsWare
 )
 service api {
+ @doc(
+  summary: "小程序领取、确认或拒绝电脑登录"
+  description: "业务说明：已认证小程序用户领取扫码会话，绑定手机号后明确确认或拒绝目标电脑登录，不返回电脑登录令牌。"
+  authType: "all"
+  group: "system/user/self"
+  resource: "system/user/self"
+  action: "login"
+  recordLogMode: "3"
+ )
+ @handler wxMiniQrApprove
+ post /wx-mini-qr/approve (UserWxMiniQrApproveReq) returns (UserWxMiniQrResp)
+
 	@doc(
 	    summary: "获取用户信息"
 	    description: "业务说明：获取当前登录用户的详细信息，包括用户基本信息、所属租户列表、绑定的第三方账号等。可指定是否同时返回租户详情。用于个人中心、用户资料展示等场景。"
@@ -100,4 +112,76 @@ service api {
 	)
 	@handler userSearch
 	post /user/search (UserSearchReq) returns (UserSearchResp)
+
+ @doc(
+  summary: "获取本人第三方绑定"
+  description: "业务说明：仅返回当前用户的绑定状态与已配置的可绑定渠道，不返回完整身份或密钥。"
+  authType: "all"
+  group: "system/user/self"
+  resource: "system/user/self"
+  action: "view"
+  recordLogMode: "3"
+ )
+ @handler thirdBindingGetList
+ post /third-binding/get-list returns (ThirdBindingListResp)
+
+ @doc(
+  summary: "发起第三方绑定或换绑"
+  description: "业务说明：当前用户创建一次性授权会话，换绑成功前保留原绑定。"
+  authType: "all"
+  group: "system/user/self"
+  resource: "system/user/self"
+  action: "update"
+  recordLogMode: "3"
+ )
+ @handler thirdBindingStart
+ post /third-binding/start (ThirdBindingStartReq) returns (ThirdBindingResp)
+
+ @doc(
+  summary: "查询本人第三方绑定会话"
+  description: "业务说明：当前用户查询本应用发起的短期授权状态。"
+  authType: "all"
+  group: "system/user/self"
+  resource: "system/user/self"
+  action: "view"
+  recordLogMode: "3"
+ )
+ @handler thirdBindingGetOne
+ post /third-binding/get-one (ThirdBindingStateReq) returns (ThirdBindingResp)
+
+ @doc(
+  summary: "完成第三方绑定或换绑"
+  description: "业务说明：验证授权码及会话归属后原子绑定，拒绝转移其他用户的第三方身份。"
+  authType: "all"
+  group: "system/user/self"
+  resource: "system/user/self"
+  action: "update"
+  recordLogMode: "3"
+ )
+ @handler thirdBindingComplete
+ post /third-binding/complete (ThirdBindingCompleteReq) returns (ThirdBindingResp)
+
+ @doc(
+  summary: "取消第三方绑定授权"
+  description: "业务说明：撤销本人尚未执行的授权会话，不删除原绑定。"
+  authType: "all"
+  group: "system/user/self"
+  resource: "system/user/self"
+  action: "update"
+  recordLogMode: "3"
+ )
+ @handler thirdBindingCancel
+ post /third-binding/cancel (ThirdBindingStateReq) returns (ThirdBindingResp)
+
+ @doc(
+  summary: "解绑本人第三方账号"
+  description: "业务说明：仅解绑本人指定记录，保留至少一种登录方式。"
+  authType: "all"
+  group: "system/user/self"
+  resource: "system/user/self"
+  action: "delete"
+  recordLogMode: "3"
+ )
+ @handler thirdBindingDelete
+ post /third-binding/delete (ThirdBindingIDReq)
 }

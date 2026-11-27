@@ -94,6 +94,7 @@ message ActionSendReq{
   string outputParams = 7; //输出参数 如果填写该参数会直接返回,不会下发到设备
   bool isAsync = 5; //是否异步获取
   SendOption option = 6; //异步选项
+  int64 deliveryDeadline = 8; // NFC 内部即时投递截止时间（Unix 毫秒）；0 保持普通行为，不传给设备固件
 }
 
 // ActionSendResp 设备行为调用响应
@@ -182,6 +183,7 @@ message PropertyControlSendReq{
   bool isAsync = 6; //是否异步操作 异步情况通过获取接口来获取
   WithProfile withProfile =7;
   int64 syncTimeout =8; //同步超时时间(单位:秒)
+  bool reportedStateOnly = 9; //成功回执只确认命令，属性状态仅由设备上报更新；仅支持 shadowControl=1，隐私控制不支持，默认保留旧行为
 }
 
 // WithProfile 设备配置

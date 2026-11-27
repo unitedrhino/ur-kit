@@ -67,8 +67,7 @@
           },
           "conversationId": {
             "description": " 关联的 IM 会话 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "members": {
             "description": " 群通话邀请成员用户 ID 列表",
@@ -180,8 +179,7 @@
           },
           "id": {
             "description": " 绑定记录 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "isMuted": {
             "description": " 端点级免打扰：0-下发 1-不下发",
@@ -190,8 +188,7 @@
           },
           "userId": {
             "description": " 绑定用户 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -232,8 +229,7 @@
         "properties": {
           "id": {
             "description": " 绑定记录 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "isMuted": {
             "description": " 0-下发 1-免打扰",
@@ -252,8 +248,7 @@
         "properties": {
           "id": {
             "description": " 绑定记录 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -475,8 +470,7 @@
         "properties": {
           "conversationId": {
             "description": " 会话 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "participants": {
             "description": " 被邀请的参与者列表",
@@ -497,8 +491,7 @@
         "properties": {
           "id": {
             "description": " 会话 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -511,8 +504,7 @@
         "properties": {
           "cloneId": {
             "description": " AI 分身（Clone）ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -550,8 +542,7 @@
         "properties": {
           "id": {
             "description": " 会话 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -564,8 +555,7 @@
         "properties": {
           "conversationId": {
             "description": " 会话 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -642,8 +632,7 @@
         "properties": {
           "conversationId": {
             "description": " 会话 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -672,8 +661,7 @@
         "properties": {
           "conversationId": {
             "description": " 会话 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -707,8 +695,7 @@
           },
           "id": {
             "description": " 会话 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "isMuted": {
             "description": " 是否免打扰",
@@ -726,8 +713,7 @@
           },
           "lastMsgID": {
             "description": " 最后一条消息 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "lastMsgTime": {
             "description": " 最后一条消息时间",
@@ -736,8 +722,7 @@
           },
           "lastReadMsgID": {
             "description": " 已读到的消息 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "name": {
             "description": " 会话名称",
@@ -745,8 +730,7 @@
           },
           "ownerID": {
             "description": " 群主用户 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "status": {
             "description": " 会话状态",
@@ -847,8 +831,7 @@
         "properties": {
           "conversationId": {
             "description": " 会话 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "isMuted": {
             "description": " 是否禁言：1 禁言 / 0 取消禁言",
@@ -877,8 +860,7 @@
         "properties": {
           "conversationId": {
             "description": " 会话 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "participantId": {
             "description": " 参与者 ID",
@@ -901,8 +883,7 @@
         "properties": {
           "conversationId": {
             "description": " 会话 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "isAdmin": {
             "description": " 是否管理员：1 设置 / 0 取消",
@@ -931,13 +912,11 @@
         "properties": {
           "conversationId": {
             "description": " 会话 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "newOwnerID": {
             "description": " 新群主用户 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -951,8 +930,7 @@
         "properties": {
           "conversationId": {
             "description": " 会话 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "isDeleted": {
             "description": " 是否删除（退出会话列表）",
@@ -980,8 +958,7 @@
         "properties": {
           "recvUserID": {
             "description": " 被申请人用户 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "reqMsg": {
             "description": " 申请附言",
@@ -998,8 +975,7 @@
         "properties": {
           "id": {
             "description": " 申请记录 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -1012,8 +988,7 @@
         "properties": {
           "friendUserID": {
             "description": " 好友用户 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -1079,8 +1054,7 @@
           },
           "requestID": {
             "description": " 申请记录 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -1103,13 +1077,11 @@
           },
           "friendUserID": {
             "description": " 好友用户 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "id": {
             "description": " 记录 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "nickName": {
             "description": " 好友昵称",
@@ -1121,8 +1093,7 @@
           },
           "userID": {
             "description": " 当前用户 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -1212,8 +1183,7 @@
           },
           "id": {
             "description": " 申请记录 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "recvUserAvatar": {
             "description": " 被申请人头像",
@@ -1221,8 +1191,7 @@
           },
           "recvUserID": {
             "description": " 被申请人用户 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "recvUserNickName": {
             "description": " 被申请人昵称",
@@ -1238,8 +1207,7 @@
           },
           "reqUserID": {
             "description": " 申请人用户 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "reqUserNickName": {
             "description": " 申请人昵称",
@@ -1633,8 +1601,7 @@
         "properties": {
           "conversationId": {
             "description": " 会话 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "readSeq": {
             "description": " 已读到的序号",
@@ -1652,8 +1619,7 @@
         "properties": {
           "conversationId": {
             "description": " 会话 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "page": {
             "default": "1",
@@ -1710,8 +1676,7 @@
           },
           "conversationId": {
             "description": " 会话 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "extra": {
             "description": " 扩展字段",
@@ -1719,8 +1684,7 @@
           },
           "id": {
             "description": " 消息 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "isAtAll": {
             "description": " 是否 @ 全体成员",
@@ -1785,8 +1749,7 @@
         "properties": {
           "conversationId": {
             "description": " 会话 ID（可选，限定单个会话）",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "keyword": {
             "description": " 搜索关键词",
@@ -1817,8 +1780,7 @@
         "properties": {
           "conversationId": {
             "description": " 会话 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "lastSeq": {
             "description": " 本地已同步的最大消息序号，0 表示全量",
@@ -1872,8 +1834,7 @@
           },
           "id": {
             "description": " 动态 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -1909,13 +1870,11 @@
         "properties": {
           "commentID": {
             "description": " 评论 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "momentID": {
             "description": " 动态 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -1938,8 +1897,7 @@
           },
           "id": {
             "description": " 评论 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "mentionUserIDs": {
             "description": " @ 的用户列表",
@@ -1951,8 +1909,7 @@
           },
           "momentID": {
             "description": " 动态 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "status": {
             "description": " 评论状态",
@@ -1966,8 +1923,7 @@
           },
           "userID": {
             "description": " 评论人用户 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -2041,8 +1997,7 @@
         "properties": {
           "id": {
             "description": " 动态 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -2055,8 +2010,7 @@
         "properties": {
           "id": {
             "description": " 动态 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -2069,13 +2023,11 @@
         "properties": {
           "filterProjectID": {
             "description": " 按项目过滤",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "filterUserID": {
             "description": " 按发布人过滤",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "page": {
             "default": "1",
@@ -2123,8 +2075,7 @@
         "properties": {
           "id": {
             "description": " 动态 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -2171,8 +2122,7 @@
           },
           "id": {
             "description": " 动态 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "isLiked": {
             "description": " 当前用户是否已点赞",
@@ -2219,8 +2169,7 @@
           },
           "userID": {
             "description": " 发布人用户 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "visibility": {
             "description": " 可见范围",
@@ -2259,8 +2208,7 @@
         "properties": {
           "id": {
             "description": " 动态 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -2345,8 +2293,7 @@
         "properties": {
           "conversationId": {
             "description": " 会话 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -2373,13 +2320,11 @@
         "properties": {
           "conversationId": {
             "description": " 会话 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "msgId": {
             "description": " 消息 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "required": [
@@ -2401,8 +2346,7 @@
           },
           "conversationId": {
             "description": " 会话 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "extra": {
             "description": " 扩展字段",
@@ -2438,8 +2382,7 @@
         "properties": {
           "id": {
             "description": " 消息 ID",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           },
           "sendTime": {
             "description": " 发送时间",

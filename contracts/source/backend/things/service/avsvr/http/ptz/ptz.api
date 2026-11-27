@@ -21,13 +21,13 @@ type AvPtzControlReq {
 
 type AvPtzPresetReq {
     ChannelID  string `json:"channelID"`       // 通道 ID
-    PresetID   int64  `json:"presetID"`        // 预置位编号
+    PresetID   int64  `json:"presetID,string"`        // 预置位编号
     PresetName string `json:"presetName,optional"` // 预置位名称
 }
 
 type AvPtzCruiseReq {
     ChannelID string `json:"channelID"` // 通道 ID
-    CruiseID  int64  `json:"cruiseID"`  // 巡航组号
+    CruiseID  int64  `json:"cruiseID,string"`  // 巡航组号
     Enable    bool   `json:"enable"`     // 启用/停止
 }
 

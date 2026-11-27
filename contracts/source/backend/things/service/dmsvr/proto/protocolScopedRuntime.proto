@@ -1,0 +1,63 @@
+// 本文件定义仅供受信协议网关访问的分层配置运行时接口。
+syntax = "proto3";
+option go_package = "/dm";
+package dm;
+
+// ProtocolScopedRuntime 使用单独的双向 TLS 服务暴露运行时配置。
+service ProtocolScopedRuntime {
+  // 读取当前证书所属协议的企业和项目配置。
+  rpc list(ProtocolRuntimeScopeListReq) returns (ProtocolRuntimeScopeListResp);
+  // 按版本轮转当前证书所属协议的刷新令牌。
+  rpc rotateToken(ProtocolRuntimeTokenRotateReq) returns (ProtocolRuntimeTokenRotateResp);
+  // 按网关证书身份消费绑定范围和版本的一次性连通检查凭证。
+  rpc consumeCheckGrant(ProtocolRuntimeCheckGrantReq) returns (ProtocolRuntimeCheckGrantResp);
+}
+
+// ProtocolRuntimeScopeListReq 限制每次读取数量及游标。
+message ProtocolRuntimeScopeListReq {
+  int32 pageSize = 1;
+  string cursor = 2;
+  bool includeInstances = 3; // 仅新网关声明支持实例标识后返回新增实例。
+}
+
+// ProtocolRuntimeScopeConfig 是隔离作用域的运行时配置，包含敏感字段。
+message ProtocolRuntimeScopeConfig {
+  string tenantCode = 1;
+  string scope = 2;
+  int64 projectID = 3;
+  map<string, string> values = 4;
+  int64 revision = 5;
+  int64 configID = 6; // 企业/项目新增实例的稳定 ID；旧默认实例为 0。
+}
+
+// ProtocolRuntimeScopeListResp 返回稳定排序的配置及下一页游标。
+message ProtocolRuntimeScopeListResp {
+  repeated ProtocolRuntimeScopeConfig list = 1;
+  string nextCursor = 2;
+}
+
+// ProtocolRuntimeTokenRotateReq 标识当前协议下的配置及原版本。
+message ProtocolRuntimeTokenRotateReq {
+  string tenantCode = 1;
+  string scope = 2;
+  int64 projectID = 3;
+  string refreshToken = 4;
+  int64 expectedRevision = 5;
+  int64 configID = 6; // 企业/项目新增实例的稳定 ID；旧默认实例为 0。
+}
+
+// ProtocolRuntimeTokenRotateResp 返回写入后的版本。
+message ProtocolRuntimeTokenRotateResp { int64 revision = 1; }
+
+// ProtocolRuntimeCheckGrantReq 提交一次性检查凭证和绑定的范围。
+message ProtocolRuntimeCheckGrantReq {
+  string grant = 1; // 一次性检查凭证，不写入日志。
+  string tenantCode = 2; // 已授权企业。
+  int64 userID = 3; // 已授权用户。
+  string scope = 4; // 企业或项目范围。
+  int64 projectID = 5; // 项目编号。
+  int64 configID = 6; // 配置实例编号。
+  int64 revision = 7; // 已授权的配置版本。
+}
+// ProtocolRuntimeCheckGrantResp 表示检查凭证已消费。
+message ProtocolRuntimeCheckGrantResp {}

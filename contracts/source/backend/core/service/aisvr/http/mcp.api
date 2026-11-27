@@ -10,7 +10,7 @@ info (
 // ---- MCP 类型定义 ----
 
 type McpServiceInfo {
-	ID          int64  `json:"id,optional"`          // MCP服务ID
+	ID          int64  `json:"id,optional,string"`          // MCP服务ID
 	tenantCode  string `json:"tenantCode,optional"`  // 租户编码
 	name        string `json:"name"`                  // 服务名称
 	description string `json:"description,optional"` // 服务描述
@@ -35,17 +35,17 @@ type McpServiceGetListResp {
 
 type McpServiceGetOneReq {
 	tenantCode string `json:"tenantCode,optional"` // 租户编码
-	ID         int64  `json:"id"`                  // MCP服务ID
+	ID         int64  `json:"id,string"`                  // MCP服务ID
 }
 
 type McpServiceDeleteReq {
 	tenantCode string `json:"tenantCode,optional"` // 租户编码
-	ID         int64  `json:"id"`                  // MCP服务ID
+	ID         int64  `json:"id,string"`                  // MCP服务ID
 }
 
 type McpRefreshToolsReq {
 	tenantCode string `json:"tenantCode,optional"` // 租户编码
-	ID         int64  `json:"id"`                  // MCP服务ID
+	ID         int64  `json:"id,string"`                  // MCP服务ID
 }
 
 type McpRefreshToolsResp {

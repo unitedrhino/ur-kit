@@ -24,22 +24,35 @@ type AvStreamLiveAddr {
 
 // AvPlayStreamInfo 实时播放响应，与 owl playOutput 对齐：返回 app/stream 及地址列表
 type AvPlayStreamInfo {
+    SessionID string `json:"sessionID,optional,omitempty"` // 本次直播会话；新客户端用于精确停止和保活，旧响应字段不变
+    PlaybackID string `json:"playbackID,optional,omitempty"` // 国标历史回放的独立观看会话，避免与 ONVIF 的 sessionID 判断混用
     App    string             `json:"app"`    // 应用名
     Stream string             `json:"stream"` // 流 ID
     Items  []AvStreamLiveAddr `json:"items"`  // 播放地址列表（通常一条）
 }
 
 type AvPlayLiveStartReq {
+    AccessChannelID string `json:"accessChannelID,optional"` // 显式选择已关联的接入来源，空值沿用原通道
     ChannelID string `json:"channelID"`          // 通道 ID
     Protocol  string `json:"protocol,optional"`  // 期望协议，默认 webrtc
+    StreamType string `json:"streamType,optional"` // ONVIF 编码选择，空值兼容主码流；sub 仅使用通道已保存的子码流
+}
+
+// AvPlayResolveReq 只切换现有会话的播放协议，不创建新的设备会话。
+type AvPlayResolveReq {
+    SessionID string `json:"sessionID"` // 当前观看会话，必须属于当前企业和通道
+    ChannelID string `json:"channelID"` // 业务通道，允许已关联的固定接入来源
+    Protocol string `json:"protocol"` // 目标播放协议
 }
 
 type AvPlayLiveStopReq {
+    SessionID string `json:"sessionID,optional,omitempty"` // 指定时只停止本次会话；省略保持旧版源级停止
     ChannelID string `json:"channelID"` // 通道 ID
     StreamID  string `json:"streamID,optional"` // 流 ID
 }
 
 type AvPlayLiveKeepaliveReq {
+    SessionID string `json:"sessionID,optional,omitempty"` // 指定时只续租本次会话；省略保持旧版最新会话续租
     ChannelID string `json:"channelID"` // 通道 ID
     StreamID  string `json:"streamID"`  // 流 ID
 }
@@ -58,8 +71,20 @@ type AvPlayLiveStreamListResp {
 )
 service av-api {
     @doc(
+        summary: "解析已有播放会话"
+        description: "业务说明：按当前企业与通道权限校验未过期的直播或国标回放会话，复用源流解析目标协议，不新建会话或设备邀请。"
+        authType: "admin"
+        resource: "av"
+        action: "view"
+        group: "things/av"
+        recordLogMode: "1"
+    )
+    @handler AvPlayResolve
+    post /api/v1/av/play/resolve (AvPlayResolveReq) returns (AvPlayStreamInfo)
+
+    @doc(
         summary: "启动实时播放"
-        description: "业务说明：按通道 ID 启动实时播放，返回各协议播放地址。"
+        description: "业务说明：按通道 ID 启动实时播放，ONVIF 可选择已保存的主码流或子码流，未传 streamType 时保持主码流，返回各协议播放地址。"
         authType: "admin"
         resource: "av"
         action: "execute"
@@ -71,7 +96,7 @@ service av-api {
 
     @doc(
         summary: "停止实时播放"
-        description: "业务说明：停止指定通道的实时播放流。"
+        description: "业务说明：提供 sessionID 时精确停止当前企业、通道及流下的本次直播会话，未找到不会回退整源停止；省略 sessionID 时保持旧版通道或源级停止语义。"
         authType: "admin"
         resource: "av"
         action: "execute"
@@ -83,7 +108,7 @@ service av-api {
 
     @doc(
         summary: "实时播放保活"
-        description: "业务说明：对指定播放流发送保活心跳，避免被服务端自动清理。"
+        description: "业务说明：提供 sessionID 时仅续租当前企业、通道及流下的本次直播会话，未找到不回退其他会话；省略时保持旧版续租最新会话语义。"
         authType: "admin"
         resource: "av"
         action: "execute"

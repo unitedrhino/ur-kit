@@ -93,6 +93,9 @@ message ProjectInfo {
   repeated Attachment attachments =27;//附件列表
   bool updateAttachments = 29; // 是否显式更新附件列表，空列表表示清空
   int64 myAuthType =28;//当前请求用户在此项目的权限：1管理、2读写、3只读、0无权限
+  // 项目级协议配置:key=协议code,value=该协议配置JSON串(与 dm_protocol_config.config 同构)。
+  // 云云对接协议的项目级凭证(如小米米家账号授权)读写此字段。
+  map<string, string> protocolConf = 30;
 }
 message ProjectInfoGetListReq {
   PageInfo page = 1; //进行数据分页（不传默认2000相当于全部）

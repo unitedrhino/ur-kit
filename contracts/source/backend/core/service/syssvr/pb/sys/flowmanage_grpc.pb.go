@@ -26,6 +26,7 @@ const _ = grpc.SupportPackageIsVersion9
 const (
 	FlowManage_ProcessGetLaunchList_FullMethodName   = "/sys.FlowManage/processGetLaunchList"
 	FlowManage_ProcessLaunch_FullMethodName          = "/sys.FlowManage/processLaunch"
+	FlowManage_ProcessLaunchInternal_FullMethodName  = "/sys.FlowManage/processLaunchInternal"
 	FlowManage_ProcessDefCreate_FullMethodName       = "/sys.FlowManage/processDefCreate"
 	FlowManage_ProcessDefUpdate_FullMethodName       = "/sys.FlowManage/processDefUpdate"
 	FlowManage_ProcessDefDelete_FullMethodName       = "/sys.FlowManage/processDefDelete"
@@ -33,6 +34,7 @@ const (
 	FlowManage_ProcessDefGetList_FullMethodName      = "/sys.FlowManage/processDefGetList"
 	FlowManage_ProcessDefDeploy_FullMethodName       = "/sys.FlowManage/processDefDeploy"
 	FlowManage_ProcessDefUnpublish_FullMethodName    = "/sys.FlowManage/processDefUnpublish"
+	FlowManage_ProcessDefCopyToDraft_FullMethodName  = "/sys.FlowManage/processDefCopyToDraft"
 	FlowManage_ProcessCategoryCreate_FullMethodName  = "/sys.FlowManage/processCategoryCreate"
 	FlowManage_ProcessCategoryUpdate_FullMethodName  = "/sys.FlowManage/processCategoryUpdate"
 	FlowManage_ProcessCategoryDelete_FullMethodName  = "/sys.FlowManage/processCategoryDelete"
@@ -72,6 +74,7 @@ type FlowManageClient interface {
 	// ----------------流程发起（authType=all）----------------
 	ProcessGetLaunchList(ctx context.Context, in *ProcessGetLaunchListReq, opts ...grpc.CallOption) (*ProcessGetLaunchListResp, error)
 	ProcessLaunch(ctx context.Context, in *ProcessLaunchReq, opts ...grpc.CallOption) (*ProcessLaunchResp, error)
+	ProcessLaunchInternal(ctx context.Context, in *ProcessLaunchInternalReq, opts ...grpc.CallOption) (*ProcessLaunchResp, error)
 	// ----------------流程定义（authType=admin）----------------
 	ProcessDefCreate(ctx context.Context, in *ProcessDefInfo, opts ...grpc.CallOption) (*FlowWithID, error)
 	ProcessDefUpdate(ctx context.Context, in *ProcessDefInfo, opts ...grpc.CallOption) (*FlowEmpty, error)
@@ -80,6 +83,7 @@ type FlowManageClient interface {
 	ProcessDefGetList(ctx context.Context, in *ProcessDefGetListReq, opts ...grpc.CallOption) (*ProcessDefGetListResp, error)
 	ProcessDefDeploy(ctx context.Context, in *FlowWithID, opts ...grpc.CallOption) (*FlowEmpty, error)
 	ProcessDefUnpublish(ctx context.Context, in *FlowWithID, opts ...grpc.CallOption) (*FlowEmpty, error)
+	ProcessDefCopyToDraft(ctx context.Context, in *ProcessDefGetOneReq, opts ...grpc.CallOption) (*FlowWithID, error)
 	// ----------------流程分类（authType=admin）----------------
 	ProcessCategoryCreate(ctx context.Context, in *ProcessCategoryInfo, opts ...grpc.CallOption) (*FlowWithID, error)
 	ProcessCategoryUpdate(ctx context.Context, in *ProcessCategoryInfo, opts ...grpc.CallOption) (*FlowEmpty, error)
@@ -139,6 +143,16 @@ func (c *flowManageClient) ProcessLaunch(ctx context.Context, in *ProcessLaunchR
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ProcessLaunchResp)
 	err := c.cc.Invoke(ctx, FlowManage_ProcessLaunch_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *flowManageClient) ProcessLaunchInternal(ctx context.Context, in *ProcessLaunchInternalReq, opts ...grpc.CallOption) (*ProcessLaunchResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ProcessLaunchResp)
+	err := c.cc.Invoke(ctx, FlowManage_ProcessLaunchInternal_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -209,6 +223,16 @@ func (c *flowManageClient) ProcessDefUnpublish(ctx context.Context, in *FlowWith
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(FlowEmpty)
 	err := c.cc.Invoke(ctx, FlowManage_ProcessDefUnpublish_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *flowManageClient) ProcessDefCopyToDraft(ctx context.Context, in *ProcessDefGetOneReq, opts ...grpc.CallOption) (*FlowWithID, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FlowWithID)
+	err := c.cc.Invoke(ctx, FlowManage_ProcessDefCopyToDraft_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -522,6 +546,7 @@ type FlowManageServer interface {
 	// ----------------流程发起（authType=all）----------------
 	ProcessGetLaunchList(context.Context, *ProcessGetLaunchListReq) (*ProcessGetLaunchListResp, error)
 	ProcessLaunch(context.Context, *ProcessLaunchReq) (*ProcessLaunchResp, error)
+	ProcessLaunchInternal(context.Context, *ProcessLaunchInternalReq) (*ProcessLaunchResp, error)
 	// ----------------流程定义（authType=admin）----------------
 	ProcessDefCreate(context.Context, *ProcessDefInfo) (*FlowWithID, error)
 	ProcessDefUpdate(context.Context, *ProcessDefInfo) (*FlowEmpty, error)
@@ -530,6 +555,7 @@ type FlowManageServer interface {
 	ProcessDefGetList(context.Context, *ProcessDefGetListReq) (*ProcessDefGetListResp, error)
 	ProcessDefDeploy(context.Context, *FlowWithID) (*FlowEmpty, error)
 	ProcessDefUnpublish(context.Context, *FlowWithID) (*FlowEmpty, error)
+	ProcessDefCopyToDraft(context.Context, *ProcessDefGetOneReq) (*FlowWithID, error)
 	// ----------------流程分类（authType=admin）----------------
 	ProcessCategoryCreate(context.Context, *ProcessCategoryInfo) (*FlowWithID, error)
 	ProcessCategoryUpdate(context.Context, *ProcessCategoryInfo) (*FlowEmpty, error)
@@ -581,6 +607,9 @@ func (UnimplementedFlowManageServer) ProcessGetLaunchList(context.Context, *Proc
 func (UnimplementedFlowManageServer) ProcessLaunch(context.Context, *ProcessLaunchReq) (*ProcessLaunchResp, error) {
 	return nil, status.Error(codes.Unimplemented, "method ProcessLaunch not implemented")
 }
+func (UnimplementedFlowManageServer) ProcessLaunchInternal(context.Context, *ProcessLaunchInternalReq) (*ProcessLaunchResp, error) {
+	return nil, status.Error(codes.Unimplemented, "method ProcessLaunchInternal not implemented")
+}
 func (UnimplementedFlowManageServer) ProcessDefCreate(context.Context, *ProcessDefInfo) (*FlowWithID, error) {
 	return nil, status.Error(codes.Unimplemented, "method ProcessDefCreate not implemented")
 }
@@ -601,6 +630,9 @@ func (UnimplementedFlowManageServer) ProcessDefDeploy(context.Context, *FlowWith
 }
 func (UnimplementedFlowManageServer) ProcessDefUnpublish(context.Context, *FlowWithID) (*FlowEmpty, error) {
 	return nil, status.Error(codes.Unimplemented, "method ProcessDefUnpublish not implemented")
+}
+func (UnimplementedFlowManageServer) ProcessDefCopyToDraft(context.Context, *ProcessDefGetOneReq) (*FlowWithID, error) {
+	return nil, status.Error(codes.Unimplemented, "method ProcessDefCopyToDraft not implemented")
 }
 func (UnimplementedFlowManageServer) ProcessCategoryCreate(context.Context, *ProcessCategoryInfo) (*FlowWithID, error) {
 	return nil, status.Error(codes.Unimplemented, "method ProcessCategoryCreate not implemented")
@@ -749,6 +781,24 @@ func _FlowManage_ProcessLaunch_Handler(srv interface{}, ctx context.Context, dec
 	return interceptor(ctx, in, info, handler)
 }
 
+func _FlowManage_ProcessLaunchInternal_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ProcessLaunchInternalReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FlowManageServer).ProcessLaunchInternal(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FlowManage_ProcessLaunchInternal_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FlowManageServer).ProcessLaunchInternal(ctx, req.(*ProcessLaunchInternalReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _FlowManage_ProcessDefCreate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ProcessDefInfo)
 	if err := dec(in); err != nil {
@@ -871,6 +921,24 @@ func _FlowManage_ProcessDefUnpublish_Handler(srv interface{}, ctx context.Contex
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(FlowManageServer).ProcessDefUnpublish(ctx, req.(*FlowWithID))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FlowManage_ProcessDefCopyToDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ProcessDefGetOneReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FlowManageServer).ProcessDefCopyToDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FlowManage_ProcessDefCopyToDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FlowManageServer).ProcessDefCopyToDraft(ctx, req.(*ProcessDefGetOneReq))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1431,6 +1499,10 @@ var FlowManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _FlowManage_ProcessLaunch_Handler,
 		},
 		{
+			MethodName: "processLaunchInternal",
+			Handler:    _FlowManage_ProcessLaunchInternal_Handler,
+		},
+		{
 			MethodName: "processDefCreate",
 			Handler:    _FlowManage_ProcessDefCreate_Handler,
 		},
@@ -1457,6 +1529,10 @@ var FlowManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "processDefUnpublish",
 			Handler:    _FlowManage_ProcessDefUnpublish_Handler,
+		},
+		{
+			MethodName: "processDefCopyToDraft",
+			Handler:    _FlowManage_ProcessDefCopyToDraft_Handler,
 		},
 		{
 			MethodName: "processCategoryCreate",

@@ -625,6 +625,7 @@ var Alarm_ServiceDesc = grpc.ServiceDesc{
 }
 
 const (
+	Rule_NfcDispatch_FullMethodName           = "/ud.rule/nfcDispatch"
 	Rule_SceneInfoCreate_FullMethodName       = "/ud.rule/sceneInfoCreate"
 	Rule_SceneInfoUpdate_FullMethodName       = "/ud.rule/sceneInfoUpdate"
 	Rule_SceneInfoDelete_FullMethodName       = "/ud.rule/sceneInfoDelete"
@@ -651,6 +652,8 @@ const (
 //
 // 规则控制
 type RuleClient interface {
+	// NFC configuration uses versioned JSON at the RPC boundary.
+	NfcDispatch(ctx context.Context, in *NfcDispatchReq, opts ...grpc.CallOption) (*NfcDispatchResp, error)
 	//场景
 	SceneInfoCreate(ctx context.Context, in *SceneInfo, opts ...grpc.CallOption) (*WithID, error)
 	SceneInfoUpdate(ctx context.Context, in *SceneInfo, opts ...grpc.CallOption) (*Empty, error)
@@ -680,6 +683,16 @@ type ruleClient struct {
 
 func NewRuleClient(cc grpc.ClientConnInterface) RuleClient {
 	return &ruleClient{cc}
+}
+
+func (c *ruleClient) NfcDispatch(ctx context.Context, in *NfcDispatchReq, opts ...grpc.CallOption) (*NfcDispatchResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(NfcDispatchResp)
+	err := c.cc.Invoke(ctx, Rule_NfcDispatch_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *ruleClient) SceneInfoCreate(ctx context.Context, in *SceneInfo, opts ...grpc.CallOption) (*WithID, error) {
@@ -868,6 +881,8 @@ func (c *ruleClient) AlarmRecordDeal(ctx context.Context, in *AlarmRecordDealReq
 //
 // 规则控制
 type RuleServer interface {
+	// NFC configuration uses versioned JSON at the RPC boundary.
+	NfcDispatch(context.Context, *NfcDispatchReq) (*NfcDispatchResp, error)
 	//场景
 	SceneInfoCreate(context.Context, *SceneInfo) (*WithID, error)
 	SceneInfoUpdate(context.Context, *SceneInfo) (*Empty, error)
@@ -899,6 +914,9 @@ type RuleServer interface {
 // pointer dereference when methods are called.
 type UnimplementedRuleServer struct{}
 
+func (UnimplementedRuleServer) NfcDispatch(context.Context, *NfcDispatchReq) (*NfcDispatchResp, error) {
+	return nil, status.Error(codes.Unimplemented, "method NfcDispatch not implemented")
+}
 func (UnimplementedRuleServer) SceneInfoCreate(context.Context, *SceneInfo) (*WithID, error) {
 	return nil, status.Error(codes.Unimplemented, "method SceneInfoCreate not implemented")
 }
@@ -972,6 +990,24 @@ func RegisterRuleServer(s grpc.ServiceRegistrar, srv RuleServer) {
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&Rule_ServiceDesc, srv)
+}
+
+func _Rule_NfcDispatch_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(NfcDispatchReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RuleServer).NfcDispatch(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Rule_NfcDispatch_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RuleServer).NfcDispatch(ctx, req.(*NfcDispatchReq))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _Rule_SceneInfoCreate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -1305,6 +1341,10 @@ var Rule_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "ud.rule",
 	HandlerType: (*RuleServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "nfcDispatch",
+			Handler:    _Rule_NfcDispatch_Handler,
+		},
 		{
 			MethodName: "sceneInfoCreate",
 			Handler:    _Rule_SceneInfoCreate_Handler,

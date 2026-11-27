@@ -11,12 +11,12 @@ info (
 
 type SessionInfo {
 	title string `json:"title,optional"` // 首条用户文字或附件名称
-	ID              int64  `json:"id,optional"`              // 会话ID
+	ID              int64  `json:"id,optional,string"`              // 会话ID
 	sessionID       string `json:"sessionID,optional"`       // 会话唯一标识
 	tenantCode      string `json:"tenantCode,optional"`      // 租户编码
-	agentID         int64  `json:"agentID"`                  // 关联Agent ID
-	cloneID         int64  `json:"cloneID,optional"`         // 关联Clone ID（0=无分身）
-	userID          int64  `json:"userID,optional"`          // 用户ID
+	agentID         int64  `json:"agentID,string"`                  // 关联Agent ID
+	cloneID         int64  `json:"cloneID,optional,string"`         // 关联Clone ID（0=无分身）
+	userID          int64  `json:"userID,optional,string"`          // 用户ID
 	channel         string `json:"channel,optional"`         // 渠道 text/voice
 	turnCount       int64  `json:"turnCount,optional"`       // 对话轮次
 	status          int64  `json:"status,optional"`          // 状态 1-活跃 2-已结束 3-已归档
@@ -27,14 +27,14 @@ type SessionInfo {
 
 type SessionCreateReq {
 	tenantCode string `json:"tenantCode,optional"` // 租户编码
-	agentID    int64  `json:"agentID"`             // 关联Agent ID
-	cloneID    int64  `json:"cloneID,optional"`    // 关联Clone ID（0=无分身）
-	userID     int64  `json:"userID,optional"`     // 用户ID
+	agentID    int64  `json:"agentID,string"`             // 关联Agent ID
+	cloneID    int64  `json:"cloneID,optional,string"`    // 关联Clone ID（0=无分身）
+	userID     int64  `json:"userID,optional,string"`     // 用户ID
 	channel    string `json:"channel,optional"`    // 渠道 text/voice
 }
 
 type SessionGetOneReq {
-	ID        int64  `json:"id,optional"`        // 会话ID
+	ID        int64  `json:"id,optional,string"`        // 会话ID
 	sessionID string `json:"sessionID,optional"` // 会话唯一标识（与ID二选一）
 }
 
@@ -42,9 +42,9 @@ type SessionGetListReq {
 	currentScope bool `json:"currentScope,optional"` // 仅当前登录用户及应用项目权限范围的文字聊天
 	page       PageInfo `json:"page"`                 // 分页信息
 	tenantCode string   `json:"tenantCode,optional"`  // 租户编码过滤
-	agentID    int64    `json:"agentID,optional"`     // 按Agent ID过滤
-	cloneID    int64    `json:"cloneID,optional"`     // 按Clone ID过滤
-	userID     int64    `json:"userID,optional"`      // 按用户ID过滤
+	agentID    int64    `json:"agentID,optional,string"`     // 按Agent ID过滤
+	cloneID    int64    `json:"cloneID,optional,string"`     // 按Clone ID过滤
+	userID     int64    `json:"userID,optional,string"`      // 按用户ID过滤
 	status     int64    `json:"status,optional"`      // 状态过滤
 	startTime  int64    `json:"startTime,optional"`   // 开始时间戳
 	endTime    int64    `json:"endTime,optional"`     // 结束时间戳
@@ -59,7 +59,7 @@ type SessionGetListResp {
 type SessionMessagesReq {
 	tenantCode string   `json:"tenantCode,optional"` // 租户编码
 	sessionID  string   `json:"sessionID"`            // 会话ID
-	toolID     int64    `json:"toolID,optional"`      // 工具ID；固定会话无消息时用于恢复当前用户的旧工具会话
+	toolID     int64    `json:"toolID,optional,string"`      // 工具ID；固定会话无消息时用于恢复当前用户的旧工具会话
 	page       PageInfo `json:"page"`                 // 分页信息
 }
 

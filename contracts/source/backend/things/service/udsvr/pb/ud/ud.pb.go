@@ -2943,19 +2943,20 @@ func (x *SceneCore) GetStatus() int64 {
 
 type SceneInfo struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
-	Id              int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`                   //场景id
-	Name            string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`                //场景名
-	Desc            string                 `protobuf:"bytes,4,opt,name=desc,proto3" json:"desc,omitempty"`                //描述
-	AreaID          int64                  `protobuf:"varint,21,opt,name=areaID,proto3" json:"areaID,omitempty"`          //区域id
-	FlowPath        []*SceneFlowInfo       `protobuf:"bytes,15,rep,name=FlowPath,proto3" json:"FlowPath,omitempty"`       //执行的流程
-	Tag             string                 `protobuf:"bytes,12,opt,name=tag,proto3" json:"tag,omitempty"`                 //标签 admin: 管理员 normal: 普通
-	CreatedTime     int64                  `protobuf:"varint,5,opt,name=createdTime,proto3" json:"createdTime,omitempty"` //创建时间 秒级时间戳 只读
-	Type            string                 `protobuf:"bytes,14,opt,name=type,proto3" json:"type,omitempty"`               //auto:自动化 manual:手动触发
-	If              string                 `protobuf:"bytes,6,opt,name=if,proto3" json:"if,omitempty"`                    //多种触发方式
-	When            string                 `protobuf:"bytes,7,opt,name=when,proto3" json:"when,omitempty"`                //手动触发模式不生效
-	Then            string                 `protobuf:"bytes,8,opt,name=then,proto3" json:"then,omitempty"`                //触发后执行的动作
-	Status          int64                  `protobuf:"varint,9,opt,name=status,proto3" json:"status,omitempty"`           // 状态（1启用 2禁用 3异常）
-	Reason          string                 `protobuf:"bytes,25,opt,name=reason,proto3" json:"reason,omitempty"`           //异常情况的描述说明
+	NfcCardIds      []string               `protobuf:"bytes,26,rep,name=nfc_card_ids,json=nfcCardIds,proto3" json:"nfc_card_ids,omitempty"` // server-maintained only
+	Id              int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`                                     //场景id
+	Name            string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`                                  //场景名
+	Desc            string                 `protobuf:"bytes,4,opt,name=desc,proto3" json:"desc,omitempty"`                                  //描述
+	AreaID          int64                  `protobuf:"varint,21,opt,name=areaID,proto3" json:"areaID,omitempty"`                            //区域id
+	FlowPath        []*SceneFlowInfo       `protobuf:"bytes,15,rep,name=FlowPath,proto3" json:"FlowPath,omitempty"`                         //执行的流程
+	Tag             string                 `protobuf:"bytes,12,opt,name=tag,proto3" json:"tag,omitempty"`                                   //标签 admin: 管理员 normal: 普通
+	CreatedTime     int64                  `protobuf:"varint,5,opt,name=createdTime,proto3" json:"createdTime,omitempty"`                   //创建时间 秒级时间戳 只读
+	Type            string                 `protobuf:"bytes,14,opt,name=type,proto3" json:"type,omitempty"`                                 //auto:自动化 manual:手动触发
+	If              string                 `protobuf:"bytes,6,opt,name=if,proto3" json:"if,omitempty"`                                      //多种触发方式
+	When            string                 `protobuf:"bytes,7,opt,name=when,proto3" json:"when,omitempty"`                                  //手动触发模式不生效
+	Then            string                 `protobuf:"bytes,8,opt,name=then,proto3" json:"then,omitempty"`                                  //触发后执行的动作
+	Status          int64                  `protobuf:"varint,9,opt,name=status,proto3" json:"status,omitempty"`                             // 状态（1启用 2禁用 3异常）
+	Reason          string                 `protobuf:"bytes,25,opt,name=reason,proto3" json:"reason,omitempty"`                             //异常情况的描述说明
 	HeadImg         string                 `protobuf:"bytes,10,opt,name=headImg,proto3" json:"headImg,omitempty"`
 	IsUpdateHeadImg bool                   `protobuf:"varint,11,opt,name=isUpdateHeadImg,proto3" json:"isUpdateHeadImg,omitempty"` //只有这个参数为true的时候才会更新图片,传参为图片的file path
 	Logo            string                 `protobuf:"bytes,23,opt,name=logo,proto3" json:"logo,omitempty"`                        //logoid
@@ -2999,6 +3000,13 @@ func (x *SceneInfo) ProtoReflect() protoreflect.Message {
 // Deprecated: Use SceneInfo.ProtoReflect.Descriptor instead.
 func (*SceneInfo) Descriptor() ([]byte, []int) {
 	return file_proto_ud_proto_rawDescGZIP(), []int{40}
+}
+
+func (x *SceneInfo) GetNfcCardIds() []string {
+	if x != nil {
+		return x.NfcCardIds
+	}
+	return nil
 }
 
 func (x *SceneInfo) GetId() int64 {
@@ -3949,6 +3957,102 @@ func (x *SceneLogTriggerDevice) GetValue() string {
 	return ""
 }
 
+type NfcDispatchReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Operation     string                 `protobuf:"bytes,1,opt,name=operation,proto3" json:"operation,omitempty"`
+	Payload       string                 `protobuf:"bytes,2,opt,name=payload,proto3" json:"payload,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *NfcDispatchReq) Reset() {
+	*x = NfcDispatchReq{}
+	mi := &file_proto_ud_proto_msgTypes[52]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NfcDispatchReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NfcDispatchReq) ProtoMessage() {}
+
+func (x *NfcDispatchReq) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_ud_proto_msgTypes[52]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NfcDispatchReq.ProtoReflect.Descriptor instead.
+func (*NfcDispatchReq) Descriptor() ([]byte, []int) {
+	return file_proto_ud_proto_rawDescGZIP(), []int{52}
+}
+
+func (x *NfcDispatchReq) GetOperation() string {
+	if x != nil {
+		return x.Operation
+	}
+	return ""
+}
+
+func (x *NfcDispatchReq) GetPayload() string {
+	if x != nil {
+		return x.Payload
+	}
+	return ""
+}
+
+type NfcDispatchResp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Payload       string                 `protobuf:"bytes,1,opt,name=payload,proto3" json:"payload,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *NfcDispatchResp) Reset() {
+	*x = NfcDispatchResp{}
+	mi := &file_proto_ud_proto_msgTypes[53]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NfcDispatchResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NfcDispatchResp) ProtoMessage() {}
+
+func (x *NfcDispatchResp) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_ud_proto_msgTypes[53]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NfcDispatchResp.ProtoReflect.Descriptor instead.
+func (*NfcDispatchResp) Descriptor() ([]byte, []int) {
+	return file_proto_ud_proto_rawDescGZIP(), []int{53}
+}
+
+func (x *NfcDispatchResp) GetPayload() string {
+	if x != nil {
+		return x.Payload
+	}
+	return ""
+}
+
 type PageInfo_OrderBy struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	//排序的字段名
@@ -3961,7 +4065,7 @@ type PageInfo_OrderBy struct {
 
 func (x *PageInfo_OrderBy) Reset() {
 	*x = PageInfo_OrderBy{}
-	mi := &file_proto_ud_proto_msgTypes[52]
+	mi := &file_proto_ud_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3973,7 +4077,7 @@ func (x *PageInfo_OrderBy) String() string {
 func (*PageInfo_OrderBy) ProtoMessage() {}
 
 func (x *PageInfo_OrderBy) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_ud_proto_msgTypes[52]
+	mi := &file_proto_ud_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4297,8 +4401,10 @@ const file_proto_ud_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x12\n" +
 	"\x04name\x18\x03 \x01(\tR\x04name\x12\x12\n" +
 	"\x04desc\x18\x04 \x01(\tR\x04desc\x12\x16\n" +
-	"\x06status\x18\t \x01(\x03R\x06status\"\x86\x05\n" +
-	"\tSceneInfo\x12\x0e\n" +
+	"\x06status\x18\t \x01(\x03R\x06status\"\xa8\x05\n" +
+	"\tSceneInfo\x12 \n" +
+	"\fnfc_card_ids\x18\x1a \x03(\tR\n" +
+	"nfcCardIds\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x12\n" +
 	"\x04name\x18\x03 \x01(\tR\x04name\x12\x12\n" +
 	"\x04desc\x18\x04 \x01(\tR\x04desc\x12\x16\n" +
@@ -4390,7 +4496,12 @@ const file_proto_ud_proto_rawDesc = "" +
 	"\vdeviceAlias\x18\a \x01(\tR\vdeviceAlias\x12\x16\n" +
 	"\x06dataID\x18\x04 \x01(\tR\x06dataID\x12\x1a\n" +
 	"\bdataName\x18\x05 \x01(\tR\bdataName\x12\x14\n" +
-	"\x05value\x18\x06 \x01(\tR\x05value2\xd9\x06\n" +
+	"\x05value\x18\x06 \x01(\tR\x05value\"H\n" +
+	"\x0eNfcDispatchReq\x12\x1c\n" +
+	"\toperation\x18\x01 \x01(\tR\toperation\x12\x18\n" +
+	"\apayload\x18\x02 \x01(\tR\apayload\"+\n" +
+	"\x0fNfcDispatchResp\x12\x18\n" +
+	"\apayload\x18\x01 \x01(\tR\apayload2\xd9\x06\n" +
 	"\x05alarm\x121\n" +
 	"\x0falarmRuleCreate\x12\r.ud.AlarmRule\x1a\x0f.ud.AlarmWithID\x120\n" +
 	"\x0falarmRuleUpdate\x12\r.ud.AlarmRule\x1a\x0e.ud.AlarmEmpty\x122\n" +
@@ -4405,8 +4516,9 @@ const file_proto_ud_proto_rawDesc = "" +
 	"\x10alarmEventGetOne\x12\x0f.ud.AlarmWithID\x1a\x0e.ud.AlarmEvent\x128\n" +
 	"\x15alarmEventAcknowledge\x12\x0f.ud.AlarmWithID\x1a\x0e.ud.AlarmEmpty\x12=\n" +
 	"\x11alarmEventRecover\x12\x18.ud.AlarmEventRecoverReq\x1a\x0e.ud.AlarmEmpty\x12B\n" +
-	"\x0falarmEventStats\x12\x16.ud.AlarmEventStatsReq\x1a\x17.ud.AlarmEventStatsResp2\xff\a\n" +
-	"\x04rule\x12,\n" +
+	"\x0falarmEventStats\x12\x16.ud.AlarmEventStatsReq\x1a\x17.ud.AlarmEventStatsResp2\xb7\b\n" +
+	"\x04rule\x126\n" +
+	"\vnfcDispatch\x12\x12.ud.NfcDispatchReq\x1a\x13.ud.NfcDispatchResp\x12,\n" +
 	"\x0fsceneInfoCreate\x12\r.ud.SceneInfo\x1a\n" +
 	".ud.WithID\x12+\n" +
 	"\x0fsceneInfoUpdate\x12\r.ud.SceneInfo\x1a\t.ud.Empty\x12(\n" +
@@ -4444,7 +4556,7 @@ func file_proto_ud_proto_rawDescGZIP() []byte {
 	return file_proto_ud_proto_rawDescData
 }
 
-var file_proto_ud_proto_msgTypes = make([]protoimpl.MessageInfo, 53)
+var file_proto_ud_proto_msgTypes = make([]protoimpl.MessageInfo, 55)
 var file_proto_ud_proto_goTypes = []any{
 	(*WithID)(nil),                    // 0: ud.WithID
 	(*Empty)(nil),                     // 1: ud.Empty
@@ -4498,10 +4610,12 @@ var file_proto_ud_proto_goTypes = []any{
 	(*SceneLogActionDeviceValue)(nil), // 49: ud.SceneLogActionDeviceValue
 	(*SceneLogTrigger)(nil),           // 50: ud.SceneLogTrigger
 	(*SceneLogTriggerDevice)(nil),     // 51: ud.SceneLogTriggerDevice
-	(*PageInfo_OrderBy)(nil),          // 52: ud.PageInfo.OrderBy
+	(*NfcDispatchReq)(nil),            // 52: ud.NfcDispatchReq
+	(*NfcDispatchResp)(nil),           // 53: ud.NfcDispatchResp
+	(*PageInfo_OrderBy)(nil),          // 54: ud.PageInfo.OrderBy
 }
 var file_proto_ud_proto_depIdxs = []int32{
-	52, // 0: ud.PageInfo.orders:type_name -> ud.PageInfo.OrderBy
+	54, // 0: ud.PageInfo.orders:type_name -> ud.PageInfo.OrderBy
 	2,  // 1: ud.AlarmRuleGetListReq.page:type_name -> ud.PageInfo
 	7,  // 2: ud.AlarmRuleGetListResp.list:type_name -> ud.AlarmRule
 	3,  // 3: ud.AlarmEventGetListReq.timeRange:type_name -> ud.TimeRange
@@ -4546,58 +4660,60 @@ var file_proto_ud_proto_depIdxs = []int32{
 	6,  // 42: ud.alarm.alarmEventAcknowledge:input_type -> ud.AlarmWithID
 	13, // 43: ud.alarm.alarmEventRecover:input_type -> ud.AlarmEventRecoverReq
 	14, // 44: ud.alarm.alarmEventStats:input_type -> ud.AlarmEventStatsReq
-	40, // 45: ud.rule.sceneInfoCreate:input_type -> ud.SceneInfo
-	40, // 46: ud.rule.sceneInfoUpdate:input_type -> ud.SceneInfo
-	0,  // 47: ud.rule.sceneInfoDelete:input_type -> ud.WithID
-	36, // 48: ud.rule.sceneInfoGetList:input_type -> ud.SceneInfoGetListReq
-	0,  // 49: ud.rule.sceneInfoGetOne:input_type -> ud.WithID
-	41, // 50: ud.rule.sceneManuallyTrigger:input_type -> ud.SceneManuallyTriggerReq
-	42, // 51: ud.rule.sceneLogGetList:input_type -> ud.SceneLogGetListReq
-	32, // 52: ud.rule.alarmInfoCreate:input_type -> ud.AlarmInfo
-	32, // 53: ud.rule.alarmInfoUpdate:input_type -> ud.AlarmInfo
-	0,  // 54: ud.rule.alarmInfoDelete:input_type -> ud.WithID
-	34, // 55: ud.rule.alarmInfoGetList:input_type -> ud.AlarmInfoGetListReq
-	0,  // 56: ud.rule.alarmInfoGetOne:input_type -> ud.WithID
-	30, // 57: ud.rule.alarmSceneBatchCreate:input_type -> ud.AlarmSceneBatchCreateReq
-	29, // 58: ud.rule.alarmSceneDelete:input_type -> ud.AlarmSceneDeleteReq
-	28, // 59: ud.rule.alarmSceneGetList:input_type -> ud.AlarmSceneGetListReq
-	23, // 60: ud.rule.alarmRecordGetList:input_type -> ud.AlarmRecordGetListReq
-	26, // 61: ud.rule.alarmRecordCreate:input_type -> ud.AlarmRecordCreateReq
-	27, // 62: ud.rule.alarmRecordDeal:input_type -> ud.AlarmRecordDealReq
-	6,  // 63: ud.alarm.alarmRuleCreate:output_type -> ud.AlarmWithID
-	5,  // 64: ud.alarm.alarmRuleUpdate:output_type -> ud.AlarmEmpty
-	5,  // 65: ud.alarm.alarmRuleDelete:output_type -> ud.AlarmEmpty
-	7,  // 66: ud.alarm.alarmRuleGetOne:output_type -> ud.AlarmRule
-	9,  // 67: ud.alarm.alarmRuleGetList:output_type -> ud.AlarmRuleGetListResp
-	5,  // 68: ud.alarm.alarmRuleEnable:output_type -> ud.AlarmEmpty
-	5,  // 69: ud.alarm.alarmRuleDisable:output_type -> ud.AlarmEmpty
-	19, // 70: ud.alarm.alarmObjectChildren:output_type -> ud.AlarmObjectChildrenResp
-	22, // 71: ud.alarm.alarmObjectSchema:output_type -> ud.AlarmObjectSchemaResp
-	12, // 72: ud.alarm.alarmEventGetList:output_type -> ud.AlarmEventGetListResp
-	10, // 73: ud.alarm.alarmEventGetOne:output_type -> ud.AlarmEvent
-	5,  // 74: ud.alarm.alarmEventAcknowledge:output_type -> ud.AlarmEmpty
-	5,  // 75: ud.alarm.alarmEventRecover:output_type -> ud.AlarmEmpty
-	16, // 76: ud.alarm.alarmEventStats:output_type -> ud.AlarmEventStatsResp
-	0,  // 77: ud.rule.sceneInfoCreate:output_type -> ud.WithID
-	1,  // 78: ud.rule.sceneInfoUpdate:output_type -> ud.Empty
-	1,  // 79: ud.rule.sceneInfoDelete:output_type -> ud.Empty
-	37, // 80: ud.rule.sceneInfoGetList:output_type -> ud.SceneInfoGetListResp
-	40, // 81: ud.rule.sceneInfoGetOne:output_type -> ud.SceneInfo
-	1,  // 82: ud.rule.sceneManuallyTrigger:output_type -> ud.Empty
-	43, // 83: ud.rule.sceneLogGetList:output_type -> ud.SceneLogGetListResp
-	0,  // 84: ud.rule.alarmInfoCreate:output_type -> ud.WithID
-	1,  // 85: ud.rule.alarmInfoUpdate:output_type -> ud.Empty
-	1,  // 86: ud.rule.alarmInfoDelete:output_type -> ud.Empty
-	35, // 87: ud.rule.alarmInfoGetList:output_type -> ud.AlarmInfoGetListResp
-	32, // 88: ud.rule.alarmInfoGetOne:output_type -> ud.AlarmInfo
-	1,  // 89: ud.rule.alarmSceneBatchCreate:output_type -> ud.Empty
-	1,  // 90: ud.rule.alarmSceneDelete:output_type -> ud.Empty
-	31, // 91: ud.rule.alarmSceneGetList:output_type -> ud.AlarmSceneGetListResp
-	24, // 92: ud.rule.alarmRecordGetList:output_type -> ud.AlarmRecordGetListResp
-	1,  // 93: ud.rule.alarmRecordCreate:output_type -> ud.Empty
-	1,  // 94: ud.rule.alarmRecordDeal:output_type -> ud.Empty
-	63, // [63:95] is the sub-list for method output_type
-	31, // [31:63] is the sub-list for method input_type
+	52, // 45: ud.rule.nfcDispatch:input_type -> ud.NfcDispatchReq
+	40, // 46: ud.rule.sceneInfoCreate:input_type -> ud.SceneInfo
+	40, // 47: ud.rule.sceneInfoUpdate:input_type -> ud.SceneInfo
+	0,  // 48: ud.rule.sceneInfoDelete:input_type -> ud.WithID
+	36, // 49: ud.rule.sceneInfoGetList:input_type -> ud.SceneInfoGetListReq
+	0,  // 50: ud.rule.sceneInfoGetOne:input_type -> ud.WithID
+	41, // 51: ud.rule.sceneManuallyTrigger:input_type -> ud.SceneManuallyTriggerReq
+	42, // 52: ud.rule.sceneLogGetList:input_type -> ud.SceneLogGetListReq
+	32, // 53: ud.rule.alarmInfoCreate:input_type -> ud.AlarmInfo
+	32, // 54: ud.rule.alarmInfoUpdate:input_type -> ud.AlarmInfo
+	0,  // 55: ud.rule.alarmInfoDelete:input_type -> ud.WithID
+	34, // 56: ud.rule.alarmInfoGetList:input_type -> ud.AlarmInfoGetListReq
+	0,  // 57: ud.rule.alarmInfoGetOne:input_type -> ud.WithID
+	30, // 58: ud.rule.alarmSceneBatchCreate:input_type -> ud.AlarmSceneBatchCreateReq
+	29, // 59: ud.rule.alarmSceneDelete:input_type -> ud.AlarmSceneDeleteReq
+	28, // 60: ud.rule.alarmSceneGetList:input_type -> ud.AlarmSceneGetListReq
+	23, // 61: ud.rule.alarmRecordGetList:input_type -> ud.AlarmRecordGetListReq
+	26, // 62: ud.rule.alarmRecordCreate:input_type -> ud.AlarmRecordCreateReq
+	27, // 63: ud.rule.alarmRecordDeal:input_type -> ud.AlarmRecordDealReq
+	6,  // 64: ud.alarm.alarmRuleCreate:output_type -> ud.AlarmWithID
+	5,  // 65: ud.alarm.alarmRuleUpdate:output_type -> ud.AlarmEmpty
+	5,  // 66: ud.alarm.alarmRuleDelete:output_type -> ud.AlarmEmpty
+	7,  // 67: ud.alarm.alarmRuleGetOne:output_type -> ud.AlarmRule
+	9,  // 68: ud.alarm.alarmRuleGetList:output_type -> ud.AlarmRuleGetListResp
+	5,  // 69: ud.alarm.alarmRuleEnable:output_type -> ud.AlarmEmpty
+	5,  // 70: ud.alarm.alarmRuleDisable:output_type -> ud.AlarmEmpty
+	19, // 71: ud.alarm.alarmObjectChildren:output_type -> ud.AlarmObjectChildrenResp
+	22, // 72: ud.alarm.alarmObjectSchema:output_type -> ud.AlarmObjectSchemaResp
+	12, // 73: ud.alarm.alarmEventGetList:output_type -> ud.AlarmEventGetListResp
+	10, // 74: ud.alarm.alarmEventGetOne:output_type -> ud.AlarmEvent
+	5,  // 75: ud.alarm.alarmEventAcknowledge:output_type -> ud.AlarmEmpty
+	5,  // 76: ud.alarm.alarmEventRecover:output_type -> ud.AlarmEmpty
+	16, // 77: ud.alarm.alarmEventStats:output_type -> ud.AlarmEventStatsResp
+	53, // 78: ud.rule.nfcDispatch:output_type -> ud.NfcDispatchResp
+	0,  // 79: ud.rule.sceneInfoCreate:output_type -> ud.WithID
+	1,  // 80: ud.rule.sceneInfoUpdate:output_type -> ud.Empty
+	1,  // 81: ud.rule.sceneInfoDelete:output_type -> ud.Empty
+	37, // 82: ud.rule.sceneInfoGetList:output_type -> ud.SceneInfoGetListResp
+	40, // 83: ud.rule.sceneInfoGetOne:output_type -> ud.SceneInfo
+	1,  // 84: ud.rule.sceneManuallyTrigger:output_type -> ud.Empty
+	43, // 85: ud.rule.sceneLogGetList:output_type -> ud.SceneLogGetListResp
+	0,  // 86: ud.rule.alarmInfoCreate:output_type -> ud.WithID
+	1,  // 87: ud.rule.alarmInfoUpdate:output_type -> ud.Empty
+	1,  // 88: ud.rule.alarmInfoDelete:output_type -> ud.Empty
+	35, // 89: ud.rule.alarmInfoGetList:output_type -> ud.AlarmInfoGetListResp
+	32, // 90: ud.rule.alarmInfoGetOne:output_type -> ud.AlarmInfo
+	1,  // 91: ud.rule.alarmSceneBatchCreate:output_type -> ud.Empty
+	1,  // 92: ud.rule.alarmSceneDelete:output_type -> ud.Empty
+	31, // 93: ud.rule.alarmSceneGetList:output_type -> ud.AlarmSceneGetListResp
+	24, // 94: ud.rule.alarmRecordGetList:output_type -> ud.AlarmRecordGetListResp
+	1,  // 95: ud.rule.alarmRecordCreate:output_type -> ud.Empty
+	1,  // 96: ud.rule.alarmRecordDeal:output_type -> ud.Empty
+	64, // [64:97] is the sub-list for method output_type
+	31, // [31:64] is the sub-list for method input_type
 	31, // [31:31] is the sub-list for extension type_name
 	31, // [31:31] is the sub-list for extension extendee
 	0,  // [0:31] is the sub-list for field type_name
@@ -4614,7 +4730,7 @@ func file_proto_ud_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_ud_proto_rawDesc), len(file_proto_ud_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   53,
+			NumMessages:   55,
 			NumExtensions: 0,
 			NumServices:   2,
 		},

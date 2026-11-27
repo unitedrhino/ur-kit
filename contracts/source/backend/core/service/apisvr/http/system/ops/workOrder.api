@@ -101,6 +101,7 @@ type (
 		AreaName     string            `json:"areaName,optional"` //项目区域名称（只读，按 areaID 关联查询）
 	}
 	OpsWorkOrderGetListReq {
+        ProjectID int64 `json:"projectID,string,optional"` //可选当前项目过滤，旧端省略保持原契约
 		Page       *PageInfo `json:"page,optional"` // 分页信息,只获取一个则不填
 		Status     int64     `json:"status,optional"`
 		Type       string    `json:"type,optional"` //工单类型: deviceMaintenance:设备维修工单

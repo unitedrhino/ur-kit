@@ -555,21 +555,23 @@ func (x *FormTemplateGetListResp) GetTotal() int64 {
 
 // ============ 流程定义 ============
 type ProcessDefInfo struct {
-	state            protoimpl.MessageState  `protogen:"open.v1"`
-	Id               int64                   `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`                             //流程定义ID
-	ProcessCode      string                  `protobuf:"bytes,2,opt,name=processCode,proto3" json:"processCode,omitempty"`            //流程编码（业务唯一，发布后不可改）
-	Name             string                  `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`                          //流程名称
-	Category         string                  `protobuf:"bytes,4,opt,name=category,proto3" json:"category,omitempty"`                  //分类编码
-	Icon             string                  `protobuf:"bytes,5,opt,name=icon,proto3" json:"icon,omitempty"`                          //流程图标URL
-	ModelContent     string                  `protobuf:"bytes,6,opt,name=modelContent,proto3" json:"modelContent,omitempty"`          //流程JSON模型（节点树，见设计方案2.1）
-	Version          int64                   `protobuf:"varint,7,opt,name=version,proto3" json:"version,omitempty"`                   //版本号（发布自增）
-	State            string                  `protobuf:"bytes,8,opt,name=state,proto3" json:"state,omitempty"`                        //状态:draft草稿/published已发布/history历史版本/stopped停用
-	FormTemplateId   int64                   `protobuf:"varint,9,opt,name=formTemplateId,proto3" json:"formTemplateId,omitempty"`     //绑定的表单模板ID（0=未绑定）
-	Remark           *wrapperspb.StringValue `protobuf:"bytes,10,opt,name=remark,proto3" json:"remark,omitempty"`                     //备注
-	FormTemplateName string                  `protobuf:"bytes,11,opt,name=formTemplateName,proto3" json:"formTemplateName,omitempty"` //表单模板名称（仅查询返回，冗余展示）
-	Sort             int64                   `protobuf:"varint,12,opt,name=sort,proto3" json:"sort,omitempty"`                        //分组内排序，数值越小越靠前
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	state             protoimpl.MessageState  `protogen:"open.v1"`
+	Id                int64                   `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`                                //流程定义ID
+	ProcessCode       string                  `protobuf:"bytes,2,opt,name=processCode,proto3" json:"processCode,omitempty"`               //流程编码（业务唯一，发布后不可改）
+	Name              string                  `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`                             //流程名称
+	Category          string                  `protobuf:"bytes,4,opt,name=category,proto3" json:"category,omitempty"`                     //分类编码
+	Icon              string                  `protobuf:"bytes,5,opt,name=icon,proto3" json:"icon,omitempty"`                             //流程图标URL
+	ModelContent      string                  `protobuf:"bytes,6,opt,name=modelContent,proto3" json:"modelContent,omitempty"`             //流程JSON模型（节点树，见设计方案2.1）
+	Version           int64                   `protobuf:"varint,7,opt,name=version,proto3" json:"version,omitempty"`                      //版本号（发布自增）
+	State             string                  `protobuf:"bytes,8,opt,name=state,proto3" json:"state,omitempty"`                           //状态:draft草稿/published已发布/history历史版本/stopped停用
+	FormTemplateId    int64                   `protobuf:"varint,9,opt,name=formTemplateId,proto3" json:"formTemplateId,omitempty"`        //绑定的表单模板ID（0=未绑定）
+	Remark            *wrapperspb.StringValue `protobuf:"bytes,10,opt,name=remark,proto3" json:"remark,omitempty"`                        //备注
+	FormTemplateName  string                  `protobuf:"bytes,11,opt,name=formTemplateName,proto3" json:"formTemplateName,omitempty"`    //表单模板名称（仅查询返回，冗余展示）
+	Sort              int64                   `protobuf:"varint,12,opt,name=sort,proto3" json:"sort,omitempty"`                           //分组内排序，数值越小越靠前
+	FormMode          string                  `protobuf:"bytes,13,opt,name=formMode,proto3" json:"formMode,omitempty"`                    //表单来源模式：builtin内置表单(默认，缺省保留原值)/businessDoc业务单据接入（G1：非法值拒绝；published/stopped/history 状态下不可修改）
+	ClearFormTemplate bool                    `protobuf:"varint,14,opt,name=clearFormTemplate,proto3" json:"clearFormTemplate,omitempty"` //显式清空表单绑定（仅更新入参语义，G1 三态：未传=保留 formTemplateId；true=解绑；formTemplateId>0=设置；仅 draft 允许）
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *ProcessDefInfo) Reset() {
@@ -684,6 +686,20 @@ func (x *ProcessDefInfo) GetSort() int64 {
 		return x.Sort
 	}
 	return 0
+}
+
+func (x *ProcessDefInfo) GetFormMode() string {
+	if x != nil {
+		return x.FormMode
+	}
+	return ""
+}
+
+func (x *ProcessDefInfo) GetClearFormTemplate() bool {
+	if x != nil {
+		return x.ClearFormTemplate
+	}
+	return false
 }
 
 type ProcessDefGetOneReq struct {
@@ -1055,16 +1071,125 @@ func (x *ProcessLaunchReq) GetNodeAssigneeMap() string {
 	return ""
 }
 
+type ProcessLaunchInternalReq struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	ProcessCode     string                 `protobuf:"bytes,1,opt,name=processCode,proto3" json:"processCode,omitempty"`         //流程编码
+	BusinessKey     string                 `protobuf:"bytes,2,opt,name=businessKey,proto3" json:"businessKey,omitempty"`         //业务单据键（业务方关联自查表）
+	Title           string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`                     //实例标题（列表展示）
+	Variable        string                 `protobuf:"bytes,4,opt,name=variable,proto3" json:"variable,omitempty"`               //流程变量JSON（表单数据扁平化{key:value}）
+	ForcedBranch    string                 `protobuf:"bytes,5,opt,name=forcedBranch,proto3" json:"forcedBranch,omitempty"`       //手选条件分支JSON（条件分支容器nodeKey -> 分支nodeKey）
+	NodeAssigneeMap string                 `protobuf:"bytes,6,opt,name=nodeAssigneeMap,proto3" json:"nodeAssigneeMap,omitempty"` //发起人自选办理人JSON
+	BizNamespace    string                 `protobuf:"bytes,7,opt,name=bizNamespace,proto3" json:"bizNamespace,omitempty"`       //业务命名空间（服务端 FlowInternalCallers 白名单校验，G3）
+	RequestId       string                 `protobuf:"bytes,8,opt,name=requestId,proto3" json:"requestId,omitempty"`             //发起请求标识（幂等键：机构+命名空间+请求标识，重试复用，G3）
+	Initiator       string                 `protobuf:"bytes,9,opt,name=initiator,proto3" json:"initiator,omitempty"`             //发起人userID（业务操作员，审批记录展示用）
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *ProcessLaunchInternalReq) Reset() {
+	*x = ProcessLaunchInternalReq{}
+	mi := &file_flowmanage_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProcessLaunchInternalReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProcessLaunchInternalReq) ProtoMessage() {}
+
+func (x *ProcessLaunchInternalReq) ProtoReflect() protoreflect.Message {
+	mi := &file_flowmanage_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProcessLaunchInternalReq.ProtoReflect.Descriptor instead.
+func (*ProcessLaunchInternalReq) Descriptor() ([]byte, []int) {
+	return file_flowmanage_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *ProcessLaunchInternalReq) GetProcessCode() string {
+	if x != nil {
+		return x.ProcessCode
+	}
+	return ""
+}
+
+func (x *ProcessLaunchInternalReq) GetBusinessKey() string {
+	if x != nil {
+		return x.BusinessKey
+	}
+	return ""
+}
+
+func (x *ProcessLaunchInternalReq) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *ProcessLaunchInternalReq) GetVariable() string {
+	if x != nil {
+		return x.Variable
+	}
+	return ""
+}
+
+func (x *ProcessLaunchInternalReq) GetForcedBranch() string {
+	if x != nil {
+		return x.ForcedBranch
+	}
+	return ""
+}
+
+func (x *ProcessLaunchInternalReq) GetNodeAssigneeMap() string {
+	if x != nil {
+		return x.NodeAssigneeMap
+	}
+	return ""
+}
+
+func (x *ProcessLaunchInternalReq) GetBizNamespace() string {
+	if x != nil {
+		return x.BizNamespace
+	}
+	return ""
+}
+
+func (x *ProcessLaunchInternalReq) GetRequestId() string {
+	if x != nil {
+		return x.RequestId
+	}
+	return ""
+}
+
+func (x *ProcessLaunchInternalReq) GetInitiator() string {
+	if x != nil {
+		return x.Initiator
+	}
+	return ""
+}
+
 type ProcessLaunchResp struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	InstanceId    int64                  `protobuf:"varint,1,opt,name=instanceId,proto3" json:"instanceId,omitempty"` //流程实例ID
+	Adopted       bool                   `protobuf:"varint,2,opt,name=adopted,proto3" json:"adopted,omitempty"`       //是否幂等收养既有实例（true=同请求标识同载荷的重复发起，返回原实例，G3）
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ProcessLaunchResp) Reset() {
 	*x = ProcessLaunchResp{}
-	mi := &file_flowmanage_proto_msgTypes[16]
+	mi := &file_flowmanage_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1076,7 +1201,7 @@ func (x *ProcessLaunchResp) String() string {
 func (*ProcessLaunchResp) ProtoMessage() {}
 
 func (x *ProcessLaunchResp) ProtoReflect() protoreflect.Message {
-	mi := &file_flowmanage_proto_msgTypes[16]
+	mi := &file_flowmanage_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1089,7 +1214,7 @@ func (x *ProcessLaunchResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProcessLaunchResp.ProtoReflect.Descriptor instead.
 func (*ProcessLaunchResp) Descriptor() ([]byte, []int) {
-	return file_flowmanage_proto_rawDescGZIP(), []int{16}
+	return file_flowmanage_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *ProcessLaunchResp) GetInstanceId() int64 {
@@ -1097,6 +1222,13 @@ func (x *ProcessLaunchResp) GetInstanceId() int64 {
 		return x.InstanceId
 	}
 	return 0
+}
+
+func (x *ProcessLaunchResp) GetAdopted() bool {
+	if x != nil {
+		return x.Adopted
+	}
+	return false
 }
 
 // ============ 审批任务 ============
@@ -1121,7 +1253,7 @@ type TaskItem struct {
 
 func (x *TaskItem) Reset() {
 	*x = TaskItem{}
-	mi := &file_flowmanage_proto_msgTypes[17]
+	mi := &file_flowmanage_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1133,7 +1265,7 @@ func (x *TaskItem) String() string {
 func (*TaskItem) ProtoMessage() {}
 
 func (x *TaskItem) ProtoReflect() protoreflect.Message {
-	mi := &file_flowmanage_proto_msgTypes[17]
+	mi := &file_flowmanage_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1146,7 +1278,7 @@ func (x *TaskItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskItem.ProtoReflect.Descriptor instead.
 func (*TaskItem) Descriptor() ([]byte, []int) {
-	return file_flowmanage_proto_rawDescGZIP(), []int{17}
+	return file_flowmanage_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *TaskItem) GetId() int64 {
@@ -1245,13 +1377,15 @@ type TaskGetPendingListReq struct {
 	Page          *PageInfo              `protobuf:"bytes,1,opt,name=page,proto3" json:"page,omitempty"`               //分页信息
 	TaskName      string                 `protobuf:"bytes,2,opt,name=taskName,proto3" json:"taskName,omitempty"`       //任务名（模糊匹配）
 	ProcessName   string                 `protobuf:"bytes,3,opt,name=processName,proto3" json:"processName,omitempty"` //流程名称（模糊匹配）
+	InstanceId    int64                  `protobuf:"varint,4,opt,name=instanceId,proto3" json:"instanceId,omitempty"`  //流程实例id（可选；>0 时限定该实例，用于业务侧定位当前用户在某实例的待办）
+	NodeKey       string                 `protobuf:"bytes,5,opt,name=nodeKey,proto3" json:"nodeKey,omitempty"`         //节点key（可选；配合 instanceId 返回该节点未完成待办数，空=不过滤）
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *TaskGetPendingListReq) Reset() {
 	*x = TaskGetPendingListReq{}
-	mi := &file_flowmanage_proto_msgTypes[18]
+	mi := &file_flowmanage_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1263,7 +1397,7 @@ func (x *TaskGetPendingListReq) String() string {
 func (*TaskGetPendingListReq) ProtoMessage() {}
 
 func (x *TaskGetPendingListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_flowmanage_proto_msgTypes[18]
+	mi := &file_flowmanage_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1276,7 +1410,7 @@ func (x *TaskGetPendingListReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskGetPendingListReq.ProtoReflect.Descriptor instead.
 func (*TaskGetPendingListReq) Descriptor() ([]byte, []int) {
-	return file_flowmanage_proto_rawDescGZIP(), []int{18}
+	return file_flowmanage_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *TaskGetPendingListReq) GetPage() *PageInfo {
@@ -1300,17 +1434,33 @@ func (x *TaskGetPendingListReq) GetProcessName() string {
 	return ""
 }
 
+func (x *TaskGetPendingListReq) GetInstanceId() int64 {
+	if x != nil {
+		return x.InstanceId
+	}
+	return 0
+}
+
+func (x *TaskGetPendingListReq) GetNodeKey() string {
+	if x != nil {
+		return x.NodeKey
+	}
+	return ""
+}
+
 type TaskGetPendingListResp struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	List          []*TaskItem            `protobuf:"bytes,1,rep,name=list,proto3" json:"list,omitempty"`    //待办任务列表
-	Total         int64                  `protobuf:"varint,2,opt,name=total,proto3" json:"total,omitempty"` //总数
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	List               []*TaskItem            `protobuf:"bytes,1,rep,name=list,proto3" json:"list,omitempty"`                              //待办任务列表
+	Total              int64                  `protobuf:"varint,2,opt,name=total,proto3" json:"total,omitempty"`                           //总数
+	InstanceState      string                 `protobuf:"bytes,3,opt,name=instanceState,proto3" json:"instanceState,omitempty"`            //实例状态（instanceId>0 时返回：active/finish/autoPass/rejectEnd/terminate 等；未查询为空）
+	NodeRemainingCount int64                  `protobuf:"varint,4,opt,name=nodeRemainingCount,proto3" json:"nodeRemainingCount,omitempty"` //该节点未完成待办任务数（instanceId>0 且 nodeKey 非空时返回；其余为 0）
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *TaskGetPendingListResp) Reset() {
 	*x = TaskGetPendingListResp{}
-	mi := &file_flowmanage_proto_msgTypes[19]
+	mi := &file_flowmanage_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1322,7 +1472,7 @@ func (x *TaskGetPendingListResp) String() string {
 func (*TaskGetPendingListResp) ProtoMessage() {}
 
 func (x *TaskGetPendingListResp) ProtoReflect() protoreflect.Message {
-	mi := &file_flowmanage_proto_msgTypes[19]
+	mi := &file_flowmanage_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1335,7 +1485,7 @@ func (x *TaskGetPendingListResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskGetPendingListResp.ProtoReflect.Descriptor instead.
 func (*TaskGetPendingListResp) Descriptor() ([]byte, []int) {
-	return file_flowmanage_proto_rawDescGZIP(), []int{19}
+	return file_flowmanage_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *TaskGetPendingListResp) GetList() []*TaskItem {
@@ -1352,6 +1502,20 @@ func (x *TaskGetPendingListResp) GetTotal() int64 {
 	return 0
 }
 
+func (x *TaskGetPendingListResp) GetInstanceState() string {
+	if x != nil {
+		return x.InstanceState
+	}
+	return ""
+}
+
+func (x *TaskGetPendingListResp) GetNodeRemainingCount() int64 {
+	if x != nil {
+		return x.NodeRemainingCount
+	}
+	return 0
+}
+
 type TaskGetApprovedListReq struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Page          *PageInfo              `protobuf:"bytes,1,opt,name=page,proto3" json:"page,omitempty"`               //分页信息
@@ -1364,7 +1528,7 @@ type TaskGetApprovedListReq struct {
 
 func (x *TaskGetApprovedListReq) Reset() {
 	*x = TaskGetApprovedListReq{}
-	mi := &file_flowmanage_proto_msgTypes[20]
+	mi := &file_flowmanage_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1376,7 +1540,7 @@ func (x *TaskGetApprovedListReq) String() string {
 func (*TaskGetApprovedListReq) ProtoMessage() {}
 
 func (x *TaskGetApprovedListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_flowmanage_proto_msgTypes[20]
+	mi := &file_flowmanage_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1389,7 +1553,7 @@ func (x *TaskGetApprovedListReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskGetApprovedListReq.ProtoReflect.Descriptor instead.
 func (*TaskGetApprovedListReq) Descriptor() ([]byte, []int) {
-	return file_flowmanage_proto_rawDescGZIP(), []int{20}
+	return file_flowmanage_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *TaskGetApprovedListReq) GetPage() *PageInfo {
@@ -1430,7 +1594,7 @@ type TaskGetApprovedListResp struct {
 
 func (x *TaskGetApprovedListResp) Reset() {
 	*x = TaskGetApprovedListResp{}
-	mi := &file_flowmanage_proto_msgTypes[21]
+	mi := &file_flowmanage_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1442,7 +1606,7 @@ func (x *TaskGetApprovedListResp) String() string {
 func (*TaskGetApprovedListResp) ProtoMessage() {}
 
 func (x *TaskGetApprovedListResp) ProtoReflect() protoreflect.Message {
-	mi := &file_flowmanage_proto_msgTypes[21]
+	mi := &file_flowmanage_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1455,7 +1619,7 @@ func (x *TaskGetApprovedListResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskGetApprovedListResp.ProtoReflect.Descriptor instead.
 func (*TaskGetApprovedListResp) Descriptor() ([]byte, []int) {
-	return file_flowmanage_proto_rawDescGZIP(), []int{21}
+	return file_flowmanage_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *TaskGetApprovedListResp) GetList() []*TaskItem {
@@ -1483,7 +1647,7 @@ type TaskGetClaimListReq struct {
 
 func (x *TaskGetClaimListReq) Reset() {
 	*x = TaskGetClaimListReq{}
-	mi := &file_flowmanage_proto_msgTypes[22]
+	mi := &file_flowmanage_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1495,7 +1659,7 @@ func (x *TaskGetClaimListReq) String() string {
 func (*TaskGetClaimListReq) ProtoMessage() {}
 
 func (x *TaskGetClaimListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_flowmanage_proto_msgTypes[22]
+	mi := &file_flowmanage_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1508,7 +1672,7 @@ func (x *TaskGetClaimListReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskGetClaimListReq.ProtoReflect.Descriptor instead.
 func (*TaskGetClaimListReq) Descriptor() ([]byte, []int) {
-	return file_flowmanage_proto_rawDescGZIP(), []int{22}
+	return file_flowmanage_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *TaskGetClaimListReq) GetPage() *PageInfo {
@@ -1542,7 +1706,7 @@ type TaskGetClaimListResp struct {
 
 func (x *TaskGetClaimListResp) Reset() {
 	*x = TaskGetClaimListResp{}
-	mi := &file_flowmanage_proto_msgTypes[23]
+	mi := &file_flowmanage_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1554,7 +1718,7 @@ func (x *TaskGetClaimListResp) String() string {
 func (*TaskGetClaimListResp) ProtoMessage() {}
 
 func (x *TaskGetClaimListResp) ProtoReflect() protoreflect.Message {
-	mi := &file_flowmanage_proto_msgTypes[23]
+	mi := &file_flowmanage_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1567,7 +1731,7 @@ func (x *TaskGetClaimListResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskGetClaimListResp.ProtoReflect.Descriptor instead.
 func (*TaskGetClaimListResp) Descriptor() ([]byte, []int) {
-	return file_flowmanage_proto_rawDescGZIP(), []int{23}
+	return file_flowmanage_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *TaskGetClaimListResp) GetList() []*TaskItem {
@@ -1594,7 +1758,7 @@ type TaskOperateReq struct {
 
 func (x *TaskOperateReq) Reset() {
 	*x = TaskOperateReq{}
-	mi := &file_flowmanage_proto_msgTypes[24]
+	mi := &file_flowmanage_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1606,7 +1770,7 @@ func (x *TaskOperateReq) String() string {
 func (*TaskOperateReq) ProtoMessage() {}
 
 func (x *TaskOperateReq) ProtoReflect() protoreflect.Message {
-	mi := &file_flowmanage_proto_msgTypes[24]
+	mi := &file_flowmanage_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1619,7 +1783,7 @@ func (x *TaskOperateReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskOperateReq.ProtoReflect.Descriptor instead.
 func (*TaskOperateReq) Descriptor() ([]byte, []int) {
-	return file_flowmanage_proto_rawDescGZIP(), []int{24}
+	return file_flowmanage_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *TaskOperateReq) GetTaskId() int64 {
@@ -1645,7 +1809,7 @@ type TaskGetDetailReq struct {
 
 func (x *TaskGetDetailReq) Reset() {
 	*x = TaskGetDetailReq{}
-	mi := &file_flowmanage_proto_msgTypes[25]
+	mi := &file_flowmanage_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1657,7 +1821,7 @@ func (x *TaskGetDetailReq) String() string {
 func (*TaskGetDetailReq) ProtoMessage() {}
 
 func (x *TaskGetDetailReq) ProtoReflect() protoreflect.Message {
-	mi := &file_flowmanage_proto_msgTypes[25]
+	mi := &file_flowmanage_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1670,7 +1834,7 @@ func (x *TaskGetDetailReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskGetDetailReq.ProtoReflect.Descriptor instead.
 func (*TaskGetDetailReq) Descriptor() ([]byte, []int) {
-	return file_flowmanage_proto_rawDescGZIP(), []int{25}
+	return file_flowmanage_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *TaskGetDetailReq) GetTaskId() int64 {
@@ -1684,17 +1848,18 @@ type TaskDetail struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Task          *TaskItem              `protobuf:"bytes,1,opt,name=task,proto3" json:"task,omitempty"`                   //当前任务信息
 	InstanceId    int64                  `protobuf:"varint,2,opt,name=instanceId,proto3" json:"instanceId,omitempty"`      //流程实例ID
-	FormSchema    string                 `protobuf:"bytes,3,opt,name=formSchema,proto3" json:"formSchema,omitempty"`       //表单JSON schema（来自绑定表单模板）
+	FormSchema    string                 `protobuf:"bytes,3,opt,name=formSchema,proto3" json:"formSchema,omitempty"`       //表单JSON schema（来自绑定表单模板；快照口径=发起时固化内容）
 	Variable      string                 `protobuf:"bytes,4,opt,name=variable,proto3" json:"variable,omitempty"`           //表单数据JSON（实例流程变量）
 	OperationPerm string                 `protobuf:"bytes,5,opt,name=operationPerm,proto3" json:"operationPerm,omitempty"` //当前用户操作权限JSON（操作开关组allowTransfer等，见设计方案2.1）
 	Records       []*TaskRecordItem      `protobuf:"bytes,6,rep,name=records,proto3" json:"records,omitempty"`             //已产生的审批记录
+	FormMode      string                 `protobuf:"bytes,7,opt,name=formMode,proto3" json:"formMode,omitempty"`           //表单来源模式：builtin内置表单/businessDoc业务单据接入（G5：显式返回，禁止以空schema推断）
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *TaskDetail) Reset() {
 	*x = TaskDetail{}
-	mi := &file_flowmanage_proto_msgTypes[26]
+	mi := &file_flowmanage_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1706,7 +1871,7 @@ func (x *TaskDetail) String() string {
 func (*TaskDetail) ProtoMessage() {}
 
 func (x *TaskDetail) ProtoReflect() protoreflect.Message {
-	mi := &file_flowmanage_proto_msgTypes[26]
+	mi := &file_flowmanage_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1719,7 +1884,7 @@ func (x *TaskDetail) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskDetail.ProtoReflect.Descriptor instead.
 func (*TaskDetail) Descriptor() ([]byte, []int) {
-	return file_flowmanage_proto_rawDescGZIP(), []int{26}
+	return file_flowmanage_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *TaskDetail) GetTask() *TaskItem {
@@ -1764,6 +1929,13 @@ func (x *TaskDetail) GetRecords() []*TaskRecordItem {
 	return nil
 }
 
+func (x *TaskDetail) GetFormMode() string {
+	if x != nil {
+		return x.FormMode
+	}
+	return ""
+}
+
 type TaskConsentReq struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	TaskId        int64                  `protobuf:"varint,1,opt,name=taskId,proto3" json:"taskId,omitempty"`      //任务ID
@@ -1776,7 +1948,7 @@ type TaskConsentReq struct {
 
 func (x *TaskConsentReq) Reset() {
 	*x = TaskConsentReq{}
-	mi := &file_flowmanage_proto_msgTypes[27]
+	mi := &file_flowmanage_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1788,7 +1960,7 @@ func (x *TaskConsentReq) String() string {
 func (*TaskConsentReq) ProtoMessage() {}
 
 func (x *TaskConsentReq) ProtoReflect() protoreflect.Message {
-	mi := &file_flowmanage_proto_msgTypes[27]
+	mi := &file_flowmanage_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1801,7 +1973,7 @@ func (x *TaskConsentReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskConsentReq.ProtoReflect.Descriptor instead.
 func (*TaskConsentReq) Descriptor() ([]byte, []int) {
-	return file_flowmanage_proto_rawDescGZIP(), []int{27}
+	return file_flowmanage_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *TaskConsentReq) GetTaskId() int64 {
@@ -1844,7 +2016,7 @@ type TaskRejectReq struct {
 
 func (x *TaskRejectReq) Reset() {
 	*x = TaskRejectReq{}
-	mi := &file_flowmanage_proto_msgTypes[28]
+	mi := &file_flowmanage_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1856,7 +2028,7 @@ func (x *TaskRejectReq) String() string {
 func (*TaskRejectReq) ProtoMessage() {}
 
 func (x *TaskRejectReq) ProtoReflect() protoreflect.Message {
-	mi := &file_flowmanage_proto_msgTypes[28]
+	mi := &file_flowmanage_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1869,7 +2041,7 @@ func (x *TaskRejectReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskRejectReq.ProtoReflect.Descriptor instead.
 func (*TaskRejectReq) Descriptor() ([]byte, []int) {
-	return file_flowmanage_proto_rawDescGZIP(), []int{28}
+	return file_flowmanage_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *TaskRejectReq) GetTaskId() int64 {
@@ -1911,7 +2083,7 @@ type TaskTransferReq struct {
 
 func (x *TaskTransferReq) Reset() {
 	*x = TaskTransferReq{}
-	mi := &file_flowmanage_proto_msgTypes[29]
+	mi := &file_flowmanage_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1923,7 +2095,7 @@ func (x *TaskTransferReq) String() string {
 func (*TaskTransferReq) ProtoMessage() {}
 
 func (x *TaskTransferReq) ProtoReflect() protoreflect.Message {
-	mi := &file_flowmanage_proto_msgTypes[29]
+	mi := &file_flowmanage_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1936,7 +2108,7 @@ func (x *TaskTransferReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskTransferReq.ProtoReflect.Descriptor instead.
 func (*TaskTransferReq) Descriptor() ([]byte, []int) {
-	return file_flowmanage_proto_rawDescGZIP(), []int{29}
+	return file_flowmanage_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *TaskTransferReq) GetTaskId() int64 {
@@ -1971,7 +2143,7 @@ type TaskSignReq struct {
 
 func (x *TaskSignReq) Reset() {
 	*x = TaskSignReq{}
-	mi := &file_flowmanage_proto_msgTypes[30]
+	mi := &file_flowmanage_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1983,7 +2155,7 @@ func (x *TaskSignReq) String() string {
 func (*TaskSignReq) ProtoMessage() {}
 
 func (x *TaskSignReq) ProtoReflect() protoreflect.Message {
-	mi := &file_flowmanage_proto_msgTypes[30]
+	mi := &file_flowmanage_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1996,7 +2168,7 @@ func (x *TaskSignReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskSignReq.ProtoReflect.Descriptor instead.
 func (*TaskSignReq) Descriptor() ([]byte, []int) {
-	return file_flowmanage_proto_rawDescGZIP(), []int{30}
+	return file_flowmanage_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *TaskSignReq) GetTaskId() int64 {
@@ -2036,7 +2208,7 @@ type CcItem struct {
 
 func (x *CcItem) Reset() {
 	*x = CcItem{}
-	mi := &file_flowmanage_proto_msgTypes[31]
+	mi := &file_flowmanage_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2048,7 +2220,7 @@ func (x *CcItem) String() string {
 func (*CcItem) ProtoMessage() {}
 
 func (x *CcItem) ProtoReflect() protoreflect.Message {
-	mi := &file_flowmanage_proto_msgTypes[31]
+	mi := &file_flowmanage_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2061,7 +2233,7 @@ func (x *CcItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CcItem.ProtoReflect.Descriptor instead.
 func (*CcItem) Descriptor() ([]byte, []int) {
-	return file_flowmanage_proto_rawDescGZIP(), []int{31}
+	return file_flowmanage_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *CcItem) GetId() int64 {
@@ -2122,7 +2294,7 @@ type CcGetListReq struct {
 
 func (x *CcGetListReq) Reset() {
 	*x = CcGetListReq{}
-	mi := &file_flowmanage_proto_msgTypes[32]
+	mi := &file_flowmanage_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2134,7 +2306,7 @@ func (x *CcGetListReq) String() string {
 func (*CcGetListReq) ProtoMessage() {}
 
 func (x *CcGetListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_flowmanage_proto_msgTypes[32]
+	mi := &file_flowmanage_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2147,7 +2319,7 @@ func (x *CcGetListReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CcGetListReq.ProtoReflect.Descriptor instead.
 func (*CcGetListReq) Descriptor() ([]byte, []int) {
-	return file_flowmanage_proto_rawDescGZIP(), []int{32}
+	return file_flowmanage_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *CcGetListReq) GetPage() *PageInfo {
@@ -2167,7 +2339,7 @@ type CcGetListResp struct {
 
 func (x *CcGetListResp) Reset() {
 	*x = CcGetListResp{}
-	mi := &file_flowmanage_proto_msgTypes[33]
+	mi := &file_flowmanage_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2179,7 +2351,7 @@ func (x *CcGetListResp) String() string {
 func (*CcGetListResp) ProtoMessage() {}
 
 func (x *CcGetListResp) ProtoReflect() protoreflect.Message {
-	mi := &file_flowmanage_proto_msgTypes[33]
+	mi := &file_flowmanage_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2192,7 +2364,7 @@ func (x *CcGetListResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CcGetListResp.ProtoReflect.Descriptor instead.
 func (*CcGetListResp) Descriptor() ([]byte, []int) {
-	return file_flowmanage_proto_rawDescGZIP(), []int{33}
+	return file_flowmanage_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *CcGetListResp) GetList() []*CcItem {
@@ -2218,7 +2390,7 @@ type CcMarkReadReq struct {
 
 func (x *CcMarkReadReq) Reset() {
 	*x = CcMarkReadReq{}
-	mi := &file_flowmanage_proto_msgTypes[34]
+	mi := &file_flowmanage_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2230,7 +2402,7 @@ func (x *CcMarkReadReq) String() string {
 func (*CcMarkReadReq) ProtoMessage() {}
 
 func (x *CcMarkReadReq) ProtoReflect() protoreflect.Message {
-	mi := &file_flowmanage_proto_msgTypes[34]
+	mi := &file_flowmanage_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2243,7 +2415,7 @@ func (x *CcMarkReadReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CcMarkReadReq.ProtoReflect.Descriptor instead.
 func (*CcMarkReadReq) Descriptor() ([]byte, []int) {
-	return file_flowmanage_proto_rawDescGZIP(), []int{34}
+	return file_flowmanage_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *CcMarkReadReq) GetIds() []int64 {
@@ -2273,7 +2445,7 @@ type InstanceItem struct {
 
 func (x *InstanceItem) Reset() {
 	*x = InstanceItem{}
-	mi := &file_flowmanage_proto_msgTypes[35]
+	mi := &file_flowmanage_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2285,7 +2457,7 @@ func (x *InstanceItem) String() string {
 func (*InstanceItem) ProtoMessage() {}
 
 func (x *InstanceItem) ProtoReflect() protoreflect.Message {
-	mi := &file_flowmanage_proto_msgTypes[35]
+	mi := &file_flowmanage_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2298,7 +2470,7 @@ func (x *InstanceItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstanceItem.ProtoReflect.Descriptor instead.
 func (*InstanceItem) Descriptor() ([]byte, []int) {
-	return file_flowmanage_proto_rawDescGZIP(), []int{35}
+	return file_flowmanage_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *InstanceItem) GetId() int64 {
@@ -2391,7 +2563,7 @@ type InstanceGetListReq struct {
 
 func (x *InstanceGetListReq) Reset() {
 	*x = InstanceGetListReq{}
-	mi := &file_flowmanage_proto_msgTypes[36]
+	mi := &file_flowmanage_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2403,7 +2575,7 @@ func (x *InstanceGetListReq) String() string {
 func (*InstanceGetListReq) ProtoMessage() {}
 
 func (x *InstanceGetListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_flowmanage_proto_msgTypes[36]
+	mi := &file_flowmanage_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2416,7 +2588,7 @@ func (x *InstanceGetListReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstanceGetListReq.ProtoReflect.Descriptor instead.
 func (*InstanceGetListReq) Descriptor() ([]byte, []int) {
-	return file_flowmanage_proto_rawDescGZIP(), []int{36}
+	return file_flowmanage_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *InstanceGetListReq) GetPage() *PageInfo {
@@ -2464,7 +2636,7 @@ type InstanceGetListResp struct {
 
 func (x *InstanceGetListResp) Reset() {
 	*x = InstanceGetListResp{}
-	mi := &file_flowmanage_proto_msgTypes[37]
+	mi := &file_flowmanage_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2476,7 +2648,7 @@ func (x *InstanceGetListResp) String() string {
 func (*InstanceGetListResp) ProtoMessage() {}
 
 func (x *InstanceGetListResp) ProtoReflect() protoreflect.Message {
-	mi := &file_flowmanage_proto_msgTypes[37]
+	mi := &file_flowmanage_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2489,7 +2661,7 @@ func (x *InstanceGetListResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstanceGetListResp.ProtoReflect.Descriptor instead.
 func (*InstanceGetListResp) Descriptor() ([]byte, []int) {
-	return file_flowmanage_proto_rawDescGZIP(), []int{37}
+	return file_flowmanage_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *InstanceGetListResp) GetList() []*InstanceItem {
@@ -2516,7 +2688,7 @@ type InstanceRevokeReq struct {
 
 func (x *InstanceRevokeReq) Reset() {
 	*x = InstanceRevokeReq{}
-	mi := &file_flowmanage_proto_msgTypes[38]
+	mi := &file_flowmanage_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2528,7 +2700,7 @@ func (x *InstanceRevokeReq) String() string {
 func (*InstanceRevokeReq) ProtoMessage() {}
 
 func (x *InstanceRevokeReq) ProtoReflect() protoreflect.Message {
-	mi := &file_flowmanage_proto_msgTypes[38]
+	mi := &file_flowmanage_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2541,7 +2713,7 @@ func (x *InstanceRevokeReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstanceRevokeReq.ProtoReflect.Descriptor instead.
 func (*InstanceRevokeReq) Descriptor() ([]byte, []int) {
-	return file_flowmanage_proto_rawDescGZIP(), []int{38}
+	return file_flowmanage_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *InstanceRevokeReq) GetInstanceId() int64 {
@@ -2568,7 +2740,7 @@ type InstanceOperateReq struct {
 
 func (x *InstanceOperateReq) Reset() {
 	*x = InstanceOperateReq{}
-	mi := &file_flowmanage_proto_msgTypes[39]
+	mi := &file_flowmanage_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2580,7 +2752,7 @@ func (x *InstanceOperateReq) String() string {
 func (*InstanceOperateReq) ProtoMessage() {}
 
 func (x *InstanceOperateReq) ProtoReflect() protoreflect.Message {
-	mi := &file_flowmanage_proto_msgTypes[39]
+	mi := &file_flowmanage_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2593,7 +2765,7 @@ func (x *InstanceOperateReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstanceOperateReq.ProtoReflect.Descriptor instead.
 func (*InstanceOperateReq) Descriptor() ([]byte, []int) {
-	return file_flowmanage_proto_rawDescGZIP(), []int{39}
+	return file_flowmanage_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *InstanceOperateReq) GetInstanceId() int64 {
@@ -2619,7 +2791,7 @@ type InstanceGetRecordReq struct {
 
 func (x *InstanceGetRecordReq) Reset() {
 	*x = InstanceGetRecordReq{}
-	mi := &file_flowmanage_proto_msgTypes[40]
+	mi := &file_flowmanage_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2631,7 +2803,7 @@ func (x *InstanceGetRecordReq) String() string {
 func (*InstanceGetRecordReq) ProtoMessage() {}
 
 func (x *InstanceGetRecordReq) ProtoReflect() protoreflect.Message {
-	mi := &file_flowmanage_proto_msgTypes[40]
+	mi := &file_flowmanage_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2644,7 +2816,7 @@ func (x *InstanceGetRecordReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstanceGetRecordReq.ProtoReflect.Descriptor instead.
 func (*InstanceGetRecordReq) Descriptor() ([]byte, []int) {
-	return file_flowmanage_proto_rawDescGZIP(), []int{40}
+	return file_flowmanage_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *InstanceGetRecordReq) GetInstanceId() int64 {
@@ -2663,7 +2835,7 @@ type InstanceGetRecordResp struct {
 
 func (x *InstanceGetRecordResp) Reset() {
 	*x = InstanceGetRecordResp{}
-	mi := &file_flowmanage_proto_msgTypes[41]
+	mi := &file_flowmanage_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2675,7 +2847,7 @@ func (x *InstanceGetRecordResp) String() string {
 func (*InstanceGetRecordResp) ProtoMessage() {}
 
 func (x *InstanceGetRecordResp) ProtoReflect() protoreflect.Message {
-	mi := &file_flowmanage_proto_msgTypes[41]
+	mi := &file_flowmanage_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2688,7 +2860,7 @@ func (x *InstanceGetRecordResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstanceGetRecordResp.ProtoReflect.Descriptor instead.
 func (*InstanceGetRecordResp) Descriptor() ([]byte, []int) {
-	return file_flowmanage_proto_rawDescGZIP(), []int{41}
+	return file_flowmanage_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *InstanceGetRecordResp) GetList() []*TaskRecordItem {
@@ -2720,7 +2892,7 @@ type TaskRecordItem struct {
 
 func (x *TaskRecordItem) Reset() {
 	*x = TaskRecordItem{}
-	mi := &file_flowmanage_proto_msgTypes[42]
+	mi := &file_flowmanage_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2732,7 +2904,7 @@ func (x *TaskRecordItem) String() string {
 func (*TaskRecordItem) ProtoMessage() {}
 
 func (x *TaskRecordItem) ProtoReflect() protoreflect.Message {
-	mi := &file_flowmanage_proto_msgTypes[42]
+	mi := &file_flowmanage_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2745,7 +2917,7 @@ func (x *TaskRecordItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskRecordItem.ProtoReflect.Descriptor instead.
 func (*TaskRecordItem) Descriptor() ([]byte, []int) {
-	return file_flowmanage_proto_rawDescGZIP(), []int{42}
+	return file_flowmanage_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *TaskRecordItem) GetTaskId() int64 {
@@ -2851,7 +3023,7 @@ type TaskRecordActor struct {
 
 func (x *TaskRecordActor) Reset() {
 	*x = TaskRecordActor{}
-	mi := &file_flowmanage_proto_msgTypes[43]
+	mi := &file_flowmanage_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2863,7 +3035,7 @@ func (x *TaskRecordActor) String() string {
 func (*TaskRecordActor) ProtoMessage() {}
 
 func (x *TaskRecordActor) ProtoReflect() protoreflect.Message {
-	mi := &file_flowmanage_proto_msgTypes[43]
+	mi := &file_flowmanage_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2876,7 +3048,7 @@ func (x *TaskRecordActor) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskRecordActor.ProtoReflect.Descriptor instead.
 func (*TaskRecordActor) Descriptor() ([]byte, []int) {
-	return file_flowmanage_proto_rawDescGZIP(), []int{43}
+	return file_flowmanage_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *TaskRecordActor) GetActorId() string {
@@ -2948,7 +3120,7 @@ const file_flowmanage_proto_rawDesc = "" +
 	"\x06status\x18\x04 \x01(\tR\x06status\"Z\n" +
 	"\x17FormTemplateGetListResp\x12)\n" +
 	"\x04list\x18\x01 \x03(\v2\x15.sys.FormTemplateInfoR\x04list\x12\x14\n" +
-	"\x05total\x18\x02 \x01(\x03R\x05total\"\xf8\x02\n" +
+	"\x05total\x18\x02 \x01(\x03R\x05total\"\xc2\x03\n" +
 	"\x0eProcessDefInfo\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12 \n" +
 	"\vprocessCode\x18\x02 \x01(\tR\vprocessCode\x12\x12\n" +
@@ -2962,7 +3134,9 @@ const file_flowmanage_proto_rawDesc = "" +
 	"\x06remark\x18\n" +
 	" \x01(\v2\x1c.google.protobuf.StringValueR\x06remark\x12*\n" +
 	"\x10formTemplateName\x18\v \x01(\tR\x10formTemplateName\x12\x12\n" +
-	"\x04sort\x18\f \x01(\x03R\x04sort\"%\n" +
+	"\x04sort\x18\f \x01(\x03R\x04sort\x12\x1a\n" +
+	"\bformMode\x18\r \x01(\tR\bformMode\x12,\n" +
+	"\x11clearFormTemplate\x18\x0e \x01(\bR\x11clearFormTemplate\"%\n" +
 	"\x13ProcessDefGetOneReq\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\"\xa1\x01\n" +
 	"\x14ProcessDefGetListReq\x12!\n" +
@@ -2989,11 +3163,22 @@ const file_flowmanage_proto_rawDesc = "" +
 	"\x05title\x18\x03 \x01(\tR\x05title\x12\x1a\n" +
 	"\bvariable\x18\x04 \x01(\tR\bvariable\x12\"\n" +
 	"\fforcedBranch\x18\x05 \x01(\tR\fforcedBranch\x12(\n" +
-	"\x0fnodeAssigneeMap\x18\x06 \x01(\tR\x0fnodeAssigneeMap\"3\n" +
+	"\x0fnodeAssigneeMap\x18\x06 \x01(\tR\x0fnodeAssigneeMap\"\xbe\x02\n" +
+	"\x18ProcessLaunchInternalReq\x12 \n" +
+	"\vprocessCode\x18\x01 \x01(\tR\vprocessCode\x12 \n" +
+	"\vbusinessKey\x18\x02 \x01(\tR\vbusinessKey\x12\x14\n" +
+	"\x05title\x18\x03 \x01(\tR\x05title\x12\x1a\n" +
+	"\bvariable\x18\x04 \x01(\tR\bvariable\x12\"\n" +
+	"\fforcedBranch\x18\x05 \x01(\tR\fforcedBranch\x12(\n" +
+	"\x0fnodeAssigneeMap\x18\x06 \x01(\tR\x0fnodeAssigneeMap\x12\"\n" +
+	"\fbizNamespace\x18\a \x01(\tR\fbizNamespace\x12\x1c\n" +
+	"\trequestId\x18\b \x01(\tR\trequestId\x12\x1c\n" +
+	"\tinitiator\x18\t \x01(\tR\tinitiator\"M\n" +
 	"\x11ProcessLaunchResp\x12\x1e\n" +
 	"\n" +
 	"instanceId\x18\x01 \x01(\x03R\n" +
-	"instanceId\"\x9c\x03\n" +
+	"instanceId\x12\x18\n" +
+	"\aadopted\x18\x02 \x01(\bR\aadopted\"\x9c\x03\n" +
 	"\bTaskItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x1e\n" +
 	"\n" +
@@ -3014,14 +3199,20 @@ const file_flowmanage_proto_rawDesc = "" +
 	"\n" +
 	"finishTime\x18\f \x01(\x03R\n" +
 	"finishTime\x12\x1a\n" +
-	"\bduration\x18\r \x01(\x03R\bduration\"x\n" +
+	"\bduration\x18\r \x01(\x03R\bduration\"\xb2\x01\n" +
 	"\x15TaskGetPendingListReq\x12!\n" +
 	"\x04page\x18\x01 \x01(\v2\r.sys.PageInfoR\x04page\x12\x1a\n" +
 	"\btaskName\x18\x02 \x01(\tR\btaskName\x12 \n" +
-	"\vprocessName\x18\x03 \x01(\tR\vprocessName\"Q\n" +
+	"\vprocessName\x18\x03 \x01(\tR\vprocessName\x12\x1e\n" +
+	"\n" +
+	"instanceId\x18\x04 \x01(\x03R\n" +
+	"instanceId\x12\x18\n" +
+	"\anodeKey\x18\x05 \x01(\tR\anodeKey\"\xa7\x01\n" +
 	"\x16TaskGetPendingListResp\x12!\n" +
 	"\x04list\x18\x01 \x03(\v2\r.sys.TaskItemR\x04list\x12\x14\n" +
-	"\x05total\x18\x02 \x01(\x03R\x05total\"\x97\x01\n" +
+	"\x05total\x18\x02 \x01(\x03R\x05total\x12$\n" +
+	"\rinstanceState\x18\x03 \x01(\tR\rinstanceState\x12.\n" +
+	"\x12nodeRemainingCount\x18\x04 \x01(\x03R\x12nodeRemainingCount\"\x97\x01\n" +
 	"\x16TaskGetApprovedListReq\x12!\n" +
 	"\x04page\x18\x01 \x01(\v2\r.sys.PageInfoR\x04page\x12\x1a\n" +
 	"\btaskName\x18\x02 \x01(\tR\btaskName\x12 \n" +
@@ -3041,7 +3232,7 @@ const file_flowmanage_proto_rawDesc = "" +
 	"\x06taskId\x18\x01 \x01(\x03R\x06taskId\x12\x18\n" +
 	"\acomment\x18\x02 \x01(\tR\acomment\"*\n" +
 	"\x10TaskGetDetailReq\x12\x16\n" +
-	"\x06taskId\x18\x01 \x01(\x03R\x06taskId\"\xe0\x01\n" +
+	"\x06taskId\x18\x01 \x01(\x03R\x06taskId\"\xfc\x01\n" +
 	"\n" +
 	"TaskDetail\x12!\n" +
 	"\x04task\x18\x01 \x01(\v2\r.sys.TaskItemR\x04task\x12\x1e\n" +
@@ -3053,7 +3244,8 @@ const file_flowmanage_proto_rawDesc = "" +
 	"formSchema\x12\x1a\n" +
 	"\bvariable\x18\x04 \x01(\tR\bvariable\x12$\n" +
 	"\roperationPerm\x18\x05 \x01(\tR\roperationPerm\x12-\n" +
-	"\arecords\x18\x06 \x03(\v2\x13.sys.TaskRecordItemR\arecords\"|\n" +
+	"\arecords\x18\x06 \x03(\v2\x13.sys.TaskRecordItemR\arecords\x12\x1a\n" +
+	"\bformMode\x18\a \x01(\tR\bformMode\"|\n" +
 	"\x0eTaskConsentReq\x12\x16\n" +
 	"\x06taskId\x18\x01 \x01(\x03R\x06taskId\x12\x18\n" +
 	"\acomment\x18\x02 \x01(\tR\acomment\x12\x1c\n" +
@@ -3154,11 +3346,12 @@ const file_flowmanage_proto_rawDesc = "" +
 	"\aactorId\x18\x01 \x01(\tR\aactorId\x12\x1c\n" +
 	"\tactorName\x18\x02 \x01(\tR\tactorName\x12\x1c\n" +
 	"\tactorType\x18\x03 \x01(\tR\tactorType\x12\x16\n" +
-	"\x06weight\x18\x04 \x01(\x03R\x06weight2\x9f\x13\n" +
+	"\x06weight\x18\x04 \x01(\x03R\x06weight2\xb3\x14\n" +
 	"\n" +
 	"FlowManage\x12S\n" +
 	"\x14processGetLaunchList\x12\x1c.sys.ProcessGetLaunchListReq\x1a\x1d.sys.ProcessGetLaunchListResp\x12>\n" +
-	"\rprocessLaunch\x12\x15.sys.ProcessLaunchReq\x1a\x16.sys.ProcessLaunchResp\x128\n" +
+	"\rprocessLaunch\x12\x15.sys.ProcessLaunchReq\x1a\x16.sys.ProcessLaunchResp\x12N\n" +
+	"\x15processLaunchInternal\x12\x1d.sys.ProcessLaunchInternalReq\x1a\x16.sys.ProcessLaunchResp\x128\n" +
 	"\x10processDefCreate\x12\x13.sys.ProcessDefInfo\x1a\x0f.sys.FlowWithID\x127\n" +
 	"\x10processDefUpdate\x12\x13.sys.ProcessDefInfo\x1a\x0e.sys.FlowEmpty\x123\n" +
 	"\x10processDefDelete\x12\x0f.sys.FlowWithID\x1a\x0e.sys.FlowEmpty\x12A\n" +
@@ -3166,6 +3359,7 @@ const file_flowmanage_proto_rawDesc = "" +
 	"\x11processDefGetList\x12\x19.sys.ProcessDefGetListReq\x1a\x1a.sys.ProcessDefGetListResp\x123\n" +
 	"\x10processDefDeploy\x12\x0f.sys.FlowWithID\x1a\x0e.sys.FlowEmpty\x126\n" +
 	"\x13processDefUnpublish\x12\x0f.sys.FlowWithID\x1a\x0e.sys.FlowEmpty\x12B\n" +
+	"\x15processDefCopyToDraft\x12\x18.sys.ProcessDefGetOneReq\x1a\x0f.sys.FlowWithID\x12B\n" +
 	"\x15processCategoryCreate\x12\x18.sys.ProcessCategoryInfo\x1a\x0f.sys.FlowWithID\x12A\n" +
 	"\x15processCategoryUpdate\x12\x18.sys.ProcessCategoryInfo\x1a\x0e.sys.FlowEmpty\x128\n" +
 	"\x15processCategoryDelete\x12\x0f.sys.FlowWithID\x1a\x0e.sys.FlowEmpty\x12Y\n" +
@@ -3211,7 +3405,7 @@ func file_flowmanage_proto_rawDescGZIP() []byte {
 	return file_flowmanage_proto_rawDescData
 }
 
-var file_flowmanage_proto_msgTypes = make([]protoimpl.MessageInfo, 44)
+var file_flowmanage_proto_msgTypes = make([]protoimpl.MessageInfo, 45)
 var file_flowmanage_proto_goTypes = []any{
 	(*FlowWithID)(nil),                 // 0: sys.FlowWithID
 	(*FlowEmpty)(nil),                  // 1: sys.FlowEmpty
@@ -3229,144 +3423,149 @@ var file_flowmanage_proto_goTypes = []any{
 	(*ProcessGetLaunchListReq)(nil),    // 13: sys.ProcessGetLaunchListReq
 	(*ProcessGetLaunchListResp)(nil),   // 14: sys.ProcessGetLaunchListResp
 	(*ProcessLaunchReq)(nil),           // 15: sys.ProcessLaunchReq
-	(*ProcessLaunchResp)(nil),          // 16: sys.ProcessLaunchResp
-	(*TaskItem)(nil),                   // 17: sys.TaskItem
-	(*TaskGetPendingListReq)(nil),      // 18: sys.TaskGetPendingListReq
-	(*TaskGetPendingListResp)(nil),     // 19: sys.TaskGetPendingListResp
-	(*TaskGetApprovedListReq)(nil),     // 20: sys.TaskGetApprovedListReq
-	(*TaskGetApprovedListResp)(nil),    // 21: sys.TaskGetApprovedListResp
-	(*TaskGetClaimListReq)(nil),        // 22: sys.TaskGetClaimListReq
-	(*TaskGetClaimListResp)(nil),       // 23: sys.TaskGetClaimListResp
-	(*TaskOperateReq)(nil),             // 24: sys.TaskOperateReq
-	(*TaskGetDetailReq)(nil),           // 25: sys.TaskGetDetailReq
-	(*TaskDetail)(nil),                 // 26: sys.TaskDetail
-	(*TaskConsentReq)(nil),             // 27: sys.TaskConsentReq
-	(*TaskRejectReq)(nil),              // 28: sys.TaskRejectReq
-	(*TaskTransferReq)(nil),            // 29: sys.TaskTransferReq
-	(*TaskSignReq)(nil),                // 30: sys.TaskSignReq
-	(*CcItem)(nil),                     // 31: sys.CcItem
-	(*CcGetListReq)(nil),               // 32: sys.CcGetListReq
-	(*CcGetListResp)(nil),              // 33: sys.CcGetListResp
-	(*CcMarkReadReq)(nil),              // 34: sys.CcMarkReadReq
-	(*InstanceItem)(nil),               // 35: sys.InstanceItem
-	(*InstanceGetListReq)(nil),         // 36: sys.InstanceGetListReq
-	(*InstanceGetListResp)(nil),        // 37: sys.InstanceGetListResp
-	(*InstanceRevokeReq)(nil),          // 38: sys.InstanceRevokeReq
-	(*InstanceOperateReq)(nil),         // 39: sys.InstanceOperateReq
-	(*InstanceGetRecordReq)(nil),       // 40: sys.InstanceGetRecordReq
-	(*InstanceGetRecordResp)(nil),      // 41: sys.InstanceGetRecordResp
-	(*TaskRecordItem)(nil),             // 42: sys.TaskRecordItem
-	(*TaskRecordActor)(nil),            // 43: sys.TaskRecordActor
-	(*wrapperspb.StringValue)(nil),     // 44: google.protobuf.StringValue
-	(*PageInfo)(nil),                   // 45: sys.PageInfo
+	(*ProcessLaunchInternalReq)(nil),   // 16: sys.ProcessLaunchInternalReq
+	(*ProcessLaunchResp)(nil),          // 17: sys.ProcessLaunchResp
+	(*TaskItem)(nil),                   // 18: sys.TaskItem
+	(*TaskGetPendingListReq)(nil),      // 19: sys.TaskGetPendingListReq
+	(*TaskGetPendingListResp)(nil),     // 20: sys.TaskGetPendingListResp
+	(*TaskGetApprovedListReq)(nil),     // 21: sys.TaskGetApprovedListReq
+	(*TaskGetApprovedListResp)(nil),    // 22: sys.TaskGetApprovedListResp
+	(*TaskGetClaimListReq)(nil),        // 23: sys.TaskGetClaimListReq
+	(*TaskGetClaimListResp)(nil),       // 24: sys.TaskGetClaimListResp
+	(*TaskOperateReq)(nil),             // 25: sys.TaskOperateReq
+	(*TaskGetDetailReq)(nil),           // 26: sys.TaskGetDetailReq
+	(*TaskDetail)(nil),                 // 27: sys.TaskDetail
+	(*TaskConsentReq)(nil),             // 28: sys.TaskConsentReq
+	(*TaskRejectReq)(nil),              // 29: sys.TaskRejectReq
+	(*TaskTransferReq)(nil),            // 30: sys.TaskTransferReq
+	(*TaskSignReq)(nil),                // 31: sys.TaskSignReq
+	(*CcItem)(nil),                     // 32: sys.CcItem
+	(*CcGetListReq)(nil),               // 33: sys.CcGetListReq
+	(*CcGetListResp)(nil),              // 34: sys.CcGetListResp
+	(*CcMarkReadReq)(nil),              // 35: sys.CcMarkReadReq
+	(*InstanceItem)(nil),               // 36: sys.InstanceItem
+	(*InstanceGetListReq)(nil),         // 37: sys.InstanceGetListReq
+	(*InstanceGetListResp)(nil),        // 38: sys.InstanceGetListResp
+	(*InstanceRevokeReq)(nil),          // 39: sys.InstanceRevokeReq
+	(*InstanceOperateReq)(nil),         // 40: sys.InstanceOperateReq
+	(*InstanceGetRecordReq)(nil),       // 41: sys.InstanceGetRecordReq
+	(*InstanceGetRecordResp)(nil),      // 42: sys.InstanceGetRecordResp
+	(*TaskRecordItem)(nil),             // 43: sys.TaskRecordItem
+	(*TaskRecordActor)(nil),            // 44: sys.TaskRecordActor
+	(*wrapperspb.StringValue)(nil),     // 45: google.protobuf.StringValue
+	(*PageInfo)(nil),                   // 46: sys.PageInfo
 }
 var file_flowmanage_proto_depIdxs = []int32{
-	44, // 0: sys.ProcessCategoryInfo.remark:type_name -> google.protobuf.StringValue
-	45, // 1: sys.ProcessCategoryGetListReq.page:type_name -> sys.PageInfo
+	45, // 0: sys.ProcessCategoryInfo.remark:type_name -> google.protobuf.StringValue
+	46, // 1: sys.ProcessCategoryGetListReq.page:type_name -> sys.PageInfo
 	2,  // 2: sys.ProcessCategoryGetListResp.list:type_name -> sys.ProcessCategoryInfo
-	44, // 3: sys.FormTemplateInfo.remark:type_name -> google.protobuf.StringValue
-	45, // 4: sys.FormTemplateGetListReq.page:type_name -> sys.PageInfo
+	45, // 3: sys.FormTemplateInfo.remark:type_name -> google.protobuf.StringValue
+	46, // 4: sys.FormTemplateGetListReq.page:type_name -> sys.PageInfo
 	5,  // 5: sys.FormTemplateGetListResp.list:type_name -> sys.FormTemplateInfo
-	44, // 6: sys.ProcessDefInfo.remark:type_name -> google.protobuf.StringValue
-	45, // 7: sys.ProcessDefGetListReq.page:type_name -> sys.PageInfo
+	45, // 6: sys.ProcessDefInfo.remark:type_name -> google.protobuf.StringValue
+	46, // 7: sys.ProcessDefGetListReq.page:type_name -> sys.PageInfo
 	9,  // 8: sys.ProcessDefGetListResp.list:type_name -> sys.ProcessDefInfo
-	45, // 9: sys.ProcessGetLaunchListReq.page:type_name -> sys.PageInfo
+	46, // 9: sys.ProcessGetLaunchListReq.page:type_name -> sys.PageInfo
 	9,  // 10: sys.ProcessGetLaunchListResp.list:type_name -> sys.ProcessDefInfo
 	2,  // 11: sys.ProcessGetLaunchListResp.categories:type_name -> sys.ProcessCategoryInfo
-	45, // 12: sys.TaskGetPendingListReq.page:type_name -> sys.PageInfo
-	17, // 13: sys.TaskGetPendingListResp.list:type_name -> sys.TaskItem
-	45, // 14: sys.TaskGetApprovedListReq.page:type_name -> sys.PageInfo
-	17, // 15: sys.TaskGetApprovedListResp.list:type_name -> sys.TaskItem
-	45, // 16: sys.TaskGetClaimListReq.page:type_name -> sys.PageInfo
-	17, // 17: sys.TaskGetClaimListResp.list:type_name -> sys.TaskItem
-	17, // 18: sys.TaskDetail.task:type_name -> sys.TaskItem
-	42, // 19: sys.TaskDetail.records:type_name -> sys.TaskRecordItem
-	45, // 20: sys.CcGetListReq.page:type_name -> sys.PageInfo
-	31, // 21: sys.CcGetListResp.list:type_name -> sys.CcItem
-	45, // 22: sys.InstanceGetListReq.page:type_name -> sys.PageInfo
-	35, // 23: sys.InstanceGetListResp.list:type_name -> sys.InstanceItem
-	42, // 24: sys.InstanceGetRecordResp.list:type_name -> sys.TaskRecordItem
-	43, // 25: sys.TaskRecordItem.actors:type_name -> sys.TaskRecordActor
+	46, // 12: sys.TaskGetPendingListReq.page:type_name -> sys.PageInfo
+	18, // 13: sys.TaskGetPendingListResp.list:type_name -> sys.TaskItem
+	46, // 14: sys.TaskGetApprovedListReq.page:type_name -> sys.PageInfo
+	18, // 15: sys.TaskGetApprovedListResp.list:type_name -> sys.TaskItem
+	46, // 16: sys.TaskGetClaimListReq.page:type_name -> sys.PageInfo
+	18, // 17: sys.TaskGetClaimListResp.list:type_name -> sys.TaskItem
+	18, // 18: sys.TaskDetail.task:type_name -> sys.TaskItem
+	43, // 19: sys.TaskDetail.records:type_name -> sys.TaskRecordItem
+	46, // 20: sys.CcGetListReq.page:type_name -> sys.PageInfo
+	32, // 21: sys.CcGetListResp.list:type_name -> sys.CcItem
+	46, // 22: sys.InstanceGetListReq.page:type_name -> sys.PageInfo
+	36, // 23: sys.InstanceGetListResp.list:type_name -> sys.InstanceItem
+	43, // 24: sys.InstanceGetRecordResp.list:type_name -> sys.TaskRecordItem
+	44, // 25: sys.TaskRecordItem.actors:type_name -> sys.TaskRecordActor
 	13, // 26: sys.FlowManage.processGetLaunchList:input_type -> sys.ProcessGetLaunchListReq
 	15, // 27: sys.FlowManage.processLaunch:input_type -> sys.ProcessLaunchReq
-	9,  // 28: sys.FlowManage.processDefCreate:input_type -> sys.ProcessDefInfo
-	9,  // 29: sys.FlowManage.processDefUpdate:input_type -> sys.ProcessDefInfo
-	0,  // 30: sys.FlowManage.processDefDelete:input_type -> sys.FlowWithID
-	10, // 31: sys.FlowManage.processDefGetOne:input_type -> sys.ProcessDefGetOneReq
-	11, // 32: sys.FlowManage.processDefGetList:input_type -> sys.ProcessDefGetListReq
-	0,  // 33: sys.FlowManage.processDefDeploy:input_type -> sys.FlowWithID
-	0,  // 34: sys.FlowManage.processDefUnpublish:input_type -> sys.FlowWithID
-	2,  // 35: sys.FlowManage.processCategoryCreate:input_type -> sys.ProcessCategoryInfo
-	2,  // 36: sys.FlowManage.processCategoryUpdate:input_type -> sys.ProcessCategoryInfo
-	0,  // 37: sys.FlowManage.processCategoryDelete:input_type -> sys.FlowWithID
-	3,  // 38: sys.FlowManage.processCategoryGetList:input_type -> sys.ProcessCategoryGetListReq
-	5,  // 39: sys.FlowManage.formTemplateCreate:input_type -> sys.FormTemplateInfo
-	5,  // 40: sys.FlowManage.formTemplateUpdate:input_type -> sys.FormTemplateInfo
-	0,  // 41: sys.FlowManage.formTemplateDelete:input_type -> sys.FlowWithID
-	6,  // 42: sys.FlowManage.formTemplateGetOne:input_type -> sys.FormTemplateGetOneReq
-	7,  // 43: sys.FlowManage.formTemplateGetList:input_type -> sys.FormTemplateGetListReq
-	18, // 44: sys.FlowManage.taskGetPendingList:input_type -> sys.TaskGetPendingListReq
-	20, // 45: sys.FlowManage.taskGetApprovedList:input_type -> sys.TaskGetApprovedListReq
-	22, // 46: sys.FlowManage.taskGetClaimList:input_type -> sys.TaskGetClaimListReq
-	24, // 47: sys.FlowManage.taskClaim:input_type -> sys.TaskOperateReq
-	25, // 48: sys.FlowManage.taskGetDetail:input_type -> sys.TaskGetDetailReq
-	27, // 49: sys.FlowManage.taskConsent:input_type -> sys.TaskConsentReq
-	28, // 50: sys.FlowManage.taskReject:input_type -> sys.TaskRejectReq
-	29, // 51: sys.FlowManage.taskTransfer:input_type -> sys.TaskTransferReq
-	30, // 52: sys.FlowManage.taskAddSign:input_type -> sys.TaskSignReq
-	30, // 53: sys.FlowManage.taskRemoveSign:input_type -> sys.TaskSignReq
-	24, // 54: sys.FlowManage.taskReclaim:input_type -> sys.TaskOperateReq
-	24, // 55: sys.FlowManage.taskUrge:input_type -> sys.TaskOperateReq
-	32, // 56: sys.FlowManage.ccGetList:input_type -> sys.CcGetListReq
-	34, // 57: sys.FlowManage.ccMarkRead:input_type -> sys.CcMarkReadReq
-	36, // 58: sys.FlowManage.instanceGetMyList:input_type -> sys.InstanceGetListReq
-	38, // 59: sys.FlowManage.instanceRevoke:input_type -> sys.InstanceRevokeReq
-	40, // 60: sys.FlowManage.instanceGetRecord:input_type -> sys.InstanceGetRecordReq
-	36, // 61: sys.FlowManage.instanceGetMonitorList:input_type -> sys.InstanceGetListReq
-	39, // 62: sys.FlowManage.instanceTerminate:input_type -> sys.InstanceOperateReq
-	39, // 63: sys.FlowManage.instanceResume:input_type -> sys.InstanceOperateReq
-	39, // 64: sys.FlowManage.instanceDestroy:input_type -> sys.InstanceOperateReq
-	14, // 65: sys.FlowManage.processGetLaunchList:output_type -> sys.ProcessGetLaunchListResp
-	16, // 66: sys.FlowManage.processLaunch:output_type -> sys.ProcessLaunchResp
-	0,  // 67: sys.FlowManage.processDefCreate:output_type -> sys.FlowWithID
-	1,  // 68: sys.FlowManage.processDefUpdate:output_type -> sys.FlowEmpty
-	1,  // 69: sys.FlowManage.processDefDelete:output_type -> sys.FlowEmpty
-	9,  // 70: sys.FlowManage.processDefGetOne:output_type -> sys.ProcessDefInfo
-	12, // 71: sys.FlowManage.processDefGetList:output_type -> sys.ProcessDefGetListResp
-	1,  // 72: sys.FlowManage.processDefDeploy:output_type -> sys.FlowEmpty
-	1,  // 73: sys.FlowManage.processDefUnpublish:output_type -> sys.FlowEmpty
-	0,  // 74: sys.FlowManage.processCategoryCreate:output_type -> sys.FlowWithID
-	1,  // 75: sys.FlowManage.processCategoryUpdate:output_type -> sys.FlowEmpty
-	1,  // 76: sys.FlowManage.processCategoryDelete:output_type -> sys.FlowEmpty
-	4,  // 77: sys.FlowManage.processCategoryGetList:output_type -> sys.ProcessCategoryGetListResp
-	0,  // 78: sys.FlowManage.formTemplateCreate:output_type -> sys.FlowWithID
-	1,  // 79: sys.FlowManage.formTemplateUpdate:output_type -> sys.FlowEmpty
-	1,  // 80: sys.FlowManage.formTemplateDelete:output_type -> sys.FlowEmpty
-	5,  // 81: sys.FlowManage.formTemplateGetOne:output_type -> sys.FormTemplateInfo
-	8,  // 82: sys.FlowManage.formTemplateGetList:output_type -> sys.FormTemplateGetListResp
-	19, // 83: sys.FlowManage.taskGetPendingList:output_type -> sys.TaskGetPendingListResp
-	21, // 84: sys.FlowManage.taskGetApprovedList:output_type -> sys.TaskGetApprovedListResp
-	23, // 85: sys.FlowManage.taskGetClaimList:output_type -> sys.TaskGetClaimListResp
-	1,  // 86: sys.FlowManage.taskClaim:output_type -> sys.FlowEmpty
-	26, // 87: sys.FlowManage.taskGetDetail:output_type -> sys.TaskDetail
-	1,  // 88: sys.FlowManage.taskConsent:output_type -> sys.FlowEmpty
-	1,  // 89: sys.FlowManage.taskReject:output_type -> sys.FlowEmpty
-	1,  // 90: sys.FlowManage.taskTransfer:output_type -> sys.FlowEmpty
-	1,  // 91: sys.FlowManage.taskAddSign:output_type -> sys.FlowEmpty
-	1,  // 92: sys.FlowManage.taskRemoveSign:output_type -> sys.FlowEmpty
-	1,  // 93: sys.FlowManage.taskReclaim:output_type -> sys.FlowEmpty
-	1,  // 94: sys.FlowManage.taskUrge:output_type -> sys.FlowEmpty
-	33, // 95: sys.FlowManage.ccGetList:output_type -> sys.CcGetListResp
-	1,  // 96: sys.FlowManage.ccMarkRead:output_type -> sys.FlowEmpty
-	37, // 97: sys.FlowManage.instanceGetMyList:output_type -> sys.InstanceGetListResp
-	1,  // 98: sys.FlowManage.instanceRevoke:output_type -> sys.FlowEmpty
-	41, // 99: sys.FlowManage.instanceGetRecord:output_type -> sys.InstanceGetRecordResp
-	37, // 100: sys.FlowManage.instanceGetMonitorList:output_type -> sys.InstanceGetListResp
-	1,  // 101: sys.FlowManage.instanceTerminate:output_type -> sys.FlowEmpty
-	1,  // 102: sys.FlowManage.instanceResume:output_type -> sys.FlowEmpty
-	1,  // 103: sys.FlowManage.instanceDestroy:output_type -> sys.FlowEmpty
-	65, // [65:104] is the sub-list for method output_type
-	26, // [26:65] is the sub-list for method input_type
+	16, // 28: sys.FlowManage.processLaunchInternal:input_type -> sys.ProcessLaunchInternalReq
+	9,  // 29: sys.FlowManage.processDefCreate:input_type -> sys.ProcessDefInfo
+	9,  // 30: sys.FlowManage.processDefUpdate:input_type -> sys.ProcessDefInfo
+	0,  // 31: sys.FlowManage.processDefDelete:input_type -> sys.FlowWithID
+	10, // 32: sys.FlowManage.processDefGetOne:input_type -> sys.ProcessDefGetOneReq
+	11, // 33: sys.FlowManage.processDefGetList:input_type -> sys.ProcessDefGetListReq
+	0,  // 34: sys.FlowManage.processDefDeploy:input_type -> sys.FlowWithID
+	0,  // 35: sys.FlowManage.processDefUnpublish:input_type -> sys.FlowWithID
+	10, // 36: sys.FlowManage.processDefCopyToDraft:input_type -> sys.ProcessDefGetOneReq
+	2,  // 37: sys.FlowManage.processCategoryCreate:input_type -> sys.ProcessCategoryInfo
+	2,  // 38: sys.FlowManage.processCategoryUpdate:input_type -> sys.ProcessCategoryInfo
+	0,  // 39: sys.FlowManage.processCategoryDelete:input_type -> sys.FlowWithID
+	3,  // 40: sys.FlowManage.processCategoryGetList:input_type -> sys.ProcessCategoryGetListReq
+	5,  // 41: sys.FlowManage.formTemplateCreate:input_type -> sys.FormTemplateInfo
+	5,  // 42: sys.FlowManage.formTemplateUpdate:input_type -> sys.FormTemplateInfo
+	0,  // 43: sys.FlowManage.formTemplateDelete:input_type -> sys.FlowWithID
+	6,  // 44: sys.FlowManage.formTemplateGetOne:input_type -> sys.FormTemplateGetOneReq
+	7,  // 45: sys.FlowManage.formTemplateGetList:input_type -> sys.FormTemplateGetListReq
+	19, // 46: sys.FlowManage.taskGetPendingList:input_type -> sys.TaskGetPendingListReq
+	21, // 47: sys.FlowManage.taskGetApprovedList:input_type -> sys.TaskGetApprovedListReq
+	23, // 48: sys.FlowManage.taskGetClaimList:input_type -> sys.TaskGetClaimListReq
+	25, // 49: sys.FlowManage.taskClaim:input_type -> sys.TaskOperateReq
+	26, // 50: sys.FlowManage.taskGetDetail:input_type -> sys.TaskGetDetailReq
+	28, // 51: sys.FlowManage.taskConsent:input_type -> sys.TaskConsentReq
+	29, // 52: sys.FlowManage.taskReject:input_type -> sys.TaskRejectReq
+	30, // 53: sys.FlowManage.taskTransfer:input_type -> sys.TaskTransferReq
+	31, // 54: sys.FlowManage.taskAddSign:input_type -> sys.TaskSignReq
+	31, // 55: sys.FlowManage.taskRemoveSign:input_type -> sys.TaskSignReq
+	25, // 56: sys.FlowManage.taskReclaim:input_type -> sys.TaskOperateReq
+	25, // 57: sys.FlowManage.taskUrge:input_type -> sys.TaskOperateReq
+	33, // 58: sys.FlowManage.ccGetList:input_type -> sys.CcGetListReq
+	35, // 59: sys.FlowManage.ccMarkRead:input_type -> sys.CcMarkReadReq
+	37, // 60: sys.FlowManage.instanceGetMyList:input_type -> sys.InstanceGetListReq
+	39, // 61: sys.FlowManage.instanceRevoke:input_type -> sys.InstanceRevokeReq
+	41, // 62: sys.FlowManage.instanceGetRecord:input_type -> sys.InstanceGetRecordReq
+	37, // 63: sys.FlowManage.instanceGetMonitorList:input_type -> sys.InstanceGetListReq
+	40, // 64: sys.FlowManage.instanceTerminate:input_type -> sys.InstanceOperateReq
+	40, // 65: sys.FlowManage.instanceResume:input_type -> sys.InstanceOperateReq
+	40, // 66: sys.FlowManage.instanceDestroy:input_type -> sys.InstanceOperateReq
+	14, // 67: sys.FlowManage.processGetLaunchList:output_type -> sys.ProcessGetLaunchListResp
+	17, // 68: sys.FlowManage.processLaunch:output_type -> sys.ProcessLaunchResp
+	17, // 69: sys.FlowManage.processLaunchInternal:output_type -> sys.ProcessLaunchResp
+	0,  // 70: sys.FlowManage.processDefCreate:output_type -> sys.FlowWithID
+	1,  // 71: sys.FlowManage.processDefUpdate:output_type -> sys.FlowEmpty
+	1,  // 72: sys.FlowManage.processDefDelete:output_type -> sys.FlowEmpty
+	9,  // 73: sys.FlowManage.processDefGetOne:output_type -> sys.ProcessDefInfo
+	12, // 74: sys.FlowManage.processDefGetList:output_type -> sys.ProcessDefGetListResp
+	1,  // 75: sys.FlowManage.processDefDeploy:output_type -> sys.FlowEmpty
+	1,  // 76: sys.FlowManage.processDefUnpublish:output_type -> sys.FlowEmpty
+	0,  // 77: sys.FlowManage.processDefCopyToDraft:output_type -> sys.FlowWithID
+	0,  // 78: sys.FlowManage.processCategoryCreate:output_type -> sys.FlowWithID
+	1,  // 79: sys.FlowManage.processCategoryUpdate:output_type -> sys.FlowEmpty
+	1,  // 80: sys.FlowManage.processCategoryDelete:output_type -> sys.FlowEmpty
+	4,  // 81: sys.FlowManage.processCategoryGetList:output_type -> sys.ProcessCategoryGetListResp
+	0,  // 82: sys.FlowManage.formTemplateCreate:output_type -> sys.FlowWithID
+	1,  // 83: sys.FlowManage.formTemplateUpdate:output_type -> sys.FlowEmpty
+	1,  // 84: sys.FlowManage.formTemplateDelete:output_type -> sys.FlowEmpty
+	5,  // 85: sys.FlowManage.formTemplateGetOne:output_type -> sys.FormTemplateInfo
+	8,  // 86: sys.FlowManage.formTemplateGetList:output_type -> sys.FormTemplateGetListResp
+	20, // 87: sys.FlowManage.taskGetPendingList:output_type -> sys.TaskGetPendingListResp
+	22, // 88: sys.FlowManage.taskGetApprovedList:output_type -> sys.TaskGetApprovedListResp
+	24, // 89: sys.FlowManage.taskGetClaimList:output_type -> sys.TaskGetClaimListResp
+	1,  // 90: sys.FlowManage.taskClaim:output_type -> sys.FlowEmpty
+	27, // 91: sys.FlowManage.taskGetDetail:output_type -> sys.TaskDetail
+	1,  // 92: sys.FlowManage.taskConsent:output_type -> sys.FlowEmpty
+	1,  // 93: sys.FlowManage.taskReject:output_type -> sys.FlowEmpty
+	1,  // 94: sys.FlowManage.taskTransfer:output_type -> sys.FlowEmpty
+	1,  // 95: sys.FlowManage.taskAddSign:output_type -> sys.FlowEmpty
+	1,  // 96: sys.FlowManage.taskRemoveSign:output_type -> sys.FlowEmpty
+	1,  // 97: sys.FlowManage.taskReclaim:output_type -> sys.FlowEmpty
+	1,  // 98: sys.FlowManage.taskUrge:output_type -> sys.FlowEmpty
+	34, // 99: sys.FlowManage.ccGetList:output_type -> sys.CcGetListResp
+	1,  // 100: sys.FlowManage.ccMarkRead:output_type -> sys.FlowEmpty
+	38, // 101: sys.FlowManage.instanceGetMyList:output_type -> sys.InstanceGetListResp
+	1,  // 102: sys.FlowManage.instanceRevoke:output_type -> sys.FlowEmpty
+	42, // 103: sys.FlowManage.instanceGetRecord:output_type -> sys.InstanceGetRecordResp
+	38, // 104: sys.FlowManage.instanceGetMonitorList:output_type -> sys.InstanceGetListResp
+	1,  // 105: sys.FlowManage.instanceTerminate:output_type -> sys.FlowEmpty
+	1,  // 106: sys.FlowManage.instanceResume:output_type -> sys.FlowEmpty
+	1,  // 107: sys.FlowManage.instanceDestroy:output_type -> sys.FlowEmpty
+	67, // [67:108] is the sub-list for method output_type
+	26, // [26:67] is the sub-list for method input_type
 	26, // [26:26] is the sub-list for extension type_name
 	26, // [26:26] is the sub-list for extension extendee
 	0,  // [0:26] is the sub-list for field type_name
@@ -3384,7 +3583,7 @@ func file_flowmanage_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_flowmanage_proto_rawDesc), len(file_flowmanage_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   44,
+			NumMessages:   45,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

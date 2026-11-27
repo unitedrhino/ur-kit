@@ -1,0 +1,96 @@
+syntax = "v1"
+
+// 设备接入表单合同：编码预分配与设备、通道原子建档，兼容原有设备 CRUD 接口。
+import "info.api"
+import "channel.api"
+
+type AvAccessPrepareReq {
+    ConfigVersion string `json:"configVersion,optional"` // 新前端确认的运行配置版本，旧请求仍做服务端检查
+    DeviceType string `json:"deviceType"` // ipc/nvr/dvr/encoder/decoder/alarm/other
+    DeviceID string `json:"deviceID,optional"` // 管理员指定的国标设备编码
+    ChannelCount int64 `json:"channelCount,optional"` // 预生成数量，0 表示不预生成，最大 256
+    ChannelType string `json:"channelType,optional"` // 131 或 132，默认 132
+}
+
+type AvAccessPrepareResp {
+    ConfigVersion string `json:"configVersion,optional"` // 编号预留时的生效版本
+    DeviceID string `json:"deviceID"` // 服务端已保留的 20 位编码
+    ChannelCodes []string `json:"channelCodes"` // 所属设备的预生成编码，不计入实际通道
+    ServerID string `json:"serverID"` // 平台 SIP ID
+    ServerAddress string `json:"serverAddress"` // SIP 服务地址
+    ServerPort int64 `json:"serverPort"` // SIP 服务端口
+    Realm string `json:"realm"` // 平台 SIP 域
+}
+
+type AvAccessCreateReq {
+    ConfigVersion string `json:"configVersion,optional"` // 提交时必须仍为同一生效版本
+    TargetDeviceID string `json:"targetDeviceID,optional"` // 为已有 ONVIF 业务设备追加国标接入
+    DeviceName string `json:"deviceName"` // 设备名称
+    Transport string `json:"transport"` // GB28181/RTSP/RTMP，ONVIF 使用专用导入接口
+    DeviceType string `json:"deviceType,optional"` // 国标设备类型
+    GroupID string `json:"groupID,optional"` // 所属分组，空表示未分组
+    DeviceID string `json:"deviceID,optional"` // 已分配的国标编码
+    ChannelCodes []string `json:"channelCodes,optional"` // 本次确认保留的预生成编码
+    Password string `json:"password,optional"` // SIP/RTSP 访问密码
+    Username string `json:"username,optional"` // RTSP 访问账号
+    Realm string `json:"realm,optional"` // SIP 域
+    StreamMode int64 `json:"streamMode,optional,string"` // 国标媒体传输 0/1/2
+    SIPTransport string `json:"sipTransport,optional"` // 设备端 SIP 信令 UDP/TCP
+    App string `json:"app,optional"` // RTMP 应用
+    Stream string `json:"stream,optional"` // RTMP 流标识
+    Config AvDeviceChannelConfig `json:"config,optional"` // RTSP/RTMP 通道配置
+}
+
+type AvAccessCreateResp {
+    Device AvDeviceInfo `json:"device"` // 建档结果，保持真实离线状态
+    Channels []AvDeviceChannel `json:"channels"` // 实际创建的流通道
+    ChannelCodes []string `json:"channelCodes"` // 国标预生成编码
+}
+
+type AvAccessPasswordGenerateResp {
+    Password string `json:"password"` // 本次随机生成的设备 SIP 注册密码，仅在确认建档时保存
+}
+
+// 同一设备多协议关联操作，所有标识均由当前企业的数据权限校验。
+type AvAccessLinkReq {
+    DeviceID string `json:"deviceID"` // 原 ONVIF 主设备
+    AccessDeviceID string `json:"accessDeviceID"` // 已有国标接入
+    Unlink bool `json:"unlink,optional"` // 解除关系，保留两边档案及历史录像
+}
+
+type AvAccessChannelMapReq {
+    DeviceID string `json:"deviceID"` // 业务主设备
+    SourceChannelID string `json:"sourceChannelID"` // 国标来源通道
+    ChannelID string `json:"channelID,optional"` // 业务通道；与来源相同为新增通道，空为取消映射
+}
+
+type AvAccessPreferenceReq {
+    ChannelID string `json:"channelID"` // 业务通道
+    SourceChannelID string `json:"sourceChannelID,optional"` // 已验证来源，空恢复原通道
+}
+
+@server(middleware: CheckTokenWare)
+service av-api {
+    @doc(summary: "更新设备接入关联" description: "业务说明：显式关联或解除同一企业 ONVIF 与国标设备的归属，不删除档案及历史录像，活跃来源需先停止。" authType: "admin" resource: "av" action: "update" group: "things/av" recordLogMode: "1")
+    @handler AvAccessLinkUpdate
+    post /api/v1/av/device/access/link/update (AvAccessLinkReq) returns (EmptyResp)
+
+    @doc(summary: "关联视频通道" description: "业务说明：将国标目录通道映射到同设备已有视频通道，或显式接纳为新通道；冲突时保留原映射。" authType: "admin" resource: "av" action: "update" group: "things/av" recordLogMode: "1")
+    @handler AvAccessChannelMapUpdate
+    post /api/v1/av/device/access/channel/update (AvAccessChannelMapReq) returns (EmptyResp)
+
+    @doc(summary: "设置首选预览接入" description: "业务说明：仅允许已成功出流验证的来源设为后续预览首选，不更改录像计划或中断已有窗口。" authType: "admin" resource: "av" action: "update" group: "things/av" recordLogMode: "1")
+    @handler AvAccessPreferenceUpdate
+    post /api/v1/av/device/access/preference/update (AvAccessPreferenceReq) returns (EmptyResp)
+    @doc(summary: "生成设备 SIP 注册密码" description: "业务说明：生成单台设备的随机 SIP 注册密码供添加表单使用，允许自定义；不保存密码、不修改已有设备，响应不记录操作日志。" authType: "admin" resource: "av" action: "create" group: "things/av" recordLogMode: "3")
+    @handler AvAccessPasswordGenerate
+    post /api/v1/av/device/access/password/generate (EmptyReq) returns (AvAccessPasswordGenerateResp)
+
+    @doc(summary: "预分配国标接入编码" description: "业务说明：保留设备与视频通道国标编码并返回非敏感 SIP 参数，预生成编码不代表设备已接入。" authType: "admin" resource: "av" action: "create" group: "things/av" recordLogMode: "1")
+    @handler AvAccessPrepare
+    post /api/v1/av/device/access/prepare (AvAccessPrepareReq) returns (AvAccessPrepareResp)
+
+    @doc(summary: "创建设备与接入通道" description: "业务说明：原子创建国标设备档案或 RTSP、RTMP 设备及通道，保存后等待真实注册或媒体接收。" authType: "admin" resource: "av" action: "create" group: "things/av" recordLogMode: "1")
+    @handler AvAccessCreate
+    post /api/v1/av/device/access/create (AvAccessCreateReq) returns (AvAccessCreateResp)
+}

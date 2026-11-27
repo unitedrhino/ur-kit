@@ -4,7 +4,7 @@ syntax = "v1"
 
 info(
     title: "对讲"
-    desc: "GB28181 对讲：启动/停止，返回音频流播放地址"
+    desc: "设备音频对讲：能力检测、WebRTC 麦克风协商与会话启停"
     author: "unitedrhino"
     version: "v1"
 )
@@ -14,20 +14,52 @@ import "../common.api"
 // AvTalkStartReq 对讲启动请求
 type AvTalkStartReq {
     ChannelID string `json:"channelID"` // 通道 ID
+    OfferSDP string `json:"offerSDP,optional"` // 浏览器音频 SDP；未传时保留旧国标启停合同
+}
+
+// AvTalkStartResp 保留旧播放响应字段，新增浏览器对讲会话和音频协商应答。
+type AvTalkStartResp {
+    AvPlayStreamInfo
+    SessionID string `json:"sessionID,optional,omitempty"` // 本次对讲会话，停止时精确匹配
+    AnswerSDP string `json:"answerSDP,optional,omitempty"` // WebRTC 音频应答，不包含设备账号密码
+}
+
+// AvTalkCapabilityReq 只查询当前已鉴权企业下的目标通道能力。
+type AvTalkCapabilityReq { ChannelID string `json:"channelID"` }
+
+// AvTalkCapabilityResp 区分不支持与检测失败；失败通过标准错误返回，不伪装成无能力。
+type AvTalkCapabilityResp {
+    Supported bool `json:"supported"`
+    Reason string `json:"reason,optional"` // 稳定原因编码，供页面翻译
+    Codec string `json:"codec,optional"` // 已协商的音频编码
+}
+
+// AvTalkKeepaliveReq 续期浏览器当前对讲会话，避免复用旧通道停止新会话。
+type AvTalkKeepaliveReq {
+    ChannelID string `json:"channelID"`
+    SessionID string `json:"sessionID"`
 }
 
 // AvTalkStopReq 对讲停止请求
 type AvTalkStopReq {
     ChannelID string `json:"channelID"` // 通道 ID
+    SessionID string `json:"sessionID,optional"` // 浏览器会话标识；为空时沿用旧国标会话清理
 }
 
 @server(
     middleware: CheckTokenWare // 用户 JWT 鉴权（安全修复：全部业务接口强制登录）
 )
 service av-api {
+    @doc(summary: "检测对讲能力" description: "业务说明：查询目标通道实际音频回传能力；设备认证和网络失败返回明确错误。" authType: "admin" resource: "av" action: "operate" group: "things/av" recordLogMode: "3")
+    @handler AvTalkCapabilityHandler
+    post /api/v1/av/talk/capability (AvTalkCapabilityReq) returns (AvTalkCapabilityResp)
+
+    @doc(summary: "保持对讲会话" description: "业务说明：仅续期当前用户的精确浏览器对讲会话，不延长视频或其他用户会话。" authType: "admin" resource: "av" action: "operate" group: "things/av" recordLogMode: "3")
+    @handler AvTalkKeepaliveHandler
+    post /api/v1/av/talk/keepalive (AvTalkKeepaliveReq) returns (EmptyResp)
     @doc(
         summary: "启动对讲"
-        description: "业务说明：ZLM 开启音频发流端口，SIP 邀请设备建立 s=Talk 会话，返回音频流播放地址。"
+        description: "业务说明：有音频 SDP 时建立浏览器麦克风到设备的独立回传会话；未传 SDP 时兼容旧国标接口。"
         authType: "admin"
         resource: "av"
         action: "operate"
@@ -35,7 +67,7 @@ service av-api {
         recordLogMode: "1"
     )
     @handler AvTalkStartHandler
-    post /api/v1/av/talk/start (AvTalkStartReq) returns (AvPlayStreamInfo)
+    post /api/v1/av/talk/start (AvTalkStartReq) returns (AvTalkStartResp)
 
     @doc(
         summary: "停止对讲"

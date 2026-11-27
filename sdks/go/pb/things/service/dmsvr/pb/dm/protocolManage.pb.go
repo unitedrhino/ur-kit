@@ -164,26 +164,27 @@ func (x *ProtocolManageWithIDCode) GetCode() string {
 
 // ProtocolInfo 协议信息
 type ProtocolInfo struct {
-	state               protoimpl.MessageState `protogen:"open.v1"`
-	Id                  int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
-	Name                string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Code                string                 `protobuf:"bytes,3,opt,name=code,proto3" json:"code,omitempty"`                   //  iThings,iThings-thingsboard,wumei,aliyun,huaweiyun,tuya
-	Type                string                 `protobuf:"bytes,4,opt,name=type,proto3" json:"type,omitempty"`                   //协议类型: 普通设备(默认):normal  音视频:media
-	TransProtocol       string                 `protobuf:"bytes,5,opt,name=transProtocol,proto3" json:"transProtocol,omitempty"` // 传输协议: mqtt,tcp,udp
-	Desc                string                 `protobuf:"bytes,6,opt,name=desc,proto3" json:"desc,omitempty"`
-	Endpoints           []string               `protobuf:"bytes,7,rep,name=endpoints,proto3" json:"endpoints,omitempty"`
-	EtcdKey             string                 `protobuf:"bytes,8,opt,name=etcdKey,proto3" json:"etcdKey,omitempty"`
-	IsEnableSyncProduct int64                  `protobuf:"varint,13,opt,name=isEnableSyncProduct,proto3" json:"isEnableSyncProduct,omitempty"`                                                  //是否支持主动同步产品信息
-	IsEnableSyncDevice  int64                  `protobuf:"varint,14,opt,name=isEnableSyncDevice,proto3" json:"isEnableSyncDevice,omitempty"`                                                    //是否支持主动同步设备信息
-	ConfigFields        []*ProtocolConfigField `protobuf:"bytes,9,rep,name=configFields,proto3" json:"configFields,omitempty"`                                                                  //配置字段列表,没有可以不传
-	ProductFields       []*ProtocolConfigField `protobuf:"bytes,11,rep,name=productFields,proto3" json:"productFields,omitempty"`                                                               //产品需要的配置字段列表
-	DeviceFields        []*ProtocolConfigField `protobuf:"bytes,12,rep,name=deviceFields,proto3" json:"deviceFields,omitempty"`                                                                 //设备需要的配置字段列表
-	Image               string                 `protobuf:"bytes,15,opt,name=image,proto3" json:"image,omitempty"`                                                                               // 镜像地址
-	Version             string                 `protobuf:"bytes,16,opt,name=version,proto3" json:"version,omitempty"`                                                                           // 镜像版本
-	ContainerPort       int64                  `protobuf:"varint,17,opt,name=containerPort,proto3" json:"containerPort,omitempty"`                                                              // 容器端口
-	EnvVars             map[string]string      `protobuf:"bytes,18,rep,name=envVars,proto3" json:"envVars,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"` // 环境变量
-	IsBuiltin           int64                  `protobuf:"varint,19,opt,name=isBuiltin,proto3" json:"isBuiltin,omitempty"`                                                                      // 是否内置 1:是 2:否
-	DeployStatus        string                 `protobuf:"bytes,20,opt,name=deployStatus,proto3" json:"deployStatus,omitempty"`                                                                 // 部署状态: notInstalled/downloaded/running/stopped
+	state               protoimpl.MessageState     `protogen:"open.v1"`
+	Id                  int64                      `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name                string                     `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Code                string                     `protobuf:"bytes,3,opt,name=code,proto3" json:"code,omitempty"`                   //  iThings,iThings-thingsboard,wumei,aliyun,huaweiyun,tuya
+	Type                string                     `protobuf:"bytes,4,opt,name=type,proto3" json:"type,omitempty"`                   //协议类型: 普通设备(默认):normal  音视频:media
+	TransProtocol       string                     `protobuf:"bytes,5,opt,name=transProtocol,proto3" json:"transProtocol,omitempty"` // 传输协议: mqtt,tcp,udp
+	Desc                string                     `protobuf:"bytes,6,opt,name=desc,proto3" json:"desc,omitempty"`
+	Endpoints           []string                   `protobuf:"bytes,7,rep,name=endpoints,proto3" json:"endpoints,omitempty"`
+	EtcdKey             string                     `protobuf:"bytes,8,opt,name=etcdKey,proto3" json:"etcdKey,omitempty"`
+	IsEnableSyncProduct int64                      `protobuf:"varint,13,opt,name=isEnableSyncProduct,proto3" json:"isEnableSyncProduct,omitempty"`                                                  //是否支持主动同步产品信息
+	IsEnableSyncDevice  int64                      `protobuf:"varint,14,opt,name=isEnableSyncDevice,proto3" json:"isEnableSyncDevice,omitempty"`                                                    //是否支持主动同步设备信息
+	ConfigFields        []*ProtocolConfigField     `protobuf:"bytes,9,rep,name=configFields,proto3" json:"configFields,omitempty"`                                                                  //配置字段列表,没有可以不传
+	ProductFields       []*ProtocolConfigField     `protobuf:"bytes,11,rep,name=productFields,proto3" json:"productFields,omitempty"`                                                               //产品需要的配置字段列表
+	DeviceFields        []*ProtocolConfigField     `protobuf:"bytes,12,rep,name=deviceFields,proto3" json:"deviceFields,omitempty"`                                                                 //设备需要的配置字段列表
+	Image               string                     `protobuf:"bytes,15,opt,name=image,proto3" json:"image,omitempty"`                                                                               // 镜像地址
+	Version             string                     `protobuf:"bytes,16,opt,name=version,proto3" json:"version,omitempty"`                                                                           // 镜像版本
+	ContainerPort       int64                      `protobuf:"varint,17,opt,name=containerPort,proto3" json:"containerPort,omitempty"`                                                              // 容器端口
+	EnvVars             map[string]string          `protobuf:"bytes,18,rep,name=envVars,proto3" json:"envVars,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"` // 环境变量
+	IsBuiltin           int64                      `protobuf:"varint,19,opt,name=isBuiltin,proto3" json:"isBuiltin,omitempty"`                                                                      // 是否内置 1:是 2:否
+	DeployStatus        string                     `protobuf:"bytes,20,opt,name=deployStatus,proto3" json:"deployStatus,omitempty"`                                                                 // 部署状态: notInstalled/downloaded/running/stopped
+	ScopeCapabilities   *ProtocolScopeCapabilities `protobuf:"bytes,21,opt,name=scopeCapabilities,proto3" json:"scopeCapabilities,omitempty"`                                                       // 企业、项目配置能力；未声明时保留旧协议行为
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
@@ -351,6 +352,90 @@ func (x *ProtocolInfo) GetDeployStatus() string {
 	return ""
 }
 
+func (x *ProtocolInfo) GetScopeCapabilities() *ProtocolScopeCapabilities {
+	if x != nil {
+		return x.ScopeCapabilities
+	}
+	return nil
+}
+
+// ProtocolScopeCapabilities 描述企业与项目各自支持情况和配置字段。
+type ProtocolScopeCapabilities struct {
+	state                  protoimpl.MessageState `protogen:"open.v1"`
+	EnterpriseSupported    bool                   `protobuf:"varint,1,opt,name=enterpriseSupported,proto3" json:"enterpriseSupported,omitempty"`       // 是否支持企业级配置
+	EnterpriseFields       []*ProtocolConfigField `protobuf:"bytes,2,rep,name=enterpriseFields,proto3" json:"enterpriseFields,omitempty"`              // 企业级配置字段
+	ProjectSupported       bool                   `protobuf:"varint,3,opt,name=projectSupported,proto3" json:"projectSupported,omitempty"`             // 是否支持项目级配置
+	ProjectFields          []*ProtocolConfigField `protobuf:"bytes,4,rep,name=projectFields,proto3" json:"projectFields,omitempty"`                    // 项目级配置字段
+	PlatformConfigDisabled bool                   `protobuf:"varint,5,opt,name=platformConfigDisabled,proto3" json:"platformConfigDisabled,omitempty"` // 是否关闭平台级业务配置入口；未声明时保留旧行为
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *ProtocolScopeCapabilities) Reset() {
+	*x = ProtocolScopeCapabilities{}
+	mi := &file_protocolManage_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProtocolScopeCapabilities) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProtocolScopeCapabilities) ProtoMessage() {}
+
+func (x *ProtocolScopeCapabilities) ProtoReflect() protoreflect.Message {
+	mi := &file_protocolManage_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProtocolScopeCapabilities.ProtoReflect.Descriptor instead.
+func (*ProtocolScopeCapabilities) Descriptor() ([]byte, []int) {
+	return file_protocolManage_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *ProtocolScopeCapabilities) GetEnterpriseSupported() bool {
+	if x != nil {
+		return x.EnterpriseSupported
+	}
+	return false
+}
+
+func (x *ProtocolScopeCapabilities) GetEnterpriseFields() []*ProtocolConfigField {
+	if x != nil {
+		return x.EnterpriseFields
+	}
+	return nil
+}
+
+func (x *ProtocolScopeCapabilities) GetProjectSupported() bool {
+	if x != nil {
+		return x.ProjectSupported
+	}
+	return false
+}
+
+func (x *ProtocolScopeCapabilities) GetProjectFields() []*ProtocolConfigField {
+	if x != nil {
+		return x.ProjectFields
+	}
+	return nil
+}
+
+func (x *ProtocolScopeCapabilities) GetPlatformConfigDisabled() bool {
+	if x != nil {
+		return x.PlatformConfigDisabled
+	}
+	return false
+}
+
 // ProtocolConfigField 协议配置字段（与 domain/protocol.ConfigField 一一对应）
 type ProtocolConfigField struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -372,7 +457,7 @@ type ProtocolConfigField struct {
 
 func (x *ProtocolConfigField) Reset() {
 	*x = ProtocolConfigField{}
-	mi := &file_protocolManage_proto_msgTypes[4]
+	mi := &file_protocolManage_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -384,7 +469,7 @@ func (x *ProtocolConfigField) String() string {
 func (*ProtocolConfigField) ProtoMessage() {}
 
 func (x *ProtocolConfigField) ProtoReflect() protoreflect.Message {
-	mi := &file_protocolManage_proto_msgTypes[4]
+	mi := &file_protocolManage_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -397,7 +482,7 @@ func (x *ProtocolConfigField) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProtocolConfigField.ProtoReflect.Descriptor instead.
 func (*ProtocolConfigField) Descriptor() ([]byte, []int) {
-	return file_protocolManage_proto_rawDescGZIP(), []int{4}
+	return file_protocolManage_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *ProtocolConfigField) GetId() int64 {
@@ -496,7 +581,7 @@ type ProtocolConfigInfo struct {
 
 func (x *ProtocolConfigInfo) Reset() {
 	*x = ProtocolConfigInfo{}
-	mi := &file_protocolManage_proto_msgTypes[5]
+	mi := &file_protocolManage_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -508,7 +593,7 @@ func (x *ProtocolConfigInfo) String() string {
 func (*ProtocolConfigInfo) ProtoMessage() {}
 
 func (x *ProtocolConfigInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_protocolManage_proto_msgTypes[5]
+	mi := &file_protocolManage_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -521,7 +606,7 @@ func (x *ProtocolConfigInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProtocolConfigInfo.ProtoReflect.Descriptor instead.
 func (*ProtocolConfigInfo) Descriptor() ([]byte, []int) {
-	return file_protocolManage_proto_rawDescGZIP(), []int{5}
+	return file_protocolManage_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *ProtocolConfigInfo) GetId() int64 {
@@ -548,20 +633,21 @@ func (x *ProtocolConfigInfo) GetDesc() string {
 // ProtocolConfig 协议配置实例（独立CRUD）
 type ProtocolConfig struct {
 	state         protoimpl.MessageState  `protogen:"open.v1"`
-	Id            int64                   `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`                                                                                  //配置ID
-	ProtocolID    int64                   `protobuf:"varint,2,opt,name=protocolID,proto3" json:"protocolID,omitempty"`                                                                  //关联协议ID
-	ProtocolCode  string                  `protobuf:"bytes,3,opt,name=protocolCode,proto3" json:"protocolCode,omitempty"`                                                               //关联协议code
-	Config        map[string]string       `protobuf:"bytes,4,rep,name=config,proto3" json:"config,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"` //配置键值对
-	Desc          *wrapperspb.StringValue `protobuf:"bytes,5,opt,name=desc,proto3" json:"desc,omitempty"`                                                                               //描述（wrapper，支持清空）
-	CreatedTime   int64                   `protobuf:"varint,6,opt,name=createdTime,proto3" json:"createdTime,omitempty"`                                                                //创建时间
-	UpdatedTime   int64                   `protobuf:"varint,7,opt,name=updatedTime,proto3" json:"updatedTime,omitempty"`                                                                //更新时间
+	Id            int64                   `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`                                                                                         //配置ID
+	ProtocolID    int64                   `protobuf:"varint,2,opt,name=protocolID,proto3" json:"protocolID,omitempty"`                                                                         //关联协议ID
+	ProtocolCode  string                  `protobuf:"bytes,3,opt,name=protocolCode,proto3" json:"protocolCode,omitempty"`                                                                      //关联协议code
+	Config        map[string]string       `protobuf:"bytes,4,rep,name=config,proto3" json:"config,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`        //配置键值对
+	Desc          *wrapperspb.StringValue `protobuf:"bytes,5,opt,name=desc,proto3" json:"desc,omitempty"`                                                                                      //描述（wrapper，支持清空）
+	CreatedTime   int64                   `protobuf:"varint,6,opt,name=createdTime,proto3" json:"createdTime,omitempty"`                                                                       //创建时间
+	UpdatedTime   int64                   `protobuf:"varint,7,opt,name=updatedTime,proto3" json:"updatedTime,omitempty"`                                                                       //更新时间
+	SecretSet     map[string]bool         `protobuf:"bytes,8,rep,name=secretSet,proto3" json:"secretSet,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"` //敏感字段是否已配置，不包含字段值
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ProtocolConfig) Reset() {
 	*x = ProtocolConfig{}
-	mi := &file_protocolManage_proto_msgTypes[6]
+	mi := &file_protocolManage_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -573,7 +659,7 @@ func (x *ProtocolConfig) String() string {
 func (*ProtocolConfig) ProtoMessage() {}
 
 func (x *ProtocolConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_protocolManage_proto_msgTypes[6]
+	mi := &file_protocolManage_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -586,7 +672,7 @@ func (x *ProtocolConfig) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProtocolConfig.ProtoReflect.Descriptor instead.
 func (*ProtocolConfig) Descriptor() ([]byte, []int) {
-	return file_protocolManage_proto_rawDescGZIP(), []int{6}
+	return file_protocolManage_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *ProtocolConfig) GetId() int64 {
@@ -638,6 +724,13 @@ func (x *ProtocolConfig) GetUpdatedTime() int64 {
 	return 0
 }
 
+func (x *ProtocolConfig) GetSecretSet() map[string]bool {
+	if x != nil {
+		return x.SecretSet
+	}
+	return nil
+}
+
 // ProtocolConfigGetListReq 协议配置列表查询请求
 type ProtocolConfigGetListReq struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -650,7 +743,7 @@ type ProtocolConfigGetListReq struct {
 
 func (x *ProtocolConfigGetListReq) Reset() {
 	*x = ProtocolConfigGetListReq{}
-	mi := &file_protocolManage_proto_msgTypes[7]
+	mi := &file_protocolManage_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -662,7 +755,7 @@ func (x *ProtocolConfigGetListReq) String() string {
 func (*ProtocolConfigGetListReq) ProtoMessage() {}
 
 func (x *ProtocolConfigGetListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_protocolManage_proto_msgTypes[7]
+	mi := &file_protocolManage_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -675,7 +768,7 @@ func (x *ProtocolConfigGetListReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProtocolConfigGetListReq.ProtoReflect.Descriptor instead.
 func (*ProtocolConfigGetListReq) Descriptor() ([]byte, []int) {
-	return file_protocolManage_proto_rawDescGZIP(), []int{7}
+	return file_protocolManage_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *ProtocolConfigGetListReq) GetPage() *PageInfo {
@@ -710,7 +803,7 @@ type ProtocolConfigGetListResp struct {
 
 func (x *ProtocolConfigGetListResp) Reset() {
 	*x = ProtocolConfigGetListResp{}
-	mi := &file_protocolManage_proto_msgTypes[8]
+	mi := &file_protocolManage_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -722,7 +815,7 @@ func (x *ProtocolConfigGetListResp) String() string {
 func (*ProtocolConfigGetListResp) ProtoMessage() {}
 
 func (x *ProtocolConfigGetListResp) ProtoReflect() protoreflect.Message {
-	mi := &file_protocolManage_proto_msgTypes[8]
+	mi := &file_protocolManage_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -735,7 +828,7 @@ func (x *ProtocolConfigGetListResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProtocolConfigGetListResp.ProtoReflect.Descriptor instead.
 func (*ProtocolConfigGetListResp) Descriptor() ([]byte, []int) {
-	return file_protocolManage_proto_rawDescGZIP(), []int{8}
+	return file_protocolManage_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *ProtocolConfigGetListResp) GetList() []*ProtocolConfig {
@@ -762,7 +855,7 @@ type ProtocolRuntimeConfigGetReq struct {
 
 func (x *ProtocolRuntimeConfigGetReq) Reset() {
 	*x = ProtocolRuntimeConfigGetReq{}
-	mi := &file_protocolManage_proto_msgTypes[9]
+	mi := &file_protocolManage_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -774,7 +867,7 @@ func (x *ProtocolRuntimeConfigGetReq) String() string {
 func (*ProtocolRuntimeConfigGetReq) ProtoMessage() {}
 
 func (x *ProtocolRuntimeConfigGetReq) ProtoReflect() protoreflect.Message {
-	mi := &file_protocolManage_proto_msgTypes[9]
+	mi := &file_protocolManage_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -787,7 +880,7 @@ func (x *ProtocolRuntimeConfigGetReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProtocolRuntimeConfigGetReq.ProtoReflect.Descriptor instead.
 func (*ProtocolRuntimeConfigGetReq) Descriptor() ([]byte, []int) {
-	return file_protocolManage_proto_rawDescGZIP(), []int{9}
+	return file_protocolManage_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *ProtocolRuntimeConfigGetReq) GetProtocolCode() string {
@@ -808,7 +901,7 @@ type ProtocolRuntimeConfigResp struct {
 
 func (x *ProtocolRuntimeConfigResp) Reset() {
 	*x = ProtocolRuntimeConfigResp{}
-	mi := &file_protocolManage_proto_msgTypes[10]
+	mi := &file_protocolManage_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -820,7 +913,7 @@ func (x *ProtocolRuntimeConfigResp) String() string {
 func (*ProtocolRuntimeConfigResp) ProtoMessage() {}
 
 func (x *ProtocolRuntimeConfigResp) ProtoReflect() protoreflect.Message {
-	mi := &file_protocolManage_proto_msgTypes[10]
+	mi := &file_protocolManage_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -833,7 +926,7 @@ func (x *ProtocolRuntimeConfigResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProtocolRuntimeConfigResp.ProtoReflect.Descriptor instead.
 func (*ProtocolRuntimeConfigResp) Descriptor() ([]byte, []int) {
-	return file_protocolManage_proto_rawDescGZIP(), []int{10}
+	return file_protocolManage_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ProtocolRuntimeConfigResp) GetProtocolCode() string {
@@ -866,7 +959,7 @@ type ProtocolInfoGetListReq struct {
 
 func (x *ProtocolInfoGetListReq) Reset() {
 	*x = ProtocolInfoGetListReq{}
-	mi := &file_protocolManage_proto_msgTypes[11]
+	mi := &file_protocolManage_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -878,7 +971,7 @@ func (x *ProtocolInfoGetListReq) String() string {
 func (*ProtocolInfoGetListReq) ProtoMessage() {}
 
 func (x *ProtocolInfoGetListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_protocolManage_proto_msgTypes[11]
+	mi := &file_protocolManage_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -891,7 +984,7 @@ func (x *ProtocolInfoGetListReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProtocolInfoGetListReq.ProtoReflect.Descriptor instead.
 func (*ProtocolInfoGetListReq) Descriptor() ([]byte, []int) {
-	return file_protocolManage_proto_rawDescGZIP(), []int{11}
+	return file_protocolManage_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ProtocolInfoGetListReq) GetPage() *PageInfo {
@@ -954,7 +1047,7 @@ type ProtocolInfoGetListResp struct {
 
 func (x *ProtocolInfoGetListResp) Reset() {
 	*x = ProtocolInfoGetListResp{}
-	mi := &file_protocolManage_proto_msgTypes[12]
+	mi := &file_protocolManage_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -966,7 +1059,7 @@ func (x *ProtocolInfoGetListResp) String() string {
 func (*ProtocolInfoGetListResp) ProtoMessage() {}
 
 func (x *ProtocolInfoGetListResp) ProtoReflect() protoreflect.Message {
-	mi := &file_protocolManage_proto_msgTypes[12]
+	mi := &file_protocolManage_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -979,7 +1072,7 @@ func (x *ProtocolInfoGetListResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProtocolInfoGetListResp.ProtoReflect.Descriptor instead.
 func (*ProtocolInfoGetListResp) Descriptor() ([]byte, []int) {
-	return file_protocolManage_proto_rawDescGZIP(), []int{12}
+	return file_protocolManage_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *ProtocolInfoGetListResp) GetList() []*ProtocolInfo {
@@ -1015,7 +1108,7 @@ type ProtocolService struct {
 
 func (x *ProtocolService) Reset() {
 	*x = ProtocolService{}
-	mi := &file_protocolManage_proto_msgTypes[13]
+	mi := &file_protocolManage_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1027,7 +1120,7 @@ func (x *ProtocolService) String() string {
 func (*ProtocolService) ProtoMessage() {}
 
 func (x *ProtocolService) ProtoReflect() protoreflect.Message {
-	mi := &file_protocolManage_proto_msgTypes[13]
+	mi := &file_protocolManage_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1040,7 +1133,7 @@ func (x *ProtocolService) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProtocolService.ProtoReflect.Descriptor instead.
 func (*ProtocolService) Descriptor() ([]byte, []int) {
-	return file_protocolManage_proto_rawDescGZIP(), []int{13}
+	return file_protocolManage_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *ProtocolService) GetId() int64 {
@@ -1124,7 +1217,7 @@ type ProtocolServiceGetListReq struct {
 
 func (x *ProtocolServiceGetListReq) Reset() {
 	*x = ProtocolServiceGetListReq{}
-	mi := &file_protocolManage_proto_msgTypes[14]
+	mi := &file_protocolManage_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1136,7 +1229,7 @@ func (x *ProtocolServiceGetListReq) String() string {
 func (*ProtocolServiceGetListReq) ProtoMessage() {}
 
 func (x *ProtocolServiceGetListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_protocolManage_proto_msgTypes[14]
+	mi := &file_protocolManage_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1149,7 +1242,7 @@ func (x *ProtocolServiceGetListReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProtocolServiceGetListReq.ProtoReflect.Descriptor instead.
 func (*ProtocolServiceGetListReq) Descriptor() ([]byte, []int) {
-	return file_protocolManage_proto_rawDescGZIP(), []int{14}
+	return file_protocolManage_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *ProtocolServiceGetListReq) GetPage() *PageInfo {
@@ -1177,7 +1270,7 @@ type ProtocolServiceGetListResp struct {
 
 func (x *ProtocolServiceGetListResp) Reset() {
 	*x = ProtocolServiceGetListResp{}
-	mi := &file_protocolManage_proto_msgTypes[15]
+	mi := &file_protocolManage_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1189,7 +1282,7 @@ func (x *ProtocolServiceGetListResp) String() string {
 func (*ProtocolServiceGetListResp) ProtoMessage() {}
 
 func (x *ProtocolServiceGetListResp) ProtoReflect() protoreflect.Message {
-	mi := &file_protocolManage_proto_msgTypes[15]
+	mi := &file_protocolManage_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1202,7 +1295,7 @@ func (x *ProtocolServiceGetListResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProtocolServiceGetListResp.ProtoReflect.Descriptor instead.
 func (*ProtocolServiceGetListResp) Descriptor() ([]byte, []int) {
-	return file_protocolManage_proto_rawDescGZIP(), []int{15}
+	return file_protocolManage_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *ProtocolServiceGetListResp) GetList() []*ProtocolService {
@@ -1239,7 +1332,7 @@ type ProtocolScript struct {
 
 func (x *ProtocolScript) Reset() {
 	*x = ProtocolScript{}
-	mi := &file_protocolManage_proto_msgTypes[16]
+	mi := &file_protocolManage_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1251,7 +1344,7 @@ func (x *ProtocolScript) String() string {
 func (*ProtocolScript) ProtoMessage() {}
 
 func (x *ProtocolScript) ProtoReflect() protoreflect.Message {
-	mi := &file_protocolManage_proto_msgTypes[16]
+	mi := &file_protocolManage_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1264,7 +1357,7 @@ func (x *ProtocolScript) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProtocolScript.ProtoReflect.Descriptor instead.
 func (*ProtocolScript) Descriptor() ([]byte, []int) {
-	return file_protocolManage_proto_rawDescGZIP(), []int{16}
+	return file_protocolManage_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *ProtocolScript) GetTenantCode() string {
@@ -1360,7 +1453,7 @@ type ProtocolScriptGetListReq struct {
 
 func (x *ProtocolScriptGetListReq) Reset() {
 	*x = ProtocolScriptGetListReq{}
-	mi := &file_protocolManage_proto_msgTypes[17]
+	mi := &file_protocolManage_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1372,7 +1465,7 @@ func (x *ProtocolScriptGetListReq) String() string {
 func (*ProtocolScriptGetListReq) ProtoMessage() {}
 
 func (x *ProtocolScriptGetListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_protocolManage_proto_msgTypes[17]
+	mi := &file_protocolManage_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1385,7 +1478,7 @@ func (x *ProtocolScriptGetListReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProtocolScriptGetListReq.ProtoReflect.Descriptor instead.
 func (*ProtocolScriptGetListReq) Descriptor() ([]byte, []int) {
-	return file_protocolManage_proto_rawDescGZIP(), []int{17}
+	return file_protocolManage_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *ProtocolScriptGetListReq) GetPage() *PageInfo {
@@ -1448,7 +1541,7 @@ type ProtocolScriptGetListResp struct {
 
 func (x *ProtocolScriptGetListResp) Reset() {
 	*x = ProtocolScriptGetListResp{}
-	mi := &file_protocolManage_proto_msgTypes[18]
+	mi := &file_protocolManage_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1460,7 +1553,7 @@ func (x *ProtocolScriptGetListResp) String() string {
 func (*ProtocolScriptGetListResp) ProtoMessage() {}
 
 func (x *ProtocolScriptGetListResp) ProtoReflect() protoreflect.Message {
-	mi := &file_protocolManage_proto_msgTypes[18]
+	mi := &file_protocolManage_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1473,7 +1566,7 @@ func (x *ProtocolScriptGetListResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProtocolScriptGetListResp.ProtoReflect.Descriptor instead.
 func (*ProtocolScriptGetListResp) Descriptor() ([]byte, []int) {
-	return file_protocolManage_proto_rawDescGZIP(), []int{18}
+	return file_protocolManage_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *ProtocolScriptGetListResp) GetList() []*ProtocolScript {
@@ -1504,7 +1597,7 @@ type ProtocolScriptDebugReq struct {
 
 func (x *ProtocolScriptDebugReq) Reset() {
 	*x = ProtocolScriptDebugReq{}
-	mi := &file_protocolManage_proto_msgTypes[19]
+	mi := &file_protocolManage_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1516,7 +1609,7 @@ func (x *ProtocolScriptDebugReq) String() string {
 func (*ProtocolScriptDebugReq) ProtoMessage() {}
 
 func (x *ProtocolScriptDebugReq) ProtoReflect() protoreflect.Message {
-	mi := &file_protocolManage_proto_msgTypes[19]
+	mi := &file_protocolManage_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1529,7 +1622,7 @@ func (x *ProtocolScriptDebugReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProtocolScriptDebugReq.ProtoReflect.Descriptor instead.
 func (*ProtocolScriptDebugReq) Descriptor() ([]byte, []int) {
-	return file_protocolManage_proto_rawDescGZIP(), []int{19}
+	return file_protocolManage_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *ProtocolScriptDebugReq) GetTriggerDir() int64 {
@@ -1578,7 +1671,7 @@ type ProtocolScriptDebugResp struct {
 
 func (x *ProtocolScriptDebugResp) Reset() {
 	*x = ProtocolScriptDebugResp{}
-	mi := &file_protocolManage_proto_msgTypes[20]
+	mi := &file_protocolManage_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1590,7 +1683,7 @@ func (x *ProtocolScriptDebugResp) String() string {
 func (*ProtocolScriptDebugResp) ProtoMessage() {}
 
 func (x *ProtocolScriptDebugResp) ProtoReflect() protoreflect.Message {
-	mi := &file_protocolManage_proto_msgTypes[20]
+	mi := &file_protocolManage_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1603,7 +1696,7 @@ func (x *ProtocolScriptDebugResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProtocolScriptDebugResp.ProtoReflect.Descriptor instead.
 func (*ProtocolScriptDebugResp) Descriptor() ([]byte, []int) {
-	return file_protocolManage_proto_rawDescGZIP(), []int{20}
+	return file_protocolManage_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *ProtocolScriptDebugResp) GetOut() *PublishMsg {
@@ -1641,7 +1734,7 @@ type ProtocolScriptDevice struct {
 
 func (x *ProtocolScriptDevice) Reset() {
 	*x = ProtocolScriptDevice{}
-	mi := &file_protocolManage_proto_msgTypes[21]
+	mi := &file_protocolManage_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1653,7 +1746,7 @@ func (x *ProtocolScriptDevice) String() string {
 func (*ProtocolScriptDevice) ProtoMessage() {}
 
 func (x *ProtocolScriptDevice) ProtoReflect() protoreflect.Message {
-	mi := &file_protocolManage_proto_msgTypes[21]
+	mi := &file_protocolManage_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1666,7 +1759,7 @@ func (x *ProtocolScriptDevice) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProtocolScriptDevice.ProtoReflect.Descriptor instead.
 func (*ProtocolScriptDevice) Descriptor() ([]byte, []int) {
-	return file_protocolManage_proto_rawDescGZIP(), []int{21}
+	return file_protocolManage_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *ProtocolScriptDevice) GetTenantCode() string {
@@ -1770,7 +1863,7 @@ type ProtocolScriptDeviceGetListReq struct {
 
 func (x *ProtocolScriptDeviceGetListReq) Reset() {
 	*x = ProtocolScriptDeviceGetListReq{}
-	mi := &file_protocolManage_proto_msgTypes[22]
+	mi := &file_protocolManage_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1782,7 +1875,7 @@ func (x *ProtocolScriptDeviceGetListReq) String() string {
 func (*ProtocolScriptDeviceGetListReq) ProtoMessage() {}
 
 func (x *ProtocolScriptDeviceGetListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_protocolManage_proto_msgTypes[22]
+	mi := &file_protocolManage_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1795,7 +1888,7 @@ func (x *ProtocolScriptDeviceGetListReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProtocolScriptDeviceGetListReq.ProtoReflect.Descriptor instead.
 func (*ProtocolScriptDeviceGetListReq) Descriptor() ([]byte, []int) {
-	return file_protocolManage_proto_rawDescGZIP(), []int{22}
+	return file_protocolManage_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *ProtocolScriptDeviceGetListReq) GetPage() *PageInfo {
@@ -1865,7 +1958,7 @@ type ProtocolScriptDeviceGetListResp struct {
 
 func (x *ProtocolScriptDeviceGetListResp) Reset() {
 	*x = ProtocolScriptDeviceGetListResp{}
-	mi := &file_protocolManage_proto_msgTypes[23]
+	mi := &file_protocolManage_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1877,7 +1970,7 @@ func (x *ProtocolScriptDeviceGetListResp) String() string {
 func (*ProtocolScriptDeviceGetListResp) ProtoMessage() {}
 
 func (x *ProtocolScriptDeviceGetListResp) ProtoReflect() protoreflect.Message {
-	mi := &file_protocolManage_proto_msgTypes[23]
+	mi := &file_protocolManage_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1890,7 +1983,7 @@ func (x *ProtocolScriptDeviceGetListResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProtocolScriptDeviceGetListResp.ProtoReflect.Descriptor instead.
 func (*ProtocolScriptDeviceGetListResp) Descriptor() ([]byte, []int) {
-	return file_protocolManage_proto_rawDescGZIP(), []int{23}
+	return file_protocolManage_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *ProtocolScriptDeviceGetListResp) GetList() []*ProtocolScriptDevice {
@@ -1917,7 +2010,7 @@ type ProtocolScriptImportReq struct {
 
 func (x *ProtocolScriptImportReq) Reset() {
 	*x = ProtocolScriptImportReq{}
-	mi := &file_protocolManage_proto_msgTypes[24]
+	mi := &file_protocolManage_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1929,7 +2022,7 @@ func (x *ProtocolScriptImportReq) String() string {
 func (*ProtocolScriptImportReq) ProtoMessage() {}
 
 func (x *ProtocolScriptImportReq) ProtoReflect() protoreflect.Message {
-	mi := &file_protocolManage_proto_msgTypes[24]
+	mi := &file_protocolManage_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1942,7 +2035,7 @@ func (x *ProtocolScriptImportReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProtocolScriptImportReq.ProtoReflect.Descriptor instead.
 func (*ProtocolScriptImportReq) Descriptor() ([]byte, []int) {
-	return file_protocolManage_proto_rawDescGZIP(), []int{24}
+	return file_protocolManage_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *ProtocolScriptImportReq) GetScriptsFile() string {
@@ -1962,7 +2055,7 @@ type ProtocolScriptExportReq struct {
 
 func (x *ProtocolScriptExportReq) Reset() {
 	*x = ProtocolScriptExportReq{}
-	mi := &file_protocolManage_proto_msgTypes[25]
+	mi := &file_protocolManage_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1974,7 +2067,7 @@ func (x *ProtocolScriptExportReq) String() string {
 func (*ProtocolScriptExportReq) ProtoMessage() {}
 
 func (x *ProtocolScriptExportReq) ProtoReflect() protoreflect.Message {
-	mi := &file_protocolManage_proto_msgTypes[25]
+	mi := &file_protocolManage_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1987,7 +2080,7 @@ func (x *ProtocolScriptExportReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProtocolScriptExportReq.ProtoReflect.Descriptor instead.
 func (*ProtocolScriptExportReq) Descriptor() ([]byte, []int) {
-	return file_protocolManage_proto_rawDescGZIP(), []int{25}
+	return file_protocolManage_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *ProtocolScriptExportReq) GetIds() []int64 {
@@ -2007,7 +2100,7 @@ type ProtocolScriptExportResp struct {
 
 func (x *ProtocolScriptExportResp) Reset() {
 	*x = ProtocolScriptExportResp{}
-	mi := &file_protocolManage_proto_msgTypes[26]
+	mi := &file_protocolManage_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2019,7 +2112,7 @@ func (x *ProtocolScriptExportResp) String() string {
 func (*ProtocolScriptExportResp) ProtoMessage() {}
 
 func (x *ProtocolScriptExportResp) ProtoReflect() protoreflect.Message {
-	mi := &file_protocolManage_proto_msgTypes[26]
+	mi := &file_protocolManage_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2032,7 +2125,7 @@ func (x *ProtocolScriptExportResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProtocolScriptExportResp.ProtoReflect.Descriptor instead.
 func (*ProtocolScriptExportResp) Descriptor() ([]byte, []int) {
-	return file_protocolManage_proto_rawDescGZIP(), []int{26}
+	return file_protocolManage_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *ProtocolScriptExportResp) GetScriptsFile() string {
@@ -2055,7 +2148,7 @@ type ProtocolImportResp struct {
 
 func (x *ProtocolImportResp) Reset() {
 	*x = ProtocolImportResp{}
-	mi := &file_protocolManage_proto_msgTypes[27]
+	mi := &file_protocolManage_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2067,7 +2160,7 @@ func (x *ProtocolImportResp) String() string {
 func (*ProtocolImportResp) ProtoMessage() {}
 
 func (x *ProtocolImportResp) ProtoReflect() protoreflect.Message {
-	mi := &file_protocolManage_proto_msgTypes[27]
+	mi := &file_protocolManage_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2080,7 +2173,7 @@ func (x *ProtocolImportResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProtocolImportResp.ProtoReflect.Descriptor instead.
 func (*ProtocolImportResp) Descriptor() ([]byte, []int) {
-	return file_protocolManage_proto_rawDescGZIP(), []int{27}
+	return file_protocolManage_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *ProtocolImportResp) GetTotal() int64 {
@@ -2121,7 +2214,7 @@ type ProtocolImagePullReq struct {
 
 func (x *ProtocolImagePullReq) Reset() {
 	*x = ProtocolImagePullReq{}
-	mi := &file_protocolManage_proto_msgTypes[28]
+	mi := &file_protocolManage_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2133,7 +2226,7 @@ func (x *ProtocolImagePullReq) String() string {
 func (*ProtocolImagePullReq) ProtoMessage() {}
 
 func (x *ProtocolImagePullReq) ProtoReflect() protoreflect.Message {
-	mi := &file_protocolManage_proto_msgTypes[28]
+	mi := &file_protocolManage_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2146,7 +2239,7 @@ func (x *ProtocolImagePullReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProtocolImagePullReq.ProtoReflect.Descriptor instead.
 func (*ProtocolImagePullReq) Descriptor() ([]byte, []int) {
-	return file_protocolManage_proto_rawDescGZIP(), []int{28}
+	return file_protocolManage_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *ProtocolImagePullReq) GetProtocolID() int64 {
@@ -2166,7 +2259,7 @@ type ProtocolContainerInstallReq struct {
 
 func (x *ProtocolContainerInstallReq) Reset() {
 	*x = ProtocolContainerInstallReq{}
-	mi := &file_protocolManage_proto_msgTypes[29]
+	mi := &file_protocolManage_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2178,7 +2271,7 @@ func (x *ProtocolContainerInstallReq) String() string {
 func (*ProtocolContainerInstallReq) ProtoMessage() {}
 
 func (x *ProtocolContainerInstallReq) ProtoReflect() protoreflect.Message {
-	mi := &file_protocolManage_proto_msgTypes[29]
+	mi := &file_protocolManage_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2191,7 +2284,7 @@ func (x *ProtocolContainerInstallReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProtocolContainerInstallReq.ProtoReflect.Descriptor instead.
 func (*ProtocolContainerInstallReq) Descriptor() ([]byte, []int) {
-	return file_protocolManage_proto_rawDescGZIP(), []int{29}
+	return file_protocolManage_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *ProtocolContainerInstallReq) GetProtocolID() int64 {
@@ -2217,7 +2310,7 @@ type ProtocolContainerOperateReq struct {
 
 func (x *ProtocolContainerOperateReq) Reset() {
 	*x = ProtocolContainerOperateReq{}
-	mi := &file_protocolManage_proto_msgTypes[30]
+	mi := &file_protocolManage_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2229,7 +2322,7 @@ func (x *ProtocolContainerOperateReq) String() string {
 func (*ProtocolContainerOperateReq) ProtoMessage() {}
 
 func (x *ProtocolContainerOperateReq) ProtoReflect() protoreflect.Message {
-	mi := &file_protocolManage_proto_msgTypes[30]
+	mi := &file_protocolManage_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2242,7 +2335,7 @@ func (x *ProtocolContainerOperateReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProtocolContainerOperateReq.ProtoReflect.Descriptor instead.
 func (*ProtocolContainerOperateReq) Descriptor() ([]byte, []int) {
-	return file_protocolManage_proto_rawDescGZIP(), []int{30}
+	return file_protocolManage_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *ProtocolContainerOperateReq) GetProtocolID() int64 {
@@ -2262,7 +2355,7 @@ type ProtocolContainerUninstallReq struct {
 
 func (x *ProtocolContainerUninstallReq) Reset() {
 	*x = ProtocolContainerUninstallReq{}
-	mi := &file_protocolManage_proto_msgTypes[31]
+	mi := &file_protocolManage_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2274,7 +2367,7 @@ func (x *ProtocolContainerUninstallReq) String() string {
 func (*ProtocolContainerUninstallReq) ProtoMessage() {}
 
 func (x *ProtocolContainerUninstallReq) ProtoReflect() protoreflect.Message {
-	mi := &file_protocolManage_proto_msgTypes[31]
+	mi := &file_protocolManage_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2287,7 +2380,7 @@ func (x *ProtocolContainerUninstallReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProtocolContainerUninstallReq.ProtoReflect.Descriptor instead.
 func (*ProtocolContainerUninstallReq) Descriptor() ([]byte, []int) {
-	return file_protocolManage_proto_rawDescGZIP(), []int{31}
+	return file_protocolManage_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *ProtocolContainerUninstallReq) GetProtocolID() int64 {
@@ -2315,7 +2408,7 @@ type ProtocolContainerStatusResp struct {
 
 func (x *ProtocolContainerStatusResp) Reset() {
 	*x = ProtocolContainerStatusResp{}
-	mi := &file_protocolManage_proto_msgTypes[32]
+	mi := &file_protocolManage_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2327,7 +2420,7 @@ func (x *ProtocolContainerStatusResp) String() string {
 func (*ProtocolContainerStatusResp) ProtoMessage() {}
 
 func (x *ProtocolContainerStatusResp) ProtoReflect() protoreflect.Message {
-	mi := &file_protocolManage_proto_msgTypes[32]
+	mi := &file_protocolManage_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2340,7 +2433,7 @@ func (x *ProtocolContainerStatusResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProtocolContainerStatusResp.ProtoReflect.Descriptor instead.
 func (*ProtocolContainerStatusResp) Descriptor() ([]byte, []int) {
-	return file_protocolManage_proto_rawDescGZIP(), []int{32}
+	return file_protocolManage_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *ProtocolContainerStatusResp) GetStatus() string {
@@ -2364,6 +2457,746 @@ func (x *ProtocolContainerStatusResp) GetImage() string {
 	return ""
 }
 
+// ProtocolScopeConfigKey 指定配置层级、项目、协议及可选平台实例，企业由认证身份确定。
+type ProtocolScopeConfigKey struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Scope         string                 `protobuf:"bytes,1,opt,name=scope,proto3" json:"scope,omitempty"`
+	ProjectID     int64                  `protobuf:"varint,2,opt,name=projectID,proto3" json:"projectID,omitempty"`
+	ProtocolCode  string                 `protobuf:"bytes,3,opt,name=protocolCode,proto3" json:"protocolCode,omitempty"`
+	ConfigID      int64                  `protobuf:"varint,4,opt,name=configID,proto3" json:"configID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ProtocolScopeConfigKey) Reset() {
+	*x = ProtocolScopeConfigKey{}
+	mi := &file_protocolManage_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProtocolScopeConfigKey) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProtocolScopeConfigKey) ProtoMessage() {}
+
+func (x *ProtocolScopeConfigKey) ProtoReflect() protoreflect.Message {
+	mi := &file_protocolManage_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProtocolScopeConfigKey.ProtoReflect.Descriptor instead.
+func (*ProtocolScopeConfigKey) Descriptor() ([]byte, []int) {
+	return file_protocolManage_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *ProtocolScopeConfigKey) GetScope() string {
+	if x != nil {
+		return x.Scope
+	}
+	return ""
+}
+
+func (x *ProtocolScopeConfigKey) GetProjectID() int64 {
+	if x != nil {
+		return x.ProjectID
+	}
+	return 0
+}
+
+func (x *ProtocolScopeConfigKey) GetProtocolCode() string {
+	if x != nil {
+		return x.ProtocolCode
+	}
+	return ""
+}
+
+func (x *ProtocolScopeConfigKey) GetConfigID() int64 {
+	if x != nil {
+		return x.ConfigID
+	}
+	return 0
+}
+
+// ProtocolScopeConfigSaveReq 按期望版本保存声明的配置字段。
+type ProtocolScopeConfigSaveReq struct {
+	state            protoimpl.MessageState  `protogen:"open.v1"`
+	Key              *ProtocolScopeConfigKey `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	Values           map[string]string       `protobuf:"bytes,2,rep,name=values,proto3" json:"values,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	ExpectedRevision int64                   `protobuf:"varint,3,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	Name             string                  `protobuf:"bytes,4,opt,name=name,proto3" json:"name,omitempty"` // 配置名称；空表示保留原名称，兼容旧客户端。
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ProtocolScopeConfigSaveReq) Reset() {
+	*x = ProtocolScopeConfigSaveReq{}
+	mi := &file_protocolManage_proto_msgTypes[35]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProtocolScopeConfigSaveReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProtocolScopeConfigSaveReq) ProtoMessage() {}
+
+func (x *ProtocolScopeConfigSaveReq) ProtoReflect() protoreflect.Message {
+	mi := &file_protocolManage_proto_msgTypes[35]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProtocolScopeConfigSaveReq.ProtoReflect.Descriptor instead.
+func (*ProtocolScopeConfigSaveReq) Descriptor() ([]byte, []int) {
+	return file_protocolManage_proto_rawDescGZIP(), []int{35}
+}
+
+func (x *ProtocolScopeConfigSaveReq) GetKey() *ProtocolScopeConfigKey {
+	if x != nil {
+		return x.Key
+	}
+	return nil
+}
+
+func (x *ProtocolScopeConfigSaveReq) GetValues() map[string]string {
+	if x != nil {
+		return x.Values
+	}
+	return nil
+}
+
+func (x *ProtocolScopeConfigSaveReq) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *ProtocolScopeConfigSaveReq) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+// ProtocolScopeCheckGrantReq 指定已保存配置及版本。
+type ProtocolScopeCheckGrantReq struct {
+	state         protoimpl.MessageState  `protogen:"open.v1"`
+	Key           *ProtocolScopeConfigKey `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	Revision      int64                   `protobuf:"varint,2,opt,name=revision,proto3" json:"revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ProtocolScopeCheckGrantReq) Reset() {
+	*x = ProtocolScopeCheckGrantReq{}
+	mi := &file_protocolManage_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProtocolScopeCheckGrantReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProtocolScopeCheckGrantReq) ProtoMessage() {}
+
+func (x *ProtocolScopeCheckGrantReq) ProtoReflect() protoreflect.Message {
+	mi := &file_protocolManage_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProtocolScopeCheckGrantReq.ProtoReflect.Descriptor instead.
+func (*ProtocolScopeCheckGrantReq) Descriptor() ([]byte, []int) {
+	return file_protocolManage_proto_rawDescGZIP(), []int{36}
+}
+
+func (x *ProtocolScopeCheckGrantReq) GetKey() *ProtocolScopeConfigKey {
+	if x != nil {
+		return x.Key
+	}
+	return nil
+}
+
+func (x *ProtocolScopeCheckGrantReq) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+// ProtocolScopeCheckGrantResp 返回仅供可信网关消费的一次性凭证。
+type ProtocolScopeCheckGrantResp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Grant         string                 `protobuf:"bytes,1,opt,name=grant,proto3" json:"grant,omitempty"`
+	TenantCode    string                 `protobuf:"bytes,2,opt,name=tenantCode,proto3" json:"tenantCode,omitempty"`
+	UserID        int64                  `protobuf:"varint,3,opt,name=userID,proto3" json:"userID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ProtocolScopeCheckGrantResp) Reset() {
+	*x = ProtocolScopeCheckGrantResp{}
+	mi := &file_protocolManage_proto_msgTypes[37]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProtocolScopeCheckGrantResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProtocolScopeCheckGrantResp) ProtoMessage() {}
+
+func (x *ProtocolScopeCheckGrantResp) ProtoReflect() protoreflect.Message {
+	mi := &file_protocolManage_proto_msgTypes[37]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProtocolScopeCheckGrantResp.ProtoReflect.Descriptor instead.
+func (*ProtocolScopeCheckGrantResp) Descriptor() ([]byte, []int) {
+	return file_protocolManage_proto_rawDescGZIP(), []int{37}
+}
+
+func (x *ProtocolScopeCheckGrantResp) GetGrant() string {
+	if x != nil {
+		return x.Grant
+	}
+	return ""
+}
+
+func (x *ProtocolScopeCheckGrantResp) GetTenantCode() string {
+	if x != nil {
+		return x.TenantCode
+	}
+	return ""
+}
+
+func (x *ProtocolScopeCheckGrantResp) GetUserID() int64 {
+	if x != nil {
+		return x.UserID
+	}
+	return 0
+}
+
+// ProtocolScopeConfigView 不返回任何密钥值。
+type ProtocolScopeConfigView struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Values        map[string]string      `protobuf:"bytes,1,rep,name=values,proto3" json:"values,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	SecretSet     map[string]bool        `protobuf:"bytes,2,rep,name=secretSet,proto3" json:"secretSet,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
+	Revision      int64                  `protobuf:"varint,3,opt,name=revision,proto3" json:"revision,omitempty"`
+	Exists        bool                   `protobuf:"varint,4,opt,name=exists,proto3" json:"exists,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ProtocolScopeConfigView) Reset() {
+	*x = ProtocolScopeConfigView{}
+	mi := &file_protocolManage_proto_msgTypes[38]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProtocolScopeConfigView) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProtocolScopeConfigView) ProtoMessage() {}
+
+func (x *ProtocolScopeConfigView) ProtoReflect() protoreflect.Message {
+	mi := &file_protocolManage_proto_msgTypes[38]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProtocolScopeConfigView.ProtoReflect.Descriptor instead.
+func (*ProtocolScopeConfigView) Descriptor() ([]byte, []int) {
+	return file_protocolManage_proto_rawDescGZIP(), []int{38}
+}
+
+func (x *ProtocolScopeConfigView) GetValues() map[string]string {
+	if x != nil {
+		return x.Values
+	}
+	return nil
+}
+
+func (x *ProtocolScopeConfigView) GetSecretSet() map[string]bool {
+	if x != nil {
+		return x.SecretSet
+	}
+	return nil
+}
+
+func (x *ProtocolScopeConfigView) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *ProtocolScopeConfigView) GetExists() bool {
+	if x != nil {
+		return x.Exists
+	}
+	return false
+}
+
+// ProtocolScopeInstance 是默认或新增配置的脱敏视图；ID 0 为旧默认实例。
+type ProtocolScopeInstance struct {
+	state         protoimpl.MessageState   `protogen:"open.v1"`
+	ConfigID      int64                    `protobuf:"varint,1,opt,name=configID,proto3" json:"configID,omitempty"`
+	View          *ProtocolScopeConfigView `protobuf:"bytes,2,opt,name=view,proto3" json:"view,omitempty"`
+	Name          string                   `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ProtocolScopeInstance) Reset() {
+	*x = ProtocolScopeInstance{}
+	mi := &file_protocolManage_proto_msgTypes[39]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProtocolScopeInstance) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProtocolScopeInstance) ProtoMessage() {}
+
+func (x *ProtocolScopeInstance) ProtoReflect() protoreflect.Message {
+	mi := &file_protocolManage_proto_msgTypes[39]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProtocolScopeInstance.ProtoReflect.Descriptor instead.
+func (*ProtocolScopeInstance) Descriptor() ([]byte, []int) {
+	return file_protocolManage_proto_rawDescGZIP(), []int{39}
+}
+
+func (x *ProtocolScopeInstance) GetConfigID() int64 {
+	if x != nil {
+		return x.ConfigID
+	}
+	return 0
+}
+
+func (x *ProtocolScopeInstance) GetView() *ProtocolScopeConfigView {
+	if x != nil {
+		return x.View
+	}
+	return nil
+}
+
+func (x *ProtocolScopeInstance) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+// ProtocolScopeInstanceCreateReq 创建具名的新增实例。
+type ProtocolScopeInstanceCreateReq struct {
+	state         protoimpl.MessageState  `protogen:"open.v1"`
+	Key           *ProtocolScopeConfigKey `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	Name          string                  `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Values        map[string]string       `protobuf:"bytes,3,rep,name=values,proto3" json:"values,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ProtocolScopeInstanceCreateReq) Reset() {
+	*x = ProtocolScopeInstanceCreateReq{}
+	mi := &file_protocolManage_proto_msgTypes[40]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProtocolScopeInstanceCreateReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProtocolScopeInstanceCreateReq) ProtoMessage() {}
+
+func (x *ProtocolScopeInstanceCreateReq) ProtoReflect() protoreflect.Message {
+	mi := &file_protocolManage_proto_msgTypes[40]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProtocolScopeInstanceCreateReq.ProtoReflect.Descriptor instead.
+func (*ProtocolScopeInstanceCreateReq) Descriptor() ([]byte, []int) {
+	return file_protocolManage_proto_rawDescGZIP(), []int{40}
+}
+
+func (x *ProtocolScopeInstanceCreateReq) GetKey() *ProtocolScopeConfigKey {
+	if x != nil {
+		return x.Key
+	}
+	return nil
+}
+
+func (x *ProtocolScopeInstanceCreateReq) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *ProtocolScopeInstanceCreateReq) GetValues() map[string]string {
+	if x != nil {
+		return x.Values
+	}
+	return nil
+}
+
+// ProtocolScopeInstanceListResp 返回当前授权范围内的配置实例。
+type ProtocolScopeInstanceListResp struct {
+	state         protoimpl.MessageState   `protogen:"open.v1"`
+	List          []*ProtocolScopeInstance `protobuf:"bytes,1,rep,name=list,proto3" json:"list,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ProtocolScopeInstanceListResp) Reset() {
+	*x = ProtocolScopeInstanceListResp{}
+	mi := &file_protocolManage_proto_msgTypes[41]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProtocolScopeInstanceListResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProtocolScopeInstanceListResp) ProtoMessage() {}
+
+func (x *ProtocolScopeInstanceListResp) ProtoReflect() protoreflect.Message {
+	mi := &file_protocolManage_proto_msgTypes[41]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProtocolScopeInstanceListResp.ProtoReflect.Descriptor instead.
+func (*ProtocolScopeInstanceListResp) Descriptor() ([]byte, []int) {
+	return file_protocolManage_proto_rawDescGZIP(), []int{41}
+}
+
+func (x *ProtocolScopeInstanceListResp) GetList() []*ProtocolScopeInstance {
+	if x != nil {
+		return x.List
+	}
+	return nil
+}
+
+// ProtocolScopeProductBindReq 指定目标实例版本和读取时的产品原绑定，避免覆盖并发修改。
+type ProtocolScopeProductBindReq struct {
+	state            protoimpl.MessageState  `protogen:"open.v1"`
+	Key              *ProtocolScopeConfigKey `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	ProductID        string                  `protobuf:"bytes,2,opt,name=productID,proto3" json:"productID,omitempty"`
+	ExpectedRevision int64                   `protobuf:"varint,3,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	ExpectedClientID string                  `protobuf:"bytes,4,opt,name=expectedClientID,proto3" json:"expectedClientID,omitempty"`
+	ExpectedConfigID int64                   `protobuf:"varint,5,opt,name=expectedConfigID,proto3" json:"expectedConfigID,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ProtocolScopeProductBindReq) Reset() {
+	*x = ProtocolScopeProductBindReq{}
+	mi := &file_protocolManage_proto_msgTypes[42]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProtocolScopeProductBindReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProtocolScopeProductBindReq) ProtoMessage() {}
+
+func (x *ProtocolScopeProductBindReq) ProtoReflect() protoreflect.Message {
+	mi := &file_protocolManage_proto_msgTypes[42]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProtocolScopeProductBindReq.ProtoReflect.Descriptor instead.
+func (*ProtocolScopeProductBindReq) Descriptor() ([]byte, []int) {
+	return file_protocolManage_proto_rawDescGZIP(), []int{42}
+}
+
+func (x *ProtocolScopeProductBindReq) GetKey() *ProtocolScopeConfigKey {
+	if x != nil {
+		return x.Key
+	}
+	return nil
+}
+
+func (x *ProtocolScopeProductBindReq) GetProductID() string {
+	if x != nil {
+		return x.ProductID
+	}
+	return ""
+}
+
+func (x *ProtocolScopeProductBindReq) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *ProtocolScopeProductBindReq) GetExpectedClientID() string {
+	if x != nil {
+		return x.ExpectedClientID
+	}
+	return ""
+}
+
+func (x *ProtocolScopeProductBindReq) GetExpectedConfigID() int64 {
+	if x != nil {
+		return x.ExpectedConfigID
+	}
+	return 0
+}
+
+// ProtocolOAuthBeginReq 指定企业或项目级授权目标。
+type ProtocolOAuthBeginReq struct {
+	state         protoimpl.MessageState  `protogen:"open.v1"`
+	Key           *ProtocolScopeConfigKey `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ProtocolOAuthBeginReq) Reset() {
+	*x = ProtocolOAuthBeginReq{}
+	mi := &file_protocolManage_proto_msgTypes[43]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProtocolOAuthBeginReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProtocolOAuthBeginReq) ProtoMessage() {}
+
+func (x *ProtocolOAuthBeginReq) ProtoReflect() protoreflect.Message {
+	mi := &file_protocolManage_proto_msgTypes[43]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProtocolOAuthBeginReq.ProtoReflect.Descriptor instead.
+func (*ProtocolOAuthBeginReq) Descriptor() ([]byte, []int) {
+	return file_protocolManage_proto_rawDescGZIP(), []int{43}
+}
+
+func (x *ProtocolOAuthBeginReq) GetKey() *ProtocolScopeConfigKey {
+	if x != nil {
+		return x.Key
+	}
+	return nil
+}
+
+// ProtocolOAuthBeginResp 返回授权地址、一次性状态及当前配置版本。
+type ProtocolOAuthBeginResp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Url           string                 `protobuf:"bytes,1,opt,name=url,proto3" json:"url,omitempty"`
+	State         string                 `protobuf:"bytes,2,opt,name=state,proto3" json:"state,omitempty"`
+	Revision      int64                  `protobuf:"varint,3,opt,name=revision,proto3" json:"revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ProtocolOAuthBeginResp) Reset() {
+	*x = ProtocolOAuthBeginResp{}
+	mi := &file_protocolManage_proto_msgTypes[44]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProtocolOAuthBeginResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProtocolOAuthBeginResp) ProtoMessage() {}
+
+func (x *ProtocolOAuthBeginResp) ProtoReflect() protoreflect.Message {
+	mi := &file_protocolManage_proto_msgTypes[44]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProtocolOAuthBeginResp.ProtoReflect.Descriptor instead.
+func (*ProtocolOAuthBeginResp) Descriptor() ([]byte, []int) {
+	return file_protocolManage_proto_rawDescGZIP(), []int{44}
+}
+
+func (x *ProtocolOAuthBeginResp) GetUrl() string {
+	if x != nil {
+		return x.Url
+	}
+	return ""
+}
+
+func (x *ProtocolOAuthBeginResp) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *ProtocolOAuthBeginResp) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+// ProtocolOAuthCompleteReq 提供授权回调及发起时的原始版本。
+type ProtocolOAuthCompleteReq struct {
+	state            protoimpl.MessageState  `protogen:"open.v1"`
+	Key              *ProtocolScopeConfigKey `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	State            string                  `protobuf:"bytes,2,opt,name=state,proto3" json:"state,omitempty"`
+	Code             string                  `protobuf:"bytes,3,opt,name=code,proto3" json:"code,omitempty"`
+	ExpectedRevision int64                   `protobuf:"varint,4,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ProtocolOAuthCompleteReq) Reset() {
+	*x = ProtocolOAuthCompleteReq{}
+	mi := &file_protocolManage_proto_msgTypes[45]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProtocolOAuthCompleteReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProtocolOAuthCompleteReq) ProtoMessage() {}
+
+func (x *ProtocolOAuthCompleteReq) ProtoReflect() protoreflect.Message {
+	mi := &file_protocolManage_proto_msgTypes[45]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProtocolOAuthCompleteReq.ProtoReflect.Descriptor instead.
+func (*ProtocolOAuthCompleteReq) Descriptor() ([]byte, []int) {
+	return file_protocolManage_proto_rawDescGZIP(), []int{45}
+}
+
+func (x *ProtocolOAuthCompleteReq) GetKey() *ProtocolScopeConfigKey {
+	if x != nil {
+		return x.Key
+	}
+	return nil
+}
+
+func (x *ProtocolOAuthCompleteReq) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *ProtocolOAuthCompleteReq) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
+func (x *ProtocolOAuthCompleteReq) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
 var File_protocolManage_proto protoreflect.FileDescriptor
 
 const file_protocolManage_proto_rawDesc = "" +
@@ -2374,7 +3207,7 @@ const file_protocolManage_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\">\n" +
 	"\x18ProtocolManageWithIDCode\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x12\n" +
-	"\x04code\x18\x02 \x01(\tR\x04code\"\xfa\x05\n" +
+	"\x04code\x18\x02 \x01(\tR\x04code\"\xc7\x06\n" +
 	"\fProtocolInfo\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x12\n" +
@@ -2394,11 +3227,18 @@ const file_protocolManage_proto_rawDesc = "" +
 	"\rcontainerPort\x18\x11 \x01(\x03R\rcontainerPort\x127\n" +
 	"\aenvVars\x18\x12 \x03(\v2\x1d.dm.ProtocolInfo.EnvVarsEntryR\aenvVars\x12\x1c\n" +
 	"\tisBuiltin\x18\x13 \x01(\x03R\tisBuiltin\x12\"\n" +
-	"\fdeployStatus\x18\x14 \x01(\tR\fdeployStatus\x1a:\n" +
+	"\fdeployStatus\x18\x14 \x01(\tR\fdeployStatus\x12K\n" +
+	"\x11scopeCapabilities\x18\x15 \x01(\v2\x1d.dm.ProtocolScopeCapabilitiesR\x11scopeCapabilities\x1a:\n" +
 	"\fEnvVarsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01J\x04\b\n" +
-	"\x10\v\"\x91\x03\n" +
+	"\x10\v\"\xb5\x02\n" +
+	"\x19ProtocolScopeCapabilities\x120\n" +
+	"\x13enterpriseSupported\x18\x01 \x01(\bR\x13enterpriseSupported\x12C\n" +
+	"\x10enterpriseFields\x18\x02 \x03(\v2\x17.dm.ProtocolConfigFieldR\x10enterpriseFields\x12*\n" +
+	"\x10projectSupported\x18\x03 \x01(\bR\x10projectSupported\x12=\n" +
+	"\rprojectFields\x18\x04 \x03(\v2\x17.dm.ProtocolConfigFieldR\rprojectFields\x126\n" +
+	"\x16platformConfigDisabled\x18\x05 \x01(\bR\x16platformConfigDisabled\"\x91\x03\n" +
 	"\x13ProtocolConfigField\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x14\n" +
 	"\x05group\x18\x02 \x01(\tR\x05group\x12\x10\n" +
@@ -2424,7 +3264,7 @@ const file_protocolManage_proto_rawDesc = "" +
 	"\x04desc\x18\x03 \x01(\tR\x04desc\x1a9\n" +
 	"\vConfigEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xcd\x02\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xcc\x03\n" +
 	"\x0eProtocolConfig\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x1e\n" +
 	"\n" +
@@ -2434,10 +3274,14 @@ const file_protocolManage_proto_rawDesc = "" +
 	"\x06config\x18\x04 \x03(\v2\x1e.dm.ProtocolConfig.ConfigEntryR\x06config\x120\n" +
 	"\x04desc\x18\x05 \x01(\v2\x1c.google.protobuf.StringValueR\x04desc\x12 \n" +
 	"\vcreatedTime\x18\x06 \x01(\x03R\vcreatedTime\x12 \n" +
-	"\vupdatedTime\x18\a \x01(\x03R\vupdatedTime\x1a9\n" +
+	"\vupdatedTime\x18\a \x01(\x03R\vupdatedTime\x12?\n" +
+	"\tsecretSet\x18\b \x03(\v2!.dm.ProtocolConfig.SecretSetEntryR\tsecretSet\x1a9\n" +
 	"\vConfigEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x80\x01\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a<\n" +
+	"\x0eSecretSetEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\bR\x05value:\x028\x01\"\x80\x01\n" +
 	"\x18ProtocolConfigGetListReq\x12 \n" +
 	"\x04page\x18\x01 \x01(\v2\f.dm.PageInfoR\x04page\x12\x1e\n" +
 	"\n" +
@@ -2596,7 +3440,70 @@ const file_protocolManage_proto_rawDesc = "" +
 	"\x1bProtocolContainerStatusResp\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\tR\x06status\x12 \n" +
 	"\vcontainerID\x18\x02 \x01(\tR\vcontainerID\x12\x14\n" +
-	"\x05image\x18\x03 \x01(\tR\x05image2\xc7\x14\n" +
+	"\x05image\x18\x03 \x01(\tR\x05image\"\x8c\x01\n" +
+	"\x16ProtocolScopeConfigKey\x12\x14\n" +
+	"\x05scope\x18\x01 \x01(\tR\x05scope\x12\x1c\n" +
+	"\tprojectID\x18\x02 \x01(\x03R\tprojectID\x12\"\n" +
+	"\fprotocolCode\x18\x03 \x01(\tR\fprotocolCode\x12\x1a\n" +
+	"\bconfigID\x18\x04 \x01(\x03R\bconfigID\"\x89\x02\n" +
+	"\x1aProtocolScopeConfigSaveReq\x12,\n" +
+	"\x03key\x18\x01 \x01(\v2\x1a.dm.ProtocolScopeConfigKeyR\x03key\x12B\n" +
+	"\x06values\x18\x02 \x03(\v2*.dm.ProtocolScopeConfigSaveReq.ValuesEntryR\x06values\x12*\n" +
+	"\x10expectedRevision\x18\x03 \x01(\x03R\x10expectedRevision\x12\x12\n" +
+	"\x04name\x18\x04 \x01(\tR\x04name\x1a9\n" +
+	"\vValuesEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"f\n" +
+	"\x1aProtocolScopeCheckGrantReq\x12,\n" +
+	"\x03key\x18\x01 \x01(\v2\x1a.dm.ProtocolScopeConfigKeyR\x03key\x12\x1a\n" +
+	"\brevision\x18\x02 \x01(\x03R\brevision\"k\n" +
+	"\x1bProtocolScopeCheckGrantResp\x12\x14\n" +
+	"\x05grant\x18\x01 \x01(\tR\x05grant\x12\x1e\n" +
+	"\n" +
+	"tenantCode\x18\x02 \x01(\tR\n" +
+	"tenantCode\x12\x16\n" +
+	"\x06userID\x18\x03 \x01(\x03R\x06userID\"\xd1\x02\n" +
+	"\x17ProtocolScopeConfigView\x12?\n" +
+	"\x06values\x18\x01 \x03(\v2'.dm.ProtocolScopeConfigView.ValuesEntryR\x06values\x12H\n" +
+	"\tsecretSet\x18\x02 \x03(\v2*.dm.ProtocolScopeConfigView.SecretSetEntryR\tsecretSet\x12\x1a\n" +
+	"\brevision\x18\x03 \x01(\x03R\brevision\x12\x16\n" +
+	"\x06exists\x18\x04 \x01(\bR\x06exists\x1a9\n" +
+	"\vValuesEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a<\n" +
+	"\x0eSecretSetEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\bR\x05value:\x028\x01\"x\n" +
+	"\x15ProtocolScopeInstance\x12\x1a\n" +
+	"\bconfigID\x18\x01 \x01(\x03R\bconfigID\x12/\n" +
+	"\x04view\x18\x02 \x01(\v2\x1b.dm.ProtocolScopeConfigViewR\x04view\x12\x12\n" +
+	"\x04name\x18\x03 \x01(\tR\x04name\"\xe5\x01\n" +
+	"\x1eProtocolScopeInstanceCreateReq\x12,\n" +
+	"\x03key\x18\x01 \x01(\v2\x1a.dm.ProtocolScopeConfigKeyR\x03key\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12F\n" +
+	"\x06values\x18\x03 \x03(\v2..dm.ProtocolScopeInstanceCreateReq.ValuesEntryR\x06values\x1a9\n" +
+	"\vValuesEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"N\n" +
+	"\x1dProtocolScopeInstanceListResp\x12-\n" +
+	"\x04list\x18\x01 \x03(\v2\x19.dm.ProtocolScopeInstanceR\x04list\"\xed\x01\n" +
+	"\x1bProtocolScopeProductBindReq\x12,\n" +
+	"\x03key\x18\x01 \x01(\v2\x1a.dm.ProtocolScopeConfigKeyR\x03key\x12\x1c\n" +
+	"\tproductID\x18\x02 \x01(\tR\tproductID\x12*\n" +
+	"\x10expectedRevision\x18\x03 \x01(\x03R\x10expectedRevision\x12*\n" +
+	"\x10expectedClientID\x18\x04 \x01(\tR\x10expectedClientID\x12*\n" +
+	"\x10expectedConfigID\x18\x05 \x01(\x03R\x10expectedConfigID\"E\n" +
+	"\x15ProtocolOAuthBeginReq\x12,\n" +
+	"\x03key\x18\x01 \x01(\v2\x1a.dm.ProtocolScopeConfigKeyR\x03key\"\\\n" +
+	"\x16ProtocolOAuthBeginResp\x12\x10\n" +
+	"\x03url\x18\x01 \x01(\tR\x03url\x12\x14\n" +
+	"\x05state\x18\x02 \x01(\tR\x05state\x12\x1a\n" +
+	"\brevision\x18\x03 \x01(\x03R\brevision\"\x9e\x01\n" +
+	"\x18ProtocolOAuthCompleteReq\x12,\n" +
+	"\x03key\x18\x01 \x01(\v2\x1a.dm.ProtocolScopeConfigKeyR\x03key\x12\x14\n" +
+	"\x05state\x18\x02 \x01(\tR\x05state\x12\x12\n" +
+	"\x04code\x18\x03 \x01(\tR\x04code\x12*\n" +
+	"\x10expectedRevision\x18\x04 \x01(\x03R\x10expectedRevision2\xff\x19\n" +
 	"\x0eProtocolManage\x12N\n" +
 	"\x13protocolInfoGetList\x12\x1a.dm.ProtocolInfoGetListReq\x1a\x1b.dm.ProtocolInfoGetListResp\x12D\n" +
 	"\x12protocolInfoGetOne\x12\x1c.dm.ProtocolManageWithIDCode\x1a\x10.dm.ProtocolInfo\x12@\n" +
@@ -2624,7 +3531,15 @@ const file_protocolManage_proto_rawDesc = "" +
 	"\x14protocolConfigCreate\x12\x12.dm.ProtocolConfig\x1a\x18.dm.ProtocolManageWithID\x12C\n" +
 	"\x14protocolConfigUpdate\x12\x12.dm.ProtocolConfig\x1a\x17.dm.ProtocolManageEmpty\x12I\n" +
 	"\x14protocolConfigDelete\x12\x18.dm.ProtocolManageWithID\x1a\x17.dm.ProtocolManageEmpty\x12]\n" +
-	"\x1bprotocolRuntimeConfigGetOne\x12\x1f.dm.ProtocolRuntimeConfigGetReq\x1a\x1d.dm.ProtocolRuntimeConfigResp\x12F\n" +
+	"\x1bprotocolRuntimeConfigGetOne\x12\x1f.dm.ProtocolRuntimeConfigGetReq\x1a\x1d.dm.ProtocolRuntimeConfigResp\x12Q\n" +
+	"\x16protocolScopeConfigGet\x12\x1a.dm.ProtocolScopeConfigKey\x1a\x1b.dm.ProtocolScopeConfigView\x12V\n" +
+	"\x17protocolScopeConfigSave\x12\x1e.dm.ProtocolScopeConfigSaveReq\x1a\x1b.dm.ProtocolScopeConfigView\x12Z\n" +
+	"\x17protocolScopeCheckGrant\x12\x1e.dm.ProtocolScopeCheckGrantReq\x1a\x1f.dm.ProtocolScopeCheckGrantResp\x12Z\n" +
+	"\x19protocolScopeInstanceList\x12\x1a.dm.ProtocolScopeConfigKey\x1a!.dm.ProtocolScopeInstanceListResp\x12\\\n" +
+	"\x1bprotocolScopeInstanceCreate\x12\".dm.ProtocolScopeInstanceCreateReq\x1a\x19.dm.ProtocolScopeInstance\x12T\n" +
+	"\x18protocolScopeProductBind\x12\x1f.dm.ProtocolScopeProductBindReq\x1a\x17.dm.ProtocolManageEmpty\x12K\n" +
+	"\x12protocolOAuthBegin\x12\x19.dm.ProtocolOAuthBeginReq\x1a\x1a.dm.ProtocolOAuthBeginResp\x12R\n" +
+	"\x15protocolOAuthComplete\x12\x1c.dm.ProtocolOAuthCompleteReq\x1a\x1b.dm.ProtocolScopeConfigView\x12F\n" +
 	"\x11protocolImagePull\x12\x18.dm.ProtocolImagePullReq\x1a\x17.dm.ProtocolManageEmpty\x12U\n" +
 	"\x18protocolContainerInstall\x12\x1f.dm.ProtocolContainerInstallReq\x1a\x18.dm.ProtocolManageWithID\x12Q\n" +
 	"\x15protocolContainerStop\x12\x1f.dm.ProtocolContainerOperateReq\x1a\x17.dm.ProtocolManageEmpty\x12S\n" +
@@ -2644,148 +3559,198 @@ func file_protocolManage_proto_rawDescGZIP() []byte {
 	return file_protocolManage_proto_rawDescData
 }
 
-var file_protocolManage_proto_msgTypes = make([]protoimpl.MessageInfo, 37)
+var file_protocolManage_proto_msgTypes = make([]protoimpl.MessageInfo, 55)
 var file_protocolManage_proto_goTypes = []any{
 	(*ProtocolManageEmpty)(nil),             // 0: dm.ProtocolManageEmpty
 	(*ProtocolManageWithID)(nil),            // 1: dm.ProtocolManageWithID
 	(*ProtocolManageWithIDCode)(nil),        // 2: dm.ProtocolManageWithIDCode
 	(*ProtocolInfo)(nil),                    // 3: dm.ProtocolInfo
-	(*ProtocolConfigField)(nil),             // 4: dm.ProtocolConfigField
-	(*ProtocolConfigInfo)(nil),              // 5: dm.ProtocolConfigInfo
-	(*ProtocolConfig)(nil),                  // 6: dm.ProtocolConfig
-	(*ProtocolConfigGetListReq)(nil),        // 7: dm.ProtocolConfigGetListReq
-	(*ProtocolConfigGetListResp)(nil),       // 8: dm.ProtocolConfigGetListResp
-	(*ProtocolRuntimeConfigGetReq)(nil),     // 9: dm.ProtocolRuntimeConfigGetReq
-	(*ProtocolRuntimeConfigResp)(nil),       // 10: dm.ProtocolRuntimeConfigResp
-	(*ProtocolInfoGetListReq)(nil),          // 11: dm.ProtocolInfoGetListReq
-	(*ProtocolInfoGetListResp)(nil),         // 12: dm.ProtocolInfoGetListResp
-	(*ProtocolService)(nil),                 // 13: dm.ProtocolService
-	(*ProtocolServiceGetListReq)(nil),       // 14: dm.ProtocolServiceGetListReq
-	(*ProtocolServiceGetListResp)(nil),      // 15: dm.ProtocolServiceGetListResp
-	(*ProtocolScript)(nil),                  // 16: dm.ProtocolScript
-	(*ProtocolScriptGetListReq)(nil),        // 17: dm.ProtocolScriptGetListReq
-	(*ProtocolScriptGetListResp)(nil),       // 18: dm.ProtocolScriptGetListResp
-	(*ProtocolScriptDebugReq)(nil),          // 19: dm.ProtocolScriptDebugReq
-	(*ProtocolScriptDebugResp)(nil),         // 20: dm.ProtocolScriptDebugResp
-	(*ProtocolScriptDevice)(nil),            // 21: dm.ProtocolScriptDevice
-	(*ProtocolScriptDeviceGetListReq)(nil),  // 22: dm.ProtocolScriptDeviceGetListReq
-	(*ProtocolScriptDeviceGetListResp)(nil), // 23: dm.ProtocolScriptDeviceGetListResp
-	(*ProtocolScriptImportReq)(nil),         // 24: dm.ProtocolScriptImportReq
-	(*ProtocolScriptExportReq)(nil),         // 25: dm.ProtocolScriptExportReq
-	(*ProtocolScriptExportResp)(nil),        // 26: dm.ProtocolScriptExportResp
-	(*ProtocolImportResp)(nil),              // 27: dm.ProtocolImportResp
-	(*ProtocolImagePullReq)(nil),            // 28: dm.ProtocolImagePullReq
-	(*ProtocolContainerInstallReq)(nil),     // 29: dm.ProtocolContainerInstallReq
-	(*ProtocolContainerOperateReq)(nil),     // 30: dm.ProtocolContainerOperateReq
-	(*ProtocolContainerUninstallReq)(nil),   // 31: dm.ProtocolContainerUninstallReq
-	(*ProtocolContainerStatusResp)(nil),     // 32: dm.ProtocolContainerStatusResp
-	nil,                                     // 33: dm.ProtocolInfo.EnvVarsEntry
-	nil,                                     // 34: dm.ProtocolConfigField.MappingEntry
-	nil,                                     // 35: dm.ProtocolConfigInfo.ConfigEntry
-	nil,                                     // 36: dm.ProtocolConfig.ConfigEntry
-	(*wrapperspb.StringValue)(nil),          // 37: google.protobuf.StringValue
-	(*PageInfo)(nil),                        // 38: dm.PageInfo
-	(*PublishMsg)(nil),                      // 39: dm.PublishMsg
-	(*ProductInfo)(nil),                     // 40: dm.ProductInfo
-	(*DeviceInfo)(nil),                      // 41: dm.DeviceInfo
+	(*ProtocolScopeCapabilities)(nil),       // 4: dm.ProtocolScopeCapabilities
+	(*ProtocolConfigField)(nil),             // 5: dm.ProtocolConfigField
+	(*ProtocolConfigInfo)(nil),              // 6: dm.ProtocolConfigInfo
+	(*ProtocolConfig)(nil),                  // 7: dm.ProtocolConfig
+	(*ProtocolConfigGetListReq)(nil),        // 8: dm.ProtocolConfigGetListReq
+	(*ProtocolConfigGetListResp)(nil),       // 9: dm.ProtocolConfigGetListResp
+	(*ProtocolRuntimeConfigGetReq)(nil),     // 10: dm.ProtocolRuntimeConfigGetReq
+	(*ProtocolRuntimeConfigResp)(nil),       // 11: dm.ProtocolRuntimeConfigResp
+	(*ProtocolInfoGetListReq)(nil),          // 12: dm.ProtocolInfoGetListReq
+	(*ProtocolInfoGetListResp)(nil),         // 13: dm.ProtocolInfoGetListResp
+	(*ProtocolService)(nil),                 // 14: dm.ProtocolService
+	(*ProtocolServiceGetListReq)(nil),       // 15: dm.ProtocolServiceGetListReq
+	(*ProtocolServiceGetListResp)(nil),      // 16: dm.ProtocolServiceGetListResp
+	(*ProtocolScript)(nil),                  // 17: dm.ProtocolScript
+	(*ProtocolScriptGetListReq)(nil),        // 18: dm.ProtocolScriptGetListReq
+	(*ProtocolScriptGetListResp)(nil),       // 19: dm.ProtocolScriptGetListResp
+	(*ProtocolScriptDebugReq)(nil),          // 20: dm.ProtocolScriptDebugReq
+	(*ProtocolScriptDebugResp)(nil),         // 21: dm.ProtocolScriptDebugResp
+	(*ProtocolScriptDevice)(nil),            // 22: dm.ProtocolScriptDevice
+	(*ProtocolScriptDeviceGetListReq)(nil),  // 23: dm.ProtocolScriptDeviceGetListReq
+	(*ProtocolScriptDeviceGetListResp)(nil), // 24: dm.ProtocolScriptDeviceGetListResp
+	(*ProtocolScriptImportReq)(nil),         // 25: dm.ProtocolScriptImportReq
+	(*ProtocolScriptExportReq)(nil),         // 26: dm.ProtocolScriptExportReq
+	(*ProtocolScriptExportResp)(nil),        // 27: dm.ProtocolScriptExportResp
+	(*ProtocolImportResp)(nil),              // 28: dm.ProtocolImportResp
+	(*ProtocolImagePullReq)(nil),            // 29: dm.ProtocolImagePullReq
+	(*ProtocolContainerInstallReq)(nil),     // 30: dm.ProtocolContainerInstallReq
+	(*ProtocolContainerOperateReq)(nil),     // 31: dm.ProtocolContainerOperateReq
+	(*ProtocolContainerUninstallReq)(nil),   // 32: dm.ProtocolContainerUninstallReq
+	(*ProtocolContainerStatusResp)(nil),     // 33: dm.ProtocolContainerStatusResp
+	(*ProtocolScopeConfigKey)(nil),          // 34: dm.ProtocolScopeConfigKey
+	(*ProtocolScopeConfigSaveReq)(nil),      // 35: dm.ProtocolScopeConfigSaveReq
+	(*ProtocolScopeCheckGrantReq)(nil),      // 36: dm.ProtocolScopeCheckGrantReq
+	(*ProtocolScopeCheckGrantResp)(nil),     // 37: dm.ProtocolScopeCheckGrantResp
+	(*ProtocolScopeConfigView)(nil),         // 38: dm.ProtocolScopeConfigView
+	(*ProtocolScopeInstance)(nil),           // 39: dm.ProtocolScopeInstance
+	(*ProtocolScopeInstanceCreateReq)(nil),  // 40: dm.ProtocolScopeInstanceCreateReq
+	(*ProtocolScopeInstanceListResp)(nil),   // 41: dm.ProtocolScopeInstanceListResp
+	(*ProtocolScopeProductBindReq)(nil),     // 42: dm.ProtocolScopeProductBindReq
+	(*ProtocolOAuthBeginReq)(nil),           // 43: dm.ProtocolOAuthBeginReq
+	(*ProtocolOAuthBeginResp)(nil),          // 44: dm.ProtocolOAuthBeginResp
+	(*ProtocolOAuthCompleteReq)(nil),        // 45: dm.ProtocolOAuthCompleteReq
+	nil,                                     // 46: dm.ProtocolInfo.EnvVarsEntry
+	nil,                                     // 47: dm.ProtocolConfigField.MappingEntry
+	nil,                                     // 48: dm.ProtocolConfigInfo.ConfigEntry
+	nil,                                     // 49: dm.ProtocolConfig.ConfigEntry
+	nil,                                     // 50: dm.ProtocolConfig.SecretSetEntry
+	nil,                                     // 51: dm.ProtocolScopeConfigSaveReq.ValuesEntry
+	nil,                                     // 52: dm.ProtocolScopeConfigView.ValuesEntry
+	nil,                                     // 53: dm.ProtocolScopeConfigView.SecretSetEntry
+	nil,                                     // 54: dm.ProtocolScopeInstanceCreateReq.ValuesEntry
+	(*wrapperspb.StringValue)(nil),          // 55: google.protobuf.StringValue
+	(*PageInfo)(nil),                        // 56: dm.PageInfo
+	(*PublishMsg)(nil),                      // 57: dm.PublishMsg
+	(*ProductInfo)(nil),                     // 58: dm.ProductInfo
+	(*DeviceInfo)(nil),                      // 59: dm.DeviceInfo
 }
 var file_protocolManage_proto_depIdxs = []int32{
-	4,  // 0: dm.ProtocolInfo.configFields:type_name -> dm.ProtocolConfigField
-	4,  // 1: dm.ProtocolInfo.productFields:type_name -> dm.ProtocolConfigField
-	4,  // 2: dm.ProtocolInfo.deviceFields:type_name -> dm.ProtocolConfigField
-	33, // 3: dm.ProtocolInfo.envVars:type_name -> dm.ProtocolInfo.EnvVarsEntry
-	34, // 4: dm.ProtocolConfigField.mapping:type_name -> dm.ProtocolConfigField.MappingEntry
-	35, // 5: dm.ProtocolConfigInfo.config:type_name -> dm.ProtocolConfigInfo.ConfigEntry
-	36, // 6: dm.ProtocolConfig.config:type_name -> dm.ProtocolConfig.ConfigEntry
-	37, // 7: dm.ProtocolConfig.desc:type_name -> google.protobuf.StringValue
-	38, // 8: dm.ProtocolConfigGetListReq.page:type_name -> dm.PageInfo
-	6,  // 9: dm.ProtocolConfigGetListResp.list:type_name -> dm.ProtocolConfig
-	38, // 10: dm.ProtocolInfoGetListReq.page:type_name -> dm.PageInfo
-	3,  // 11: dm.ProtocolInfoGetListResp.list:type_name -> dm.ProtocolInfo
-	38, // 12: dm.ProtocolServiceGetListReq.page:type_name -> dm.PageInfo
-	13, // 13: dm.ProtocolServiceGetListResp.list:type_name -> dm.ProtocolService
-	37, // 14: dm.ProtocolScript.desc:type_name -> google.protobuf.StringValue
-	38, // 15: dm.ProtocolScriptGetListReq.page:type_name -> dm.PageInfo
-	16, // 16: dm.ProtocolScriptGetListResp.list:type_name -> dm.ProtocolScript
-	39, // 17: dm.ProtocolScriptDebugReq.req:type_name -> dm.PublishMsg
-	39, // 18: dm.ProtocolScriptDebugReq.resp:type_name -> dm.PublishMsg
-	39, // 19: dm.ProtocolScriptDebugResp.out:type_name -> dm.PublishMsg
-	16, // 20: dm.ProtocolScriptDevice.script:type_name -> dm.ProtocolScript
-	40, // 21: dm.ProtocolScriptDevice.product:type_name -> dm.ProductInfo
-	41, // 22: dm.ProtocolScriptDevice.device:type_name -> dm.DeviceInfo
-	38, // 23: dm.ProtocolScriptDeviceGetListReq.page:type_name -> dm.PageInfo
-	21, // 24: dm.ProtocolScriptDeviceGetListResp.list:type_name -> dm.ProtocolScriptDevice
-	11, // 25: dm.ProtocolManage.protocolInfoGetList:input_type -> dm.ProtocolInfoGetListReq
-	2,  // 26: dm.ProtocolManage.protocolInfoGetOne:input_type -> dm.ProtocolManageWithIDCode
-	3,  // 27: dm.ProtocolManage.protocolInfoCreate:input_type -> dm.ProtocolInfo
-	3,  // 28: dm.ProtocolManage.protocolInfoUpdate:input_type -> dm.ProtocolInfo
-	1,  // 29: dm.ProtocolManage.protocolInfoDelete:input_type -> dm.ProtocolManageWithID
-	13, // 30: dm.ProtocolManage.protocolServiceUpdate:input_type -> dm.ProtocolService
-	1,  // 31: dm.ProtocolManage.protocolServiceDelete:input_type -> dm.ProtocolManageWithID
-	14, // 32: dm.ProtocolManage.protocolServiceGetList:input_type -> dm.ProtocolServiceGetListReq
-	17, // 33: dm.ProtocolManage.protocolScriptGetList:input_type -> dm.ProtocolScriptGetListReq
-	1,  // 34: dm.ProtocolManage.protocolScriptGetOne:input_type -> dm.ProtocolManageWithID
-	16, // 35: dm.ProtocolManage.protocolScriptCreate:input_type -> dm.ProtocolScript
-	16, // 36: dm.ProtocolManage.protocolScriptUpdate:input_type -> dm.ProtocolScript
-	1,  // 37: dm.ProtocolManage.protocolScriptDelete:input_type -> dm.ProtocolManageWithID
-	19, // 38: dm.ProtocolManage.protocolScriptDebug:input_type -> dm.ProtocolScriptDebugReq
-	22, // 39: dm.ProtocolManage.protocolScriptDeviceGetList:input_type -> dm.ProtocolScriptDeviceGetListReq
-	1,  // 40: dm.ProtocolManage.protocolScriptDeviceGetOne:input_type -> dm.ProtocolManageWithID
-	21, // 41: dm.ProtocolManage.protocolScriptDeviceCreate:input_type -> dm.ProtocolScriptDevice
-	21, // 42: dm.ProtocolManage.protocolScriptDeviceUpdate:input_type -> dm.ProtocolScriptDevice
-	1,  // 43: dm.ProtocolManage.protocolScriptDeviceDelete:input_type -> dm.ProtocolManageWithID
-	24, // 44: dm.ProtocolManage.protocolScriptBatchImport:input_type -> dm.ProtocolScriptImportReq
-	25, // 45: dm.ProtocolManage.protocolScriptBatchExport:input_type -> dm.ProtocolScriptExportReq
-	7,  // 46: dm.ProtocolManage.protocolConfigGetList:input_type -> dm.ProtocolConfigGetListReq
-	1,  // 47: dm.ProtocolManage.protocolConfigGetOne:input_type -> dm.ProtocolManageWithID
-	6,  // 48: dm.ProtocolManage.protocolConfigCreate:input_type -> dm.ProtocolConfig
-	6,  // 49: dm.ProtocolManage.protocolConfigUpdate:input_type -> dm.ProtocolConfig
-	1,  // 50: dm.ProtocolManage.protocolConfigDelete:input_type -> dm.ProtocolManageWithID
-	9,  // 51: dm.ProtocolManage.protocolRuntimeConfigGetOne:input_type -> dm.ProtocolRuntimeConfigGetReq
-	28, // 52: dm.ProtocolManage.protocolImagePull:input_type -> dm.ProtocolImagePullReq
-	29, // 53: dm.ProtocolManage.protocolContainerInstall:input_type -> dm.ProtocolContainerInstallReq
-	30, // 54: dm.ProtocolManage.protocolContainerStop:input_type -> dm.ProtocolContainerOperateReq
-	29, // 55: dm.ProtocolManage.protocolContainerUpdate:input_type -> dm.ProtocolContainerInstallReq
-	31, // 56: dm.ProtocolManage.protocolContainerUninstall:input_type -> dm.ProtocolContainerUninstallReq
-	30, // 57: dm.ProtocolManage.protocolContainerStatus:input_type -> dm.ProtocolContainerOperateReq
-	12, // 58: dm.ProtocolManage.protocolInfoGetList:output_type -> dm.ProtocolInfoGetListResp
-	3,  // 59: dm.ProtocolManage.protocolInfoGetOne:output_type -> dm.ProtocolInfo
-	1,  // 60: dm.ProtocolManage.protocolInfoCreate:output_type -> dm.ProtocolManageWithID
-	0,  // 61: dm.ProtocolManage.protocolInfoUpdate:output_type -> dm.ProtocolManageEmpty
-	0,  // 62: dm.ProtocolManage.protocolInfoDelete:output_type -> dm.ProtocolManageEmpty
-	0,  // 63: dm.ProtocolManage.protocolServiceUpdate:output_type -> dm.ProtocolManageEmpty
-	0,  // 64: dm.ProtocolManage.protocolServiceDelete:output_type -> dm.ProtocolManageEmpty
-	15, // 65: dm.ProtocolManage.protocolServiceGetList:output_type -> dm.ProtocolServiceGetListResp
-	18, // 66: dm.ProtocolManage.protocolScriptGetList:output_type -> dm.ProtocolScriptGetListResp
-	16, // 67: dm.ProtocolManage.protocolScriptGetOne:output_type -> dm.ProtocolScript
-	1,  // 68: dm.ProtocolManage.protocolScriptCreate:output_type -> dm.ProtocolManageWithID
-	0,  // 69: dm.ProtocolManage.protocolScriptUpdate:output_type -> dm.ProtocolManageEmpty
-	0,  // 70: dm.ProtocolManage.protocolScriptDelete:output_type -> dm.ProtocolManageEmpty
-	20, // 71: dm.ProtocolManage.protocolScriptDebug:output_type -> dm.ProtocolScriptDebugResp
-	23, // 72: dm.ProtocolManage.protocolScriptDeviceGetList:output_type -> dm.ProtocolScriptDeviceGetListResp
-	21, // 73: dm.ProtocolManage.protocolScriptDeviceGetOne:output_type -> dm.ProtocolScriptDevice
-	1,  // 74: dm.ProtocolManage.protocolScriptDeviceCreate:output_type -> dm.ProtocolManageWithID
-	0,  // 75: dm.ProtocolManage.protocolScriptDeviceUpdate:output_type -> dm.ProtocolManageEmpty
-	0,  // 76: dm.ProtocolManage.protocolScriptDeviceDelete:output_type -> dm.ProtocolManageEmpty
-	27, // 77: dm.ProtocolManage.protocolScriptBatchImport:output_type -> dm.ProtocolImportResp
-	26, // 78: dm.ProtocolManage.protocolScriptBatchExport:output_type -> dm.ProtocolScriptExportResp
-	8,  // 79: dm.ProtocolManage.protocolConfigGetList:output_type -> dm.ProtocolConfigGetListResp
-	6,  // 80: dm.ProtocolManage.protocolConfigGetOne:output_type -> dm.ProtocolConfig
-	1,  // 81: dm.ProtocolManage.protocolConfigCreate:output_type -> dm.ProtocolManageWithID
-	0,  // 82: dm.ProtocolManage.protocolConfigUpdate:output_type -> dm.ProtocolManageEmpty
-	0,  // 83: dm.ProtocolManage.protocolConfigDelete:output_type -> dm.ProtocolManageEmpty
-	10, // 84: dm.ProtocolManage.protocolRuntimeConfigGetOne:output_type -> dm.ProtocolRuntimeConfigResp
-	0,  // 85: dm.ProtocolManage.protocolImagePull:output_type -> dm.ProtocolManageEmpty
-	1,  // 86: dm.ProtocolManage.protocolContainerInstall:output_type -> dm.ProtocolManageWithID
-	0,  // 87: dm.ProtocolManage.protocolContainerStop:output_type -> dm.ProtocolManageEmpty
-	0,  // 88: dm.ProtocolManage.protocolContainerUpdate:output_type -> dm.ProtocolManageEmpty
-	0,  // 89: dm.ProtocolManage.protocolContainerUninstall:output_type -> dm.ProtocolManageEmpty
-	32, // 90: dm.ProtocolManage.protocolContainerStatus:output_type -> dm.ProtocolContainerStatusResp
-	58, // [58:91] is the sub-list for method output_type
-	25, // [25:58] is the sub-list for method input_type
-	25, // [25:25] is the sub-list for extension type_name
-	25, // [25:25] is the sub-list for extension extendee
-	0,  // [0:25] is the sub-list for field type_name
+	5,  // 0: dm.ProtocolInfo.configFields:type_name -> dm.ProtocolConfigField
+	5,  // 1: dm.ProtocolInfo.productFields:type_name -> dm.ProtocolConfigField
+	5,  // 2: dm.ProtocolInfo.deviceFields:type_name -> dm.ProtocolConfigField
+	46, // 3: dm.ProtocolInfo.envVars:type_name -> dm.ProtocolInfo.EnvVarsEntry
+	4,  // 4: dm.ProtocolInfo.scopeCapabilities:type_name -> dm.ProtocolScopeCapabilities
+	5,  // 5: dm.ProtocolScopeCapabilities.enterpriseFields:type_name -> dm.ProtocolConfigField
+	5,  // 6: dm.ProtocolScopeCapabilities.projectFields:type_name -> dm.ProtocolConfigField
+	47, // 7: dm.ProtocolConfigField.mapping:type_name -> dm.ProtocolConfigField.MappingEntry
+	48, // 8: dm.ProtocolConfigInfo.config:type_name -> dm.ProtocolConfigInfo.ConfigEntry
+	49, // 9: dm.ProtocolConfig.config:type_name -> dm.ProtocolConfig.ConfigEntry
+	55, // 10: dm.ProtocolConfig.desc:type_name -> google.protobuf.StringValue
+	50, // 11: dm.ProtocolConfig.secretSet:type_name -> dm.ProtocolConfig.SecretSetEntry
+	56, // 12: dm.ProtocolConfigGetListReq.page:type_name -> dm.PageInfo
+	7,  // 13: dm.ProtocolConfigGetListResp.list:type_name -> dm.ProtocolConfig
+	56, // 14: dm.ProtocolInfoGetListReq.page:type_name -> dm.PageInfo
+	3,  // 15: dm.ProtocolInfoGetListResp.list:type_name -> dm.ProtocolInfo
+	56, // 16: dm.ProtocolServiceGetListReq.page:type_name -> dm.PageInfo
+	14, // 17: dm.ProtocolServiceGetListResp.list:type_name -> dm.ProtocolService
+	55, // 18: dm.ProtocolScript.desc:type_name -> google.protobuf.StringValue
+	56, // 19: dm.ProtocolScriptGetListReq.page:type_name -> dm.PageInfo
+	17, // 20: dm.ProtocolScriptGetListResp.list:type_name -> dm.ProtocolScript
+	57, // 21: dm.ProtocolScriptDebugReq.req:type_name -> dm.PublishMsg
+	57, // 22: dm.ProtocolScriptDebugReq.resp:type_name -> dm.PublishMsg
+	57, // 23: dm.ProtocolScriptDebugResp.out:type_name -> dm.PublishMsg
+	17, // 24: dm.ProtocolScriptDevice.script:type_name -> dm.ProtocolScript
+	58, // 25: dm.ProtocolScriptDevice.product:type_name -> dm.ProductInfo
+	59, // 26: dm.ProtocolScriptDevice.device:type_name -> dm.DeviceInfo
+	56, // 27: dm.ProtocolScriptDeviceGetListReq.page:type_name -> dm.PageInfo
+	22, // 28: dm.ProtocolScriptDeviceGetListResp.list:type_name -> dm.ProtocolScriptDevice
+	34, // 29: dm.ProtocolScopeConfigSaveReq.key:type_name -> dm.ProtocolScopeConfigKey
+	51, // 30: dm.ProtocolScopeConfigSaveReq.values:type_name -> dm.ProtocolScopeConfigSaveReq.ValuesEntry
+	34, // 31: dm.ProtocolScopeCheckGrantReq.key:type_name -> dm.ProtocolScopeConfigKey
+	52, // 32: dm.ProtocolScopeConfigView.values:type_name -> dm.ProtocolScopeConfigView.ValuesEntry
+	53, // 33: dm.ProtocolScopeConfigView.secretSet:type_name -> dm.ProtocolScopeConfigView.SecretSetEntry
+	38, // 34: dm.ProtocolScopeInstance.view:type_name -> dm.ProtocolScopeConfigView
+	34, // 35: dm.ProtocolScopeInstanceCreateReq.key:type_name -> dm.ProtocolScopeConfigKey
+	54, // 36: dm.ProtocolScopeInstanceCreateReq.values:type_name -> dm.ProtocolScopeInstanceCreateReq.ValuesEntry
+	39, // 37: dm.ProtocolScopeInstanceListResp.list:type_name -> dm.ProtocolScopeInstance
+	34, // 38: dm.ProtocolScopeProductBindReq.key:type_name -> dm.ProtocolScopeConfigKey
+	34, // 39: dm.ProtocolOAuthBeginReq.key:type_name -> dm.ProtocolScopeConfigKey
+	34, // 40: dm.ProtocolOAuthCompleteReq.key:type_name -> dm.ProtocolScopeConfigKey
+	12, // 41: dm.ProtocolManage.protocolInfoGetList:input_type -> dm.ProtocolInfoGetListReq
+	2,  // 42: dm.ProtocolManage.protocolInfoGetOne:input_type -> dm.ProtocolManageWithIDCode
+	3,  // 43: dm.ProtocolManage.protocolInfoCreate:input_type -> dm.ProtocolInfo
+	3,  // 44: dm.ProtocolManage.protocolInfoUpdate:input_type -> dm.ProtocolInfo
+	1,  // 45: dm.ProtocolManage.protocolInfoDelete:input_type -> dm.ProtocolManageWithID
+	14, // 46: dm.ProtocolManage.protocolServiceUpdate:input_type -> dm.ProtocolService
+	1,  // 47: dm.ProtocolManage.protocolServiceDelete:input_type -> dm.ProtocolManageWithID
+	15, // 48: dm.ProtocolManage.protocolServiceGetList:input_type -> dm.ProtocolServiceGetListReq
+	18, // 49: dm.ProtocolManage.protocolScriptGetList:input_type -> dm.ProtocolScriptGetListReq
+	1,  // 50: dm.ProtocolManage.protocolScriptGetOne:input_type -> dm.ProtocolManageWithID
+	17, // 51: dm.ProtocolManage.protocolScriptCreate:input_type -> dm.ProtocolScript
+	17, // 52: dm.ProtocolManage.protocolScriptUpdate:input_type -> dm.ProtocolScript
+	1,  // 53: dm.ProtocolManage.protocolScriptDelete:input_type -> dm.ProtocolManageWithID
+	20, // 54: dm.ProtocolManage.protocolScriptDebug:input_type -> dm.ProtocolScriptDebugReq
+	23, // 55: dm.ProtocolManage.protocolScriptDeviceGetList:input_type -> dm.ProtocolScriptDeviceGetListReq
+	1,  // 56: dm.ProtocolManage.protocolScriptDeviceGetOne:input_type -> dm.ProtocolManageWithID
+	22, // 57: dm.ProtocolManage.protocolScriptDeviceCreate:input_type -> dm.ProtocolScriptDevice
+	22, // 58: dm.ProtocolManage.protocolScriptDeviceUpdate:input_type -> dm.ProtocolScriptDevice
+	1,  // 59: dm.ProtocolManage.protocolScriptDeviceDelete:input_type -> dm.ProtocolManageWithID
+	25, // 60: dm.ProtocolManage.protocolScriptBatchImport:input_type -> dm.ProtocolScriptImportReq
+	26, // 61: dm.ProtocolManage.protocolScriptBatchExport:input_type -> dm.ProtocolScriptExportReq
+	8,  // 62: dm.ProtocolManage.protocolConfigGetList:input_type -> dm.ProtocolConfigGetListReq
+	1,  // 63: dm.ProtocolManage.protocolConfigGetOne:input_type -> dm.ProtocolManageWithID
+	7,  // 64: dm.ProtocolManage.protocolConfigCreate:input_type -> dm.ProtocolConfig
+	7,  // 65: dm.ProtocolManage.protocolConfigUpdate:input_type -> dm.ProtocolConfig
+	1,  // 66: dm.ProtocolManage.protocolConfigDelete:input_type -> dm.ProtocolManageWithID
+	10, // 67: dm.ProtocolManage.protocolRuntimeConfigGetOne:input_type -> dm.ProtocolRuntimeConfigGetReq
+	34, // 68: dm.ProtocolManage.protocolScopeConfigGet:input_type -> dm.ProtocolScopeConfigKey
+	35, // 69: dm.ProtocolManage.protocolScopeConfigSave:input_type -> dm.ProtocolScopeConfigSaveReq
+	36, // 70: dm.ProtocolManage.protocolScopeCheckGrant:input_type -> dm.ProtocolScopeCheckGrantReq
+	34, // 71: dm.ProtocolManage.protocolScopeInstanceList:input_type -> dm.ProtocolScopeConfigKey
+	40, // 72: dm.ProtocolManage.protocolScopeInstanceCreate:input_type -> dm.ProtocolScopeInstanceCreateReq
+	42, // 73: dm.ProtocolManage.protocolScopeProductBind:input_type -> dm.ProtocolScopeProductBindReq
+	43, // 74: dm.ProtocolManage.protocolOAuthBegin:input_type -> dm.ProtocolOAuthBeginReq
+	45, // 75: dm.ProtocolManage.protocolOAuthComplete:input_type -> dm.ProtocolOAuthCompleteReq
+	29, // 76: dm.ProtocolManage.protocolImagePull:input_type -> dm.ProtocolImagePullReq
+	30, // 77: dm.ProtocolManage.protocolContainerInstall:input_type -> dm.ProtocolContainerInstallReq
+	31, // 78: dm.ProtocolManage.protocolContainerStop:input_type -> dm.ProtocolContainerOperateReq
+	30, // 79: dm.ProtocolManage.protocolContainerUpdate:input_type -> dm.ProtocolContainerInstallReq
+	32, // 80: dm.ProtocolManage.protocolContainerUninstall:input_type -> dm.ProtocolContainerUninstallReq
+	31, // 81: dm.ProtocolManage.protocolContainerStatus:input_type -> dm.ProtocolContainerOperateReq
+	13, // 82: dm.ProtocolManage.protocolInfoGetList:output_type -> dm.ProtocolInfoGetListResp
+	3,  // 83: dm.ProtocolManage.protocolInfoGetOne:output_type -> dm.ProtocolInfo
+	1,  // 84: dm.ProtocolManage.protocolInfoCreate:output_type -> dm.ProtocolManageWithID
+	0,  // 85: dm.ProtocolManage.protocolInfoUpdate:output_type -> dm.ProtocolManageEmpty
+	0,  // 86: dm.ProtocolManage.protocolInfoDelete:output_type -> dm.ProtocolManageEmpty
+	0,  // 87: dm.ProtocolManage.protocolServiceUpdate:output_type -> dm.ProtocolManageEmpty
+	0,  // 88: dm.ProtocolManage.protocolServiceDelete:output_type -> dm.ProtocolManageEmpty
+	16, // 89: dm.ProtocolManage.protocolServiceGetList:output_type -> dm.ProtocolServiceGetListResp
+	19, // 90: dm.ProtocolManage.protocolScriptGetList:output_type -> dm.ProtocolScriptGetListResp
+	17, // 91: dm.ProtocolManage.protocolScriptGetOne:output_type -> dm.ProtocolScript
+	1,  // 92: dm.ProtocolManage.protocolScriptCreate:output_type -> dm.ProtocolManageWithID
+	0,  // 93: dm.ProtocolManage.protocolScriptUpdate:output_type -> dm.ProtocolManageEmpty
+	0,  // 94: dm.ProtocolManage.protocolScriptDelete:output_type -> dm.ProtocolManageEmpty
+	21, // 95: dm.ProtocolManage.protocolScriptDebug:output_type -> dm.ProtocolScriptDebugResp
+	24, // 96: dm.ProtocolManage.protocolScriptDeviceGetList:output_type -> dm.ProtocolScriptDeviceGetListResp
+	22, // 97: dm.ProtocolManage.protocolScriptDeviceGetOne:output_type -> dm.ProtocolScriptDevice
+	1,  // 98: dm.ProtocolManage.protocolScriptDeviceCreate:output_type -> dm.ProtocolManageWithID
+	0,  // 99: dm.ProtocolManage.protocolScriptDeviceUpdate:output_type -> dm.ProtocolManageEmpty
+	0,  // 100: dm.ProtocolManage.protocolScriptDeviceDelete:output_type -> dm.ProtocolManageEmpty
+	28, // 101: dm.ProtocolManage.protocolScriptBatchImport:output_type -> dm.ProtocolImportResp
+	27, // 102: dm.ProtocolManage.protocolScriptBatchExport:output_type -> dm.ProtocolScriptExportResp
+	9,  // 103: dm.ProtocolManage.protocolConfigGetList:output_type -> dm.ProtocolConfigGetListResp
+	7,  // 104: dm.ProtocolManage.protocolConfigGetOne:output_type -> dm.ProtocolConfig
+	1,  // 105: dm.ProtocolManage.protocolConfigCreate:output_type -> dm.ProtocolManageWithID
+	0,  // 106: dm.ProtocolManage.protocolConfigUpdate:output_type -> dm.ProtocolManageEmpty
+	0,  // 107: dm.ProtocolManage.protocolConfigDelete:output_type -> dm.ProtocolManageEmpty
+	11, // 108: dm.ProtocolManage.protocolRuntimeConfigGetOne:output_type -> dm.ProtocolRuntimeConfigResp
+	38, // 109: dm.ProtocolManage.protocolScopeConfigGet:output_type -> dm.ProtocolScopeConfigView
+	38, // 110: dm.ProtocolManage.protocolScopeConfigSave:output_type -> dm.ProtocolScopeConfigView
+	37, // 111: dm.ProtocolManage.protocolScopeCheckGrant:output_type -> dm.ProtocolScopeCheckGrantResp
+	41, // 112: dm.ProtocolManage.protocolScopeInstanceList:output_type -> dm.ProtocolScopeInstanceListResp
+	39, // 113: dm.ProtocolManage.protocolScopeInstanceCreate:output_type -> dm.ProtocolScopeInstance
+	0,  // 114: dm.ProtocolManage.protocolScopeProductBind:output_type -> dm.ProtocolManageEmpty
+	44, // 115: dm.ProtocolManage.protocolOAuthBegin:output_type -> dm.ProtocolOAuthBeginResp
+	38, // 116: dm.ProtocolManage.protocolOAuthComplete:output_type -> dm.ProtocolScopeConfigView
+	0,  // 117: dm.ProtocolManage.protocolImagePull:output_type -> dm.ProtocolManageEmpty
+	1,  // 118: dm.ProtocolManage.protocolContainerInstall:output_type -> dm.ProtocolManageWithID
+	0,  // 119: dm.ProtocolManage.protocolContainerStop:output_type -> dm.ProtocolManageEmpty
+	0,  // 120: dm.ProtocolManage.protocolContainerUpdate:output_type -> dm.ProtocolManageEmpty
+	0,  // 121: dm.ProtocolManage.protocolContainerUninstall:output_type -> dm.ProtocolManageEmpty
+	33, // 122: dm.ProtocolManage.protocolContainerStatus:output_type -> dm.ProtocolContainerStatusResp
+	82, // [82:123] is the sub-list for method output_type
+	41, // [41:82] is the sub-list for method input_type
+	41, // [41:41] is the sub-list for extension type_name
+	41, // [41:41] is the sub-list for extension extendee
+	0,  // [0:41] is the sub-list for field type_name
 }
 
 func init() { file_protocolManage_proto_init() }
@@ -2802,7 +3767,7 @@ func file_protocolManage_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_protocolManage_proto_rawDesc), len(file_protocolManage_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   37,
+			NumMessages:   55,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

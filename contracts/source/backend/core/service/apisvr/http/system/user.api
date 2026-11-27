@@ -19,6 +19,7 @@ import "user/self/profile.api" //用户配置相关接口
 import "user/self/tenant.api" //用户操作租户相关功能
 import "user/self/types.api" //用户自相关公共类型
 import "user/self/user.api" //用户信息相关接口
+import "user/self/security.api" //账号首绑与换绑
 import "user/self/accessToken.api" //用户访问令牌相关接口
 import "user/self/thirdparty.api" //第三方客户端绑定相关接口
 import "user/tenant.api" //用户操作租户相关功能

@@ -62,6 +62,7 @@ service TenantManage {
   rpc tenantMenuBackfill(TenantMenuBackfillReq) returns(TenantEmpty); //按应用ID回填所有租户菜单（幂等 upsert）
 
   rpc tenantUserBatchCreate(TenantUserBatchCreateReq) returns(TenantEmpty); //添加用户加入租户
+  rpc tenantUserEnsureJoined(TenantUserEnsureJoinedReq) returns(TenantEmpty); //内部授权链路按企业注册角色幂等补齐成员；企业取鉴权上下文
   rpc tenantUserGetList(TenantUserGetListReq) returns(TenantUserGetListResp); //获取租户用户列表
   rpc tenantUserRoleGetList(TenantUserRoleGetListReq) returns(TenantUserRoleGetListResp); //获取租户用户角色列表
   rpc tenantUserRoleBatchUpdate(TenantUserRoleBatchUpdateReq) returns(TenantEmpty); //更新租户用户的角色列表
@@ -343,6 +344,11 @@ message TenantMenu{
 
 message TenantUserBatchCreateReq{
   repeated UserTenantCore users = 1;
+}
+
+// TenantUserEnsureJoinedReq 仅由已验证业务授权权限的内部调用方使用，不接收角色或企业覆盖值。
+message TenantUserEnsureJoinedReq {
+  repeated int64 userIDs = 1; // 已注册用户ID；去重后按当前企业配置加入
 }
 
 message UserTenantCore{

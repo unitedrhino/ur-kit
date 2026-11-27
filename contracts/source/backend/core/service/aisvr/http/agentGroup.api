@@ -16,8 +16,7 @@ info (
 		authType string `json:"authType,optional"` // 权限类型：user 用户权限 / hook 第三方权限
 		authCode string `json:"authCode,optional"` // 第三方权限认证码
 
-	ID            int64  `json:"id,optional"`            // 助手组ID
-	idString      string `json:"idString,optional"`      // 无损十进制助手组ID
+	ID            int64  `json:"id,optional,string"`            // 助手组ID
 	tenantCode    string `json:"tenantCode,optional"`    // 租户编码，"common"=平台级
 	code          string `json:"code"`                   // 助手组编码（租户内唯一）
 	name          string `json:"name"`                   // 助手组名称
@@ -31,7 +30,7 @@ info (
 	skillIds      string `json:"skillIds,optional"`      // 平台分发Skill ID列表（JSON字符串，供组内Agent复用，不表示Group或Clone拥有learned skills）
 	knowledgeBaseIds string `json:"knowledgeBaseIds,optional"` // 共享知识库ID列表（JSON字符串，供组内Agent复用）
 	status         int64  `json:"status,string,optional"`   // 状态 1-启用 2-禁用
-	defaultAgentId int64  `json:"defaultAgentId,optional"`  // 默认决策AgentID（0=未设置）
+	defaultAgentId int64  `json:"defaultAgentId,optional,string"`  // 默认决策AgentID（0=未设置）
 	createdTime    int64  `json:"createdTime,optional"`     // 创建时间
 	updatedTime    int64  `json:"updatedTime,optional"`     // 更新时间
 }

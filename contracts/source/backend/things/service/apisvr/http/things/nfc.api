@@ -1,0 +1,463 @@
+info ( title: "NFC 官方卡发行与用途" desc: "官方发行准入、账号归属与一次性执行" version: "v1" )
+type (
+ NfcOfficialUsage {
+  Kind string `json:"kind"`
+  FamilyID string `json:"familyID"`
+  ProductID string `json:"productID"`
+  DeviceName string `json:"deviceName"`
+  DeviceLabel string `json:"deviceLabel"`
+  Action *NfcActionCapability `json:"action,optional"`
+  SceneID string `json:"sceneID"`
+  SceneName string `json:"sceneName"`
+  Transport string `json:"transport"`
+ }
+ NfcOfficialOfficialCard {
+  TagID string `json:"tagId"`
+  URI string `json:"uri"`
+  Name string `json:"name"`
+  OwnerID string `json:"ownerID"`
+  State string `json:"state"`
+  Revision int64 `json:"revision"`
+  Binding *NfcOfficialUsage `json:"binding,optional"`
+  CreatedAt int64 `json:"createdAt"`
+  UpdatedAt int64 `json:"updatedAt"`
+ }
+ NfcOfficialOfficialCardPage {
+  List []NfcOfficialOfficialCard `json:"list"`
+  Total int64 `json:"total"`
+ }
+ NfcOfficialOfficialResolution {
+  Card NfcOfficialOfficialCard `json:"card"`
+  Role string `json:"role"`
+  SceneVersion string `json:"sceneVersion"`
+ }
+ NfcOfficialActivateRequest {
+  OperationID string `json:"operationId"`
+  TagID string `json:"tagId"`
+ }
+ NfcOfficialCardUpdateRequest {
+  OperationID string `json:"operationId"`
+  TagID string `json:"tagId"`
+  BaseRevision int64 `json:"baseRevision"`
+  Kind string `json:"kind"`
+  Name string `json:"name"`
+  Binding *NfcOfficialUsage `json:"binding,optional"`
+ }
+ NfcOfficialCardDeleteRequest {
+  OperationID string `json:"operationId"` // 本次解绑的幂等操作标识
+  TagID string `json:"tagId"` // 当前账号持有的官方卡号
+  BaseRevision int64 `json:"baseRevision"` // 用户确认删除时的账号卡修订号
+ }
+ NfcOfficialCardDeleteReceipt {
+  OperationID string `json:"operationId"` // 原解绑操作标识
+  TagID string `json:"tagId"` // 已解除账号归属的卡号
+  Revision int64 `json:"revision"` // 解绑后的归属修订下限，重新激活使用更大版本
+  Deleted bool `json:"deleted"` // 账号归属和当前用途已删除，不代表永久销毁发行卡
+ }
+ NfcOfficialPageRequest {
+  Offset int `json:"offset"`
+  Limit int `json:"limit"`
+ }
+ NfcOfficialSceneListRequest {
+  FamilyID string `json:"familyID"`
+  Offset int `json:"offset"`
+  Limit int `json:"limit"`
+ }
+ NfcOfficialSceneChoice {
+  SceneID string `json:"sceneID"`
+  FamilyID string `json:"familyID"`
+  Name string `json:"name"`
+  Ready bool `json:"ready"`
+  Reason string `json:"reason"`
+  ReasonCode string `json:"reasonCode,optional"` // 受控的场景不可用原因码
+ }
+ NfcOfficialSceneChoicePage {
+  List []NfcOfficialSceneChoice `json:"list"`
+  Total int64 `json:"total"`
+ }
+ NfcOfficialOfficialExecuteRequest {
+  RequestID string `json:"requestId"`
+  TagID string `json:"tagId"`
+  Revision int64 `json:"revision"`
+  SceneVersion string `json:"sceneVersion"`
+  Deadline int64 `json:"deadline"`
+ }
+ NfcOfficialIssuerAccess {
+  Allowed bool `json:"allowed"`
+ }
+ NfcOfficialIssueBatch {
+  BatchID string `json:"batchId"`
+  Name string `json:"name"`
+  Quantity int `json:"quantity"`
+  CreatedAt int64 `json:"createdAt"`
+ }
+ NfcOfficialIssueBatchPage {
+  List []NfcOfficialIssueBatch `json:"list"`
+  Total int64 `json:"total"`
+ }
+ NfcOfficialBatchCreateRequest {
+  OperationID string `json:"operationId"`
+  Name string `json:"name"`
+  Quantity int `json:"quantity"`
+ }
+ NfcOfficialIssueCard {
+  TagID string `json:"tagId"`
+  URI string `json:"uri"`
+  BatchID string `json:"batchId"`
+  State string `json:"state"`
+  Revision int64 `json:"revision"`
+  WriterID string `json:"writerID"`
+  WriterKey string `json:"writerKey,optional"`
+  CreatedAt int64 `json:"createdAt"`
+  UpdatedAt int64 `json:"updatedAt"`
+ }
+ NfcOfficialIssueCardPage {
+  List []NfcOfficialIssueCard `json:"list"`
+  Total int64 `json:"total"`
+ }
+ NfcOfficialIssueListRequest {
+  BatchID string `json:"batchId"`
+  Offset int `json:"offset"`
+  Limit int `json:"limit"`
+ }
+ NfcOfficialIssueReserveRequest {
+  WriterKey string `json:"writerKey,optional"`
+  OperationID string `json:"operationId"`
+  BatchID string `json:"batchId"`
+ }
+ NfcOfficialIssueConfirmRequest {
+  WriterKey string `json:"writerKey,optional"`
+  OperationID string `json:"operationId"`
+  TagID string `json:"tagId"`
+  BaseRevision int64 `json:"baseRevision"`
+  ReadbackURI string `json:"readbackUri"`
+  // 新确认必填；仅历史成功操作重放允许省略。完整回读格式固定为 httpsAarV1。
+  ReadbackFormat string `json:"readbackFormat,optional"`
+  // 新确认必填；完整回读的 AAR 包名固定为 iot.ykwl.vip。
+  ReadbackAndroidPackage string `json:"readbackAndroidPackage,optional"`
+ }
+ NfcOfficialIssueDisableRequest {
+  OperationID string `json:"operationId"`
+  TagID string `json:"tagId"`
+  BaseRevision int64 `json:"baseRevision"`
+  Reason string `json:"reason"`
+ }
+ NfcOfficialIssueAudit {
+  ID string `json:"id"`
+  TagID string `json:"tagId"`
+  BatchID string `json:"batchId"`
+  ActorID string `json:"actorID"`
+  Event string `json:"event"`
+  Reason string `json:"reason"`
+  CreatedAt int64 `json:"createdAt"`
+ }
+ NfcOfficialIssueAuditPage {
+  List []NfcOfficialIssueAudit `json:"list"`
+  Total int64 `json:"total"`
+ }
+ NfcOfficialIssueAuditRequest {
+  TagID string `json:"tagId"`
+  BatchID string `json:"batchId"`
+  Offset int `json:"offset"`
+  Limit int `json:"limit"`
+ }
+ NfcActionCapability {
+  Code string `json:"code"`
+  Name string `json:"name"`
+  Identifier string `json:"identifier"`
+  ActionType string `json:"actionType"`
+  Value string `json:"value"`
+  ProtocolVersion string `json:"protocolVersion"`
+  GroupID string `json:"groupID,optional"` // 新款遥控器组身份，避免删除后槽位复用
+ }
+ NfcDeviceCapability {
+  Transport string `json:"transport,optional"`
+  ProductID string `json:"productID"`
+  DeviceName string `json:"deviceName"`
+  Ready bool `json:"ready"`
+  Reason string `json:"reason"`
+  ReasonCode string `json:"reasonCode,optional"` // 受控不可用原因码
+  FirmwareVersion string `json:"firmwareVersion"`
+  Actions []NfcActionCapability `json:"actions"`
+ }
+ NfcOfficialResolveRequest {
+  TagID string `json:"tagId"`
+ }
+ NfcOfficialCapabilityRequest {
+  FamilyID string `json:"familyID"`
+  ProductID string `json:"productID"`
+  DeviceName string `json:"deviceName"`
+ }
+ NfcOfficialTaskRequest {
+  RequestID string `json:"requestId"`
+ }
+ NfcExecutionResult {
+  RequestId string `json:"requestId"`
+  TaskId string `json:"taskId"`
+  Status string `json:"status"`
+  Message string `json:"message"`
+  ReasonCode string `json:"reasonCode,optional"` // 受控执行失败或结果未知原因
+ }
+ NfcOfficialEmptyRequest {
+ }
+)
+type (
+ NfcAdminCard {
+  TagID string `json:"tagId"`
+  URI string `json:"uri"`
+  BatchID string `json:"batchId"`
+  Name string `json:"name"`
+  Remark string `json:"remark"`
+  IssueState string `json:"issueState"`
+  IssueRevision int64 `json:"issueRevision"`
+  OwnerRevision *int64 `json:"ownerRevision"`
+  OwnerID string `json:"ownerId"`
+  Binding *NfcOfficialUsage `json:"binding"`
+  ConfirmedAt *int64 `json:"confirmedAt"`
+  CreatedAt int64 `json:"createdAt"`
+  UpdatedAt int64 `json:"updatedAt"`
+ }
+ NfcAdminCardPage {
+  List []NfcAdminCard `json:"list"`
+  Total int64 `json:"total"`
+ }
+ NfcAdminBatchCounts {
+  Unwritten int64 `json:"unwritten"`
+  Writing int64 `json:"writing"`
+  Ready int64 `json:"ready"`
+  Disabled int64 `json:"disabled"`
+ }
+ NfcAdminBatch {
+  BatchID string `json:"batchId"`
+  Name string `json:"name"`
+  Quantity int `json:"quantity"`
+  CurrentCount int64 `json:"currentCount"`
+  Counts NfcAdminBatchCounts `json:"counts"`
+  CreatedAt int64 `json:"createdAt"`
+ }
+ NfcAdminBatchPage {
+  List []NfcAdminBatch `json:"list"`
+  Total int64 `json:"total"`
+ }
+ NfcAdminCardListRequest {
+  BatchID string `json:"batchId,optional"`
+  TagID string `json:"tagId,optional"`
+  Keyword string `json:"keyword,optional"`
+  IssueState string `json:"issueState,optional"`
+  OwnerID string `json:"ownerId,optional"`
+  Offset int `json:"offset"`
+  Limit int `json:"limit"`
+ }
+ NfcAdminMutationRequest {
+  OperationID string `json:"operationId"`
+  OperatorRef string `json:"operatorRef"`
+  TagID string `json:"tagId"`
+  BaseIssueRevision int64 `json:"baseIssueRevision"`
+  BaseOwnerRevision *int64 `json:"baseOwnerRevision,optional"`
+  Reason string `json:"reason,optional"`
+ }
+ NfcAdminCardUpdateRequest {
+  OperationID string `json:"operationId"`
+  OperatorRef string `json:"operatorRef"`
+  TagID string `json:"tagId"`
+  BaseIssueRevision int64 `json:"baseIssueRevision"`
+  BaseOwnerRevision *int64 `json:"baseOwnerRevision,optional"`
+  Reason string `json:"reason,optional"`
+  Kind string `json:"kind"`
+  Name string `json:"name,optional"`
+  Remark string `json:"remark,optional"`
+  OwnerID string `json:"ownerId,optional"`
+  Binding *NfcOfficialUsage `json:"binding,optional"`
+ }
+ NfcAdminBatchCreateRequest {
+  OperationID string `json:"operationId"`
+  OperatorRef string `json:"operatorRef"`
+  Name string `json:"name"`
+  Quantity int `json:"quantity"`
+ }
+ NfcAdminCardCreateRequest {
+  OperationID string `json:"operationId"`
+  OperatorRef string `json:"operatorRef"`
+  BatchID string `json:"batchId"`
+  Quantity int `json:"quantity"`
+ }
+ NfcAdminCreateResponse {
+  BatchID string `json:"batchId"`
+  List []NfcAdminCard `json:"list"`
+ }
+ NfcAdminDeleteReceipt {
+  TagID string `json:"tagId"`
+  OperationID string `json:"operationId"`
+  Deleted bool `json:"deleted"`
+ }
+ NfcAdminAudit {
+  ID string `json:"id"`
+  TagID string `json:"tagId"`
+  BatchID string `json:"batchId"`
+  ActorID string `json:"actorId"`
+  OperatorRef string `json:"operatorRef"`
+  OperationID string `json:"operationId"`
+  Event string `json:"event"`
+  Reason string `json:"reason"`
+  Before *NfcAdminCard `json:"before"`
+  After *NfcAdminCard `json:"after"`
+  CreatedAt int64 `json:"createdAt"`
+ }
+ NfcAdminAuditRequest {
+  TagID string `json:"tagId,optional"`
+  BatchID string `json:"batchId,optional"`
+  Offset int `json:"offset"`
+  Limit int `json:"limit"`
+ }
+ NfcAdminAuditPage {
+  List []NfcAdminAudit `json:"list"`
+  Total int64 `json:"total"`
+ }
+ NfcAdminOperationRequest {
+  OperationID string `json:"operationId"`
+ }
+ NfcAdminOperation {
+  OperationID string `json:"operationId"`
+  Found bool `json:"found"`
+  Result map[string]interface{} `json:"result"`
+ }
+ NfcAdminOwnerOptionsRequest {
+  Query string `json:"query,optional"`
+  Offset int `json:"offset"`
+  Limit int `json:"limit"`
+ }
+ NfcAdminOwnerOption {
+  OwnerID string `json:"ownerId"`
+  Name string `json:"name"`
+  Label string `json:"label"`
+ }
+ NfcAdminOwnerOptions {
+  List []NfcAdminOwnerOption `json:"list"`
+  Total int64 `json:"total"`
+ }
+ NfcAdminBindingOptionsRequest {
+  OwnerID string `json:"ownerId"`
+  FamilyID string `json:"familyId,optional"`
+  Offset int `json:"offset"`
+  Limit int `json:"limit"`
+ }
+ NfcAdminFamilyOption {
+  FamilyID string `json:"familyId"`
+  Name string `json:"name"`
+  Label string `json:"label"`
+ }
+ NfcAdminDeviceOption {
+  FamilyID string `json:"familyId"`
+  ProductID string `json:"productId"`
+  DeviceName string `json:"deviceName"`
+  Label string `json:"label"`
+  Ready bool `json:"ready"`
+  Reason string `json:"reason"`
+  Actions []NfcActionCapability `json:"actions"`
+ }
+ NfcAdminDeviceOptions {
+  List []NfcAdminDeviceOption `json:"list"`
+  Total int64 `json:"total"`
+ }
+ NfcAdminBindingOptions {
+  Families []NfcAdminFamilyOption `json:"families"`
+  Devices NfcAdminDeviceOptions `json:"devices"`
+  Scenes NfcOfficialSceneChoicePage `json:"scenes"`
+ }
+)
+@server ( group: things/nfc prefix: /api/v1/things/nfc middleware: CheckTokenWare,InitCtxsWare accessCodePrefix: "thingsNfc" accessNamePrefix: "NFC卡片" accessGroup: "NFC卡片" defaultAuthType: "all" defaultNeedAuth: "true" )
+service api {
+ @doc(summary: "激活官方卡" description: "业务说明：联网核验发行状态并原子认领；同账号返回本人卡，其他账号不得抢占。" authType: "all" group: "things/nfc" resource: "things/nfc" action: "create" recordLogMode: "1")
+ @handler activate
+ post /activate (NfcOfficialActivateRequest) returns (NfcOfficialOfficialCard)
+ @doc(summary: "查询本人卡片" description: "业务说明：按当前账号分页返回官方卡及用途，包含已停用卡，不依赖首页家庭。" authType: "all" group: "things/nfc" resource: "things/nfc" action: "view" recordLogMode: "1")
+ @handler cardGetList
+ post /card-get-list (NfcOfficialPageRequest) returns (NfcOfficialOfficialCardPage)
+ @doc(summary: "查询本人卡片详情" description: "业务说明：仅原所有者查询卡片、用途和当前修订号。" authType: "all" group: "things/nfc" resource: "things/nfc" action: "view" recordLogMode: "1")
+ @handler cardGetOne
+ post /card-get-one (NfcOfficialResolveRequest) returns (NfcOfficialOfficialCard)
+ @doc(summary: "修改卡片名称或用途" description: "业务说明：使用操作ID幂等和修订号CAS改名、替换用途或清除用途，保留卡号与账号归属。" authType: "all" group: "things/nfc" resource: "things/nfc" action: "update" recordLogMode: "1")
+ @handler cardUpdate
+ post /card-update (NfcOfficialCardUpdateRequest) returns (NfcOfficialOfficialCard)
+ @doc(summary: "从当前账号删除卡片" description: "业务说明：仅当前卡主按操作ID幂等及账号卡修订号CAS解除账号归属并清除用途，保留官方发行与历史记录；可重新碰卡激活。重放仅返回原解绑回执，不删除后续重新激活的归属。" authType: "all" group: "things/nfc" resource: "things/nfc" action: "delete" recordLogMode: "1")
+ @handler cardDelete
+ post /card-delete (NfcOfficialCardDeleteRequest) returns (NfcOfficialCardDeleteReceipt)
+ @doc(summary: "查询设备快捷能力" description: "业务说明：按显式目标家庭、设备真实能力及调用者控制权限返回可用动作。" authType: "all" group: "things/nfc" resource: "things/nfc" action: "view" recordLogMode: "1")
+ @handler capabilityGetOne
+ post /capability-get-one (NfcOfficialCapabilityRequest) returns (NfcDeviceCapability)
+ @doc(summary: "查询可关联的一键执行" description: "业务说明：分页读取目标家庭现有云端一键执行，不支持的动作返回不可选原因。" authType: "all" group: "things/nfc" resource: "things/nfc" action: "view" recordLogMode: "1")
+ @handler sceneGetList
+ post /scene-get-list (NfcOfficialSceneListRequest) returns (NfcOfficialSceneChoicePage)
+ @doc(summary: "解析卡片当前用途" description: "业务说明：只读校验官方发行状态、用途、版本及每个目标权限，不代执行。" authType: "all" group: "things/nfc" resource: "things/nfc" action: "view" recordLogMode: "1")
+ @handler resolveGetOne
+ post /resolve-get-one (NfcOfficialResolveRequest) returns (NfcOfficialOfficialResolution)
+ @doc(summary: "提交一次性NFC执行" description: "业务说明：固定卡片修订与场景版本，持久化消费后仅执行一次即时云端控制，禁止缓存补投。" authType: "all" group: "things/nfc" resource: "things/nfc" action: "operate" recordLogMode: "1")
+ @handler execute
+ post /execute (NfcOfficialOfficialExecuteRequest) returns (NfcExecutionResult)
+ @doc(summary: "查询NFC执行结果" description: "业务说明：仅查询当前调用者的已消费任务，不重新发送命令。" authType: "all" group: "things/nfc" resource: "things/nfc" action: "view" recordLogMode: "1")
+ @handler taskGetOne
+ post /task-get-one (NfcOfficialTaskRequest) returns (NfcExecutionResult)
+ @doc(summary: "查询发卡资格" description: "业务说明：使用服务端认证的nfc_issuer角色或平台管理员身份判断发卡资格。" authType: "all" group: "things/nfc" resource: "things/nfc" action: "view" recordLogMode: "1")
+ @handler issuerAccessGetOne
+ post /issuer/access-get-one (NfcOfficialEmptyRequest) returns (NfcOfficialIssuerAccess)
+ @doc(summary: "创建发行批次" description: "业务说明：已授权员工或Pad服务创建批次并由服务端安全随机分配卡号。" authType: "all" group: "things/nfc" resource: "things/nfc" action: "create" recordLogMode: "1")
+ @handler issuerBatchCreate
+ post /issuer/batch-create (NfcOfficialBatchCreateRequest) returns (NfcOfficialIssueBatch)
+ @doc(summary: "查询发行批次" description: "业务说明：发卡人员分页查询本租户发行批次。" authType: "all" group: "things/nfc" resource: "things/nfc" action: "view" recordLogMode: "1")
+ @handler issuerBatchGetList
+ post /issuer/batch-get-list (NfcOfficialPageRequest) returns (NfcOfficialIssueBatchPage)
+ @doc(summary: "查询批次卡片" description: "业务说明：发卡人员查询卡片写入进度、终端归属和停用状态。" authType: "all" group: "things/nfc" resource: "things/nfc" action: "view" recordLogMode: "1")
+ @handler issuerCardGetList
+ post /issuer/card-get-list (NfcOfficialIssueListRequest) returns (NfcOfficialIssueCardPage)
+ @doc(summary: "领取或恢复写卡进度" description: "业务说明：按认证服务账号和writerKey隔离终端，同终端恢复原卡号，新的终端独立分配。" authType: "all" group: "things/nfc" resource: "things/nfc" action: "operate" recordLogMode: "1")
+ @handler issuerReserve
+ post /issuer/reserve (NfcOfficialIssueReserveRequest) returns (NfcOfficialIssueCard)
+ @doc(summary: "确认实际写卡回读" description: "业务说明：核验预留人员与终端、修订号和实际回读URI一致后才允许激活。" authType: "all" group: "things/nfc" resource: "things/nfc" action: "operate" recordLogMode: "1")
+ @handler issuerConfirm
+ post /issuer/confirm (NfcOfficialIssueConfirmRequest) returns (NfcOfficialIssueCard)
+ @doc(summary: "停用发行卡" description: "业务说明：发行权限人员按修订号停用卡片并记录原因，同时推进账号卡修订。" authType: "all" group: "things/nfc" resource: "things/nfc" action: "update" recordLogMode: "1")
+ @handler issuerDisable
+ post /issuer/disable (NfcOfficialIssueDisableRequest) returns (NfcOfficialIssueCard)
+ @doc(summary: "查询发卡操作记录" description: "业务说明：分页查询发行、认领、用途变化及停用审计记录。" authType: "all" group: "things/nfc" resource: "things/nfc" action: "view" recordLogMode: "1")
+ @handler issuerAuditGetList
+ post /issuer/audit-get-list (NfcOfficialIssueAuditRequest) returns (NfcOfficialIssueAuditPage)
+ @doc(summary: "创建管理批次" description: "业务说明：仅本租户nfc_manager或平台root；管理变更使用操作ID与发行/账号双修订，writing禁止变更；只读候选不发送设备指令。" authType: "all" group: "things/nfc" resource: "things/nfc" action: "create" recordLogMode: "1")
+ @handler adminBatchCreate
+ post /admin/batch-create (NfcAdminBatchCreateRequest) returns (NfcAdminCreateResponse)
+ @doc(summary: "查询管理批次与状态统计" description: "业务说明：仅本租户nfc_manager或平台root；管理变更使用操作ID与发行/账号双修订，writing禁止变更；只读候选不发送设备指令。" authType: "all" group: "things/nfc" resource: "things/nfc" action: "view" recordLogMode: "1")
+ @handler adminBatchGetList
+ post /admin/batch-get-list (NfcOfficialPageRequest) returns (NfcAdminBatchPage)
+ @doc(summary: "追加批次卡片" description: "业务说明：仅本租户nfc_manager或平台root；管理变更使用操作ID与发行/账号双修订，writing禁止变更；只读候选不发送设备指令。" authType: "all" group: "things/nfc" resource: "things/nfc" action: "create" recordLogMode: "1")
+ @handler adminCardCreate
+ post /admin/card-create (NfcAdminCardCreateRequest) returns (NfcAdminCreateResponse)
+ @doc(summary: "查询管理卡片" description: "业务说明：仅本租户nfc_manager或平台root；管理变更使用操作ID与发行/账号双修订，writing禁止变更；只读候选不发送设备指令。" authType: "all" group: "things/nfc" resource: "things/nfc" action: "view" recordLogMode: "1")
+ @handler adminCardGetList
+ post /admin/card-get-list (NfcAdminCardListRequest) returns (NfcAdminCardPage)
+ @doc(summary: "查询管理卡片详情" description: "业务说明：仅本租户nfc_manager或平台root；管理变更使用操作ID与发行/账号双修订，writing禁止变更；只读候选不发送设备指令。" authType: "all" group: "things/nfc" resource: "things/nfc" action: "view" recordLogMode: "1")
+ @handler adminCardGetOne
+ post /admin/card-get-one (NfcOfficialResolveRequest) returns (NfcAdminCard)
+ @doc(summary: "修改卡片元信息或账号用途" description: "业务说明：仅本租户nfc_manager或平台root；管理变更使用操作ID与发行/账号双修订，writing禁止变更；只读候选不发送设备指令。" authType: "all" group: "things/nfc" resource: "things/nfc" action: "update" recordLogMode: "1")
+ @handler adminCardUpdate
+ post /admin/card-update (NfcAdminCardUpdateRequest) returns (NfcAdminCard)
+ @doc(summary: "停用管理卡片" description: "业务说明：仅本租户nfc_manager或平台root；管理变更使用操作ID与发行/账号双修订，writing禁止变更；只读候选不发送设备指令。" authType: "all" group: "things/nfc" resource: "things/nfc" action: "update" recordLogMode: "1")
+ @handler adminCardDisable
+ post /admin/card-disable (NfcAdminMutationRequest) returns (NfcAdminCard)
+ @doc(summary: "恢复卡片并保留原绑定" description: "业务说明：仅本租户nfc_manager或平台root；管理变更使用操作ID与发行/账号双修订，writing禁止变更；只读候选不发送设备指令。" authType: "all" group: "things/nfc" resource: "things/nfc" action: "update" recordLogMode: "1")
+ @handler adminCardRestore
+ post /admin/card-restore (NfcAdminMutationRequest) returns (NfcAdminCard)
+ @doc(summary: "硬删除卡片并永久保留卡号登记" description: "业务说明：仅本租户nfc_manager或平台root；管理变更使用操作ID与发行/账号双修订，writing禁止变更；只读候选不发送设备指令。" authType: "all" group: "things/nfc" resource: "things/nfc" action: "delete" recordLogMode: "1")
+ @handler adminCardDelete
+ post /admin/card-delete (NfcAdminMutationRequest) returns (NfcAdminDeleteReceipt)
+ @doc(summary: "查询本租户有效账号脱敏候选" description: "业务说明：仅本租户nfc_manager或平台root；管理变更使用操作ID与发行/账号双修订，writing禁止变更；只读候选不发送设备指令。" authType: "all" group: "things/nfc" resource: "things/nfc" action: "view" recordLogMode: "1")
+ @handler adminOwnerOptions
+ post /admin/owner-options (NfcAdminOwnerOptionsRequest) returns (NfcAdminOwnerOptions)
+ @doc(summary: "查询指定账号真实可控用途候选" description: "业务说明：仅本租户nfc_manager或平台root；管理变更使用操作ID与发行/账号双修订，writing禁止变更；只读候选不发送设备指令。" authType: "all" group: "things/nfc" resource: "things/nfc" action: "view" recordLogMode: "1")
+ @handler adminBindingOptions
+ post /admin/binding-options (NfcAdminBindingOptionsRequest) returns (NfcAdminBindingOptions)
+ @doc(summary: "查询管理变更前后审计" description: "业务说明：仅本租户nfc_manager或平台root；管理变更使用操作ID与发行/账号双修订，writing禁止变更；只读候选不发送设备指令。" authType: "all" group: "things/nfc" resource: "things/nfc" action: "view" recordLogMode: "1")
+ @handler adminAuditGetList
+ post /admin/audit-get-list (NfcAdminAuditRequest) returns (NfcAdminAuditPage)
+ @doc(summary: "查询同身份管理操作回执" description: "业务说明：仅本租户nfc_manager或平台root；管理变更使用操作ID与发行/账号双修订，writing禁止变更；只读候选不发送设备指令。" authType: "all" group: "things/nfc" resource: "things/nfc" action: "view" recordLogMode: "1")
+ @handler adminOperationGetOne
+ post /admin/operation-get-one (NfcAdminOperationRequest) returns (NfcAdminOperation)
+}

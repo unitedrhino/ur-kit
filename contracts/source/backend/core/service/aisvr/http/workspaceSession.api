@@ -2,7 +2,7 @@ syntax = "v1"
 
 // WorkspaceSessionItem 是当前范围会话元数据。
 type WorkspaceSessionItem {
- ID int64 `json:"id"` // 数据库标识
+ ID int64 `json:"id,string"` // 数据库标识
  sessionID string `json:"sessionID"` // 会话标识
  title string `json:"title"` // 标题
  status int64 `json:"status,string"` // 原始生命周期
@@ -12,7 +12,7 @@ type WorkspaceSessionItem {
  completionState string `json:"completionState"` // 用户整理状态
  parentSessionID string `json:"parentSessionID"` // 来源会话
  parentTurnIndex int32 `json:"parentTurnIndex"` // 来源截止轮次
- parentSummaryID int64 `json:"parentSummaryID"` // 来源最大摘要主键
+ parentSummaryID int64 `json:"parentSummaryID,string"` // 来源最大摘要主键
 }
 type WorkspaceSessionListReq {
  page PageInfo `json:"page,optional"` // 默认20最大100
@@ -27,7 +27,7 @@ type WorkspaceSessionReadReq {
  sessionID string `json:"sessionID"` // 目标会话
  page PageInfo `json:"page,optional"` // 原始轮次分页
  untilTurnIndex int32 `json:"untilTurnIndex,optional"` // 来源轮次上限
- maxSummaryID int64 `json:"maxSummaryID,optional"` // 来源摘要主键上限
+ maxSummaryID int64 `json:"maxSummaryID,optional,string"` // 来源摘要主键上限
 }
 type WorkspaceSessionTurn {
  sourceSessionID string `json:"sourceSessionID"` // 来源会话

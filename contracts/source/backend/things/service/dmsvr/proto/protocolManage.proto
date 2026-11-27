@@ -86,6 +86,21 @@ service ProtocolManage {
   // 协议运行时配置（启动时按需获取）
   rpc protocolRuntimeConfigGetOne(ProtocolRuntimeConfigGetReq) returns (ProtocolRuntimeConfigResp);
 
+  // 企业或项目协议配置只返回脱敏后的字段和密钥存在状态。
+  rpc protocolScopeConfigGet(ProtocolScopeConfigKey) returns (ProtocolScopeConfigView);
+  rpc protocolScopeConfigSave(ProtocolScopeConfigSaveReq) returns (ProtocolScopeConfigView);
+  // 验证范围后签发一次性连通检查凭证。
+  rpc protocolScopeCheckGrant(ProtocolScopeCheckGrantReq) returns (ProtocolScopeCheckGrantResp);
+  // 多实例入口区分旧默认配置与新增实例；调用者需具备对应范围权限。
+  rpc protocolScopeInstanceList(ProtocolScopeConfigKey) returns (ProtocolScopeInstanceListResp);
+  rpc protocolScopeInstanceCreate(ProtocolScopeInstanceCreateReq) returns (ProtocolScopeInstance);
+  // 将已绑定小米协议的产品关联到同范围账号实例。
+  rpc protocolScopeProductBind(ProtocolScopeProductBindReq) returns (ProtocolManageEmpty);
+  // 发起小米账号授权，state 与用户、范围及配置版本绑定。
+  rpc protocolOAuthBegin(ProtocolOAuthBeginReq) returns (ProtocolOAuthBeginResp);
+  // 校验一次性 state 后兑换授权码并按版本保存。
+  rpc protocolOAuthComplete(ProtocolOAuthCompleteReq) returns (ProtocolScopeConfigView);
+
   //===== 协议容器镜像管理 =====
   rpc protocolImagePull(ProtocolImagePullReq) returns (ProtocolManageEmpty);
   rpc protocolContainerInstall(ProtocolContainerInstallReq) returns (ProtocolManageWithID);
@@ -117,6 +132,16 @@ message ProtocolInfo{
   map<string,string> envVars =18; // 环境变量
   int64 isBuiltin =19; // 是否内置 1:是 2:否
   string deployStatus =20; // 部署状态: notInstalled/downloaded/running/stopped
+  ProtocolScopeCapabilities scopeCapabilities = 21; // 企业、项目配置能力；未声明时保留旧协议行为
+}
+
+// ProtocolScopeCapabilities 描述企业与项目各自支持情况和配置字段。
+message ProtocolScopeCapabilities {
+  bool enterpriseSupported = 1; // 是否支持企业级配置
+  repeated ProtocolConfigField enterpriseFields = 2; // 企业级配置字段
+  bool projectSupported = 3; // 是否支持项目级配置
+  repeated ProtocolConfigField projectFields = 4; // 项目级配置字段
+  bool platformConfigDisabled = 5; // 是否关闭平台级业务配置入口；未声明时保留旧行为
 }
 
 // ProtocolConfigField 协议配置字段（与 domain/protocol.ConfigField 一一对应）
@@ -151,6 +176,7 @@ message ProtocolConfig{
   google.protobuf.StringValue desc =5;        //描述（wrapper，支持清空）
   int64 createdTime =6;                       //创建时间
   int64 updatedTime =7;                       //更新时间
+  map<string,bool> secretSet =8;              //敏感字段是否已配置，不包含字段值
 }
 
 // ProtocolConfigGetListReq 协议配置列表查询请求
@@ -348,3 +374,65 @@ message ProtocolContainerStatusResp{
   string containerID =2;
   string image =3;
 }
+
+// ProtocolScopeConfigKey 指定配置层级、项目、协议及可选平台实例，企业由认证身份确定。
+message ProtocolScopeConfigKey {
+  string scope = 1;
+  int64 projectID = 2;
+  string protocolCode = 3;
+  int64 configID = 4;
+}
+
+// ProtocolScopeConfigSaveReq 按期望版本保存声明的配置字段。
+message ProtocolScopeConfigSaveReq {
+  ProtocolScopeConfigKey key = 1;
+  map<string, string> values = 2;
+  int64 expectedRevision = 3;
+  string name = 4; // 配置名称；空表示保留原名称，兼容旧客户端。
+}
+
+// ProtocolScopeCheckGrantReq 指定已保存配置及版本。
+message ProtocolScopeCheckGrantReq { ProtocolScopeConfigKey key = 1; int64 revision = 2; }
+// ProtocolScopeCheckGrantResp 返回仅供可信网关消费的一次性凭证。
+message ProtocolScopeCheckGrantResp { string grant = 1; string tenantCode = 2; int64 userID = 3; }
+
+// ProtocolScopeConfigView 不返回任何密钥值。
+message ProtocolScopeConfigView {
+  map<string, string> values = 1;
+  map<string, bool> secretSet = 2;
+  int64 revision = 3;
+  bool exists = 4;
+}
+
+// ProtocolScopeInstance 是默认或新增配置的脱敏视图；ID 0 为旧默认实例。
+message ProtocolScopeInstance {
+  int64 configID = 1;
+  ProtocolScopeConfigView view = 2;
+  string name = 3;
+}
+
+// ProtocolScopeInstanceCreateReq 创建具名的新增实例。
+message ProtocolScopeInstanceCreateReq {
+  ProtocolScopeConfigKey key = 1;
+  string name = 2;
+  map<string, string> values = 3;
+}
+
+// ProtocolScopeInstanceListResp 返回当前授权范围内的配置实例。
+message ProtocolScopeInstanceListResp { repeated ProtocolScopeInstance list = 1; }
+
+// ProtocolScopeProductBindReq 指定目标实例版本和读取时的产品原绑定，避免覆盖并发修改。
+message ProtocolScopeProductBindReq {
+  ProtocolScopeConfigKey key = 1;
+  string productID = 2;
+  int64 expectedRevision = 3;
+  string expectedClientID = 4;
+  int64 expectedConfigID = 5;
+}
+
+// ProtocolOAuthBeginReq 指定企业或项目级授权目标。
+message ProtocolOAuthBeginReq { ProtocolScopeConfigKey key = 1; }
+// ProtocolOAuthBeginResp 返回授权地址、一次性状态及当前配置版本。
+message ProtocolOAuthBeginResp { string url = 1; string state = 2; int64 revision = 3; }
+// ProtocolOAuthCompleteReq 提供授权回调及发起时的原始版本。
+message ProtocolOAuthCompleteReq { ProtocolScopeConfigKey key = 1; string state = 2; string code = 3; int64 expectedRevision = 4; }

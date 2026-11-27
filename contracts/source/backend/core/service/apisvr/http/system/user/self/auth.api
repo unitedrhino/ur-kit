@@ -13,6 +13,30 @@ info (
 	middleware:       InitCtxsWare
 )
 service api {
+ @doc(
+  summary: "创建微信小程序扫码登录会话"
+  description: "业务说明：依据当前应用的小程序配置创建五分钟扫码会话，仅向电脑返回查询凭证，二维码只携带手机票据。"
+  authType: "public"
+  group: "system/user/self"
+  resource: "system/user/self"
+  action: "login"
+  recordLogMode: "3"
+ )
+ @handler wxMiniQrStart
+ post /wx-mini-qr/start (UserWxMiniQrStartReq) returns (UserWxMiniQrResp)
+
+ @doc(
+  summary: "查询或兑换微信小程序扫码登录结果"
+  description: "业务说明：电脑携带独立查询凭证获取状态、取消会话或一次性兑换标准 Web 登录结果，不能提交手机确认动作。"
+  authType: "public"
+  group: "system/user/self"
+  resource: "system/user/self"
+  action: "login"
+  recordLogMode: "3"
+ )
+ @handler wxMiniQrPoll
+ post /wx-mini-qr/poll (UserWxMiniQrPollReq) returns (UserWxMiniQrResp)
+
 	@doc(
 	    summary: "获取验证码"
 	    description: "生成图形验证码，用于登录、注册等需要人机验证的场景，验证码5分钟内有效，返回base64编码的图片和验证码ID"
@@ -96,4 +120,28 @@ service api {
 	)
 	@handler forgetPwd
 	post /forget-pwd (UserForgetPwdReq)
+
+ @doc(
+  summary: "查看微信绑定确认信息"
+  description: "业务说明：手机凭短期票据查看接收绑定的账号与渠道，不获取登录态。"
+  authType: "public"
+  group: "system/user/self"
+  resource: "system/user/self"
+  action: "view"
+  recordLogMode: "3"
+ )
+ @handler thirdBindingSessionGetOne
+ post /third-binding/session/get-one (ThirdBindingStateReq) returns (ThirdBindingResp)
+
+ @doc(
+  summary: "确认微信小程序绑定授权"
+  description: "业务说明：手机显式确认后以当前微信授权码证明身份，不自动登录或转移其他账号绑定。"
+  authType: "public"
+  group: "system/user/self"
+  resource: "system/user/self"
+  action: "update"
+  recordLogMode: "3"
+ )
+ @handler thirdBindingApprove
+ post /third-binding/approve (ThirdBindingApproveReq) returns (ThirdBindingResp)
 }

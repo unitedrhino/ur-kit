@@ -19,6 +19,19 @@ message UserDeviceWithID{
   int64 id = 1; // ID值
 }
 
+// UserDeviceCallGrantSetReq 是设备主人对指定分享的明确授权决定。
+message UserDeviceCallGrantSetReq {
+  int64 shareID = 1; // 已存在的分享记录 ID。
+  bool voice = 2; // 允许语音通话。
+  bool video = 3; // 允许视频通话。
+}
+
+// UserDeviceCallGrantView 仅表示当前有效授权，不能代表设备在线或通话已连接。
+message UserDeviceCallGrantView {
+  bool voice = 1; // 当前可使用语音。
+  bool video = 2; // 当前可使用视频。
+}
+
 // UserDeviceWithIDCode 带ID和Code的消息
 // 定义包含ID和编码的消息类型
 message UserDeviceWithIDCode{
@@ -36,6 +49,10 @@ service userDevice{
   rpc userDeviceShareCreate(UserDeviceShareInfo)returns(UserDeviceWithID);
   //更新权限
   rpc userDeviceShareUpdate(UserDeviceShareInfo)returns(UserDeviceEmpty);
+  // 设备主人独立设置已分享用户的语音和视频通话权限。
+  rpc userDeviceCallGrantSet(UserDeviceCallGrantSetReq) returns (UserDeviceEmpty);
+  // 设备主人读取当前分享的有效通话权限。
+  rpc userDeviceCallGrantGet(UserDeviceWithID) returns (UserDeviceCallGrantView);
   //取消分享设备
   rpc userDeviceShareDelete(UserDeviceShareGetOneReq)returns(UserDeviceEmpty);
   //取消分享设备

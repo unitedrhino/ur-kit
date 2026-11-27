@@ -120,14 +120,14 @@ type UserCompletionsReq {
 	stream           bool          `json:"stream,optional"`           // 是否流式返回（SSE）
 	outputModalities []string      `json:"outputModalities,optional"` // 输出模态：text / audio，默认 ["text"]
 	tools            []ToolDef     `json:"tools,optional"`            // 前端注册的工具定义列表
-	toolID           int64         `json:"toolID,optional"`           // 工具ID（用于工具编辑场景，注入文件操作工具）
+	toolID           int64         `json:"toolID,optional,string"`           // 工具ID（用于工具编辑场景，注入文件操作工具）
 }
 
 // ToolDevCompletionsReq 工具编辑对话请求（专用于 AI 工具开发场景）
 type ToolDevCompletionsReq {
 	sessionID  string        `json:"sessionID,optional"`  // 会话ID（为空自动生成）
 	messages   []ChatMessage `json:"messages"`              // 对话消息列表
-	toolID     int64         `json:"toolID,optional"`       // 工具ID（首次需传，后续可从 session 恢复）
+	toolID     int64         `json:"toolID,optional,string"`       // 工具ID（首次需传，后续可从 session 恢复）
 	cloneID    int64         `json:"cloneID,string,optional"` // 项目级分身ID；字符串避免浏览器精度丢失
 	stream     bool          `json:"stream,optional"`       // 是否流式返回（SSE）
 }
@@ -135,8 +135,8 @@ type ToolDevCompletionsReq {
 // ChatCompletionsReq 文字对话请求
 type ChatCompletionsReq {
  resultContext *ChatResultContext `json:"resultContext,optional"` // 继续提问的结果引用
-	agentID          int64         `json:"agentID,optional"`          // 助手ID（0=裸LLM调用，不注入任何上下文）
-	cloneID          int64         `json:"cloneID,optional"`          // 分身ID（agentID=0 时忽略）
+	agentID          int64         `json:"agentID,optional,string"`          // 助手ID（0=裸LLM调用，不注入任何上下文）
+	cloneID          int64         `json:"cloneID,optional,string"`          // 分身ID（agentID=0 时忽略）
 	sessionID        string        `json:"sessionID,optional"`        // 会话ID（agentID=0 时忽略）
 	messages         []ChatMessage `json:"messages"`                  // 对话消息列表
 	modelType        string        `json:"modelType,optional"`        // LLM 模型类型（agentID=0 时生效，默认 "small"）
@@ -147,7 +147,7 @@ type ChatCompletionsReq {
 	outputModalities []string      `json:"outputModalities,optional"` // 输出模态：text / audio，默认 ["text"]
 	audioConfig      *AudioConfig  `json:"audioConfig,optional"`      // 音频输出配置（outputModalities 含 audio 时生效）
 	tools            []ToolDef     `json:"tools,optional"`            // 前端注册的工具定义列表（agentID=0 时忽略）
-	toolID           int64         `json:"toolID,optional"`           // 工具ID（agentID=0 时忽略）
+	toolID           int64         `json:"toolID,optional,string"`           // 工具ID（agentID=0 时忽略）
 	cloneAutoResolved bool        `json:"cloneAutoResolved,optional"` // 分身由服务端按 assistantCode 自动解析（内部透传，客户端无需传）
 }
 

@@ -1,0 +1,1155 @@
+{
+  "components": {
+    "schemas": {
+      "ArchiveReq": {
+        "properties": {
+          "id": {
+            "description": " 要归档的资产。",
+            "type": "string"
+          },
+          "version": {
+            "description": " 当前版本，防止覆盖并发换绑。",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "version"
+        ],
+        "title": "ArchiveReq",
+        "type": "object"
+      },
+      "AssetInfo": {
+        "properties": {
+          "category": {
+            "description": " 分类编码。",
+            "type": "string"
+          },
+          "destination": {
+            "description": " 选填终点名称。",
+            "type": "string"
+          },
+          "deviceName": {
+            "description": " 当前设备编号，保留前导零。",
+            "type": "string"
+          },
+          "end": {
+            "$ref": "#/components/schemas/Position"
+          },
+          "id": {
+            "description": " 平台业务资产字符串 ID，新增时为空。",
+            "type": "string"
+          },
+          "name": {
+            "description": " 资产名称。",
+            "type": "string"
+          },
+          "origin": {
+            "description": " 选填起点名称。",
+            "type": "string"
+          },
+          "productID": {
+            "description": " 当前设备产品 ID，解绑时与设备名同时为空。",
+            "type": "string"
+          },
+          "projectID": {
+            "description": " 所属项目。",
+            "type": "string"
+          },
+          "start": {
+            "$ref": "#/components/schemas/Position"
+          },
+          "tenantCode": {
+            "description": " 响应中的所属企业，写入取可信上下文。",
+            "type": "string"
+          },
+          "version": {
+            "description": " 乐观锁版本，更新时须与读取版本一致。",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "category",
+          "projectID"
+        ],
+        "title": "AssetInfo",
+        "type": "object"
+      },
+      "AssetListReq": {
+        "properties": {
+          "page": {
+            "$ref": "#/components/schemas/PageInfo"
+          }
+        },
+        "title": "AssetListReq",
+        "type": "object"
+      },
+      "AssetListResp": {
+        "properties": {
+          "list": {
+            "description": " 当前企业与项目可见资产。",
+            "items": {
+              "$ref": "#/components/schemas/AssetInfo"
+            },
+            "type": "array"
+          },
+          "total": {
+            "description": " 资产总数。",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "list",
+          "total"
+        ],
+        "title": "AssetListResp",
+        "type": "object"
+      },
+      "DeviceInfo": {
+        "properties": {
+          "alias": {
+            "description": " 设备别名。",
+            "type": "string"
+          },
+          "battery": {
+            "description": " 最新电量，缺失时为空。",
+            "format": "double",
+            "type": "number"
+          },
+          "deviceName": {
+            "description": " 设备字符串标识。",
+            "type": "string"
+          },
+          "humidity": {
+            "description": " 最新湿度，缺失时为空。",
+            "format": "double",
+            "type": "number"
+          },
+          "lastIP": {
+            "description": " 基础连接 IP。",
+            "type": "string"
+          },
+          "online": {
+            "description": " 平台在线状态。",
+            "format": "boolean",
+            "type": "boolean"
+          },
+          "position": {
+            "$ref": "#/components/schemas/Position"
+          },
+          "productID": {
+            "description": " 产品字符串标识。",
+            "type": "string"
+          },
+          "projectID": {
+            "description": " 设备所属项目。",
+            "type": "string"
+          },
+          "puf": {
+            "description": " 最新 PUF，缺失时为空。",
+            "type": "string"
+          },
+          "signal": {
+            "description": " 最新信号，缺失时为空。",
+            "format": "double",
+            "type": "number"
+          },
+          "speed": {
+            "description": " 最新速度，缺失时为空。",
+            "format": "double",
+            "type": "number"
+          },
+          "stale": {
+            "description": " 未定位或距接收超过 30 分钟。",
+            "format": "boolean",
+            "type": "boolean"
+          },
+          "temperature": {
+            "description": " 最新温度，缺失时为空。",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "productID",
+          "deviceName",
+          "alias",
+          "projectID",
+          "lastIP",
+          "online",
+          "stale"
+        ],
+        "title": "DeviceInfo",
+        "type": "object"
+      },
+      "DeviceListReq": {
+        "properties": {
+          "page": {
+            "$ref": "#/components/schemas/PageInfo"
+          }
+        },
+        "title": "DeviceListReq",
+        "type": "object"
+      },
+      "DeviceListResp": {
+        "properties": {
+          "list": {
+            "description": " 平台新接入设备自动出现在列表中。",
+            "items": {
+              "$ref": "#/components/schemas/DeviceInfo"
+            },
+            "type": "array"
+          },
+          "total": {
+            "description": " 设备总数。",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "list",
+          "total"
+        ],
+        "title": "DeviceListResp",
+        "type": "object"
+      },
+      "Empty": {
+        "title": "Empty",
+        "type": "object"
+      },
+      "PageInfo": {
+        "properties": {
+          "page": {
+            "description": " 页码，从 1 开始。",
+            "format": "int64",
+            "type": "integer"
+          },
+          "pageSize": {
+            "description": " 每页条数，最大 200。",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "title": "PageInfo",
+        "type": "object"
+      },
+      "Position": {
+        "properties": {
+          "coordinateSystem": {
+            "description": " 固定为 GCJ02。",
+            "type": "string"
+          },
+          "latitude": {
+            "description": " GCJ-02 纬度。",
+            "format": "double",
+            "type": "number"
+          },
+          "longitude": {
+            "description": " GCJ-02 经度。",
+            "format": "double",
+            "type": "number"
+          },
+          "receivedTime": {
+            "description": " 平台接收毫秒时间戳。",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "longitude",
+          "latitude",
+          "receivedTime",
+          "coordinateSystem"
+        ],
+        "title": "Position",
+        "type": "object"
+      },
+      "ShipmentArchiveReq": {
+        "properties": {
+          "id": {
+            "description": " 任务 ID。",
+            "type": "string"
+          },
+          "version": {
+            "description": " 当前版本。",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "version"
+        ],
+        "title": "ShipmentArchiveReq",
+        "type": "object"
+      },
+      "ShipmentInfo": {
+        "properties": {
+          "arrivalTime": {
+            "description": " 实际到达时间。",
+            "format": "int64",
+            "type": "integer"
+          },
+          "assetID": {
+            "description": " 关联资产 ID。",
+            "type": "string"
+          },
+          "departureTime": {
+            "description": " 实际发运时间。",
+            "format": "int64",
+            "type": "integer"
+          },
+          "destination": {
+            "description": " 终点名称。",
+            "type": "string"
+          },
+          "end": {
+            "$ref": "#/components/schemas/Position"
+          },
+          "id": {
+            "description": " 运输任务 ID。",
+            "type": "string"
+          },
+          "mode": {
+            "description": " 运输方式。",
+            "type": "string"
+          },
+          "origin": {
+            "description": " 起点名称。",
+            "type": "string"
+          },
+          "plannedDepartureTime": {
+            "description": " 计划发运时间。",
+            "format": "int64",
+            "type": "integer"
+          },
+          "projectID": {
+            "description": " 所属项目。",
+            "type": "string"
+          },
+          "start": {
+            "$ref": "#/components/schemas/Position"
+          },
+          "status": {
+            "description": " 待发运、运输中或已到达。",
+            "type": "string"
+          },
+          "trackCount": {
+            "description": " 已保存轨迹点数量。",
+            "format": "int64",
+            "type": "integer"
+          },
+          "version": {
+            "description": " 乐观锁版本。",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "assetID",
+          "projectID",
+          "mode",
+          "status",
+          "trackCount"
+        ],
+        "title": "ShipmentInfo",
+        "type": "object"
+      },
+      "ShipmentListReq": {
+        "properties": {
+          "assetID": {
+            "description": " 按资产筛选。",
+            "type": "string"
+          },
+          "page": {
+            "$ref": "#/components/schemas/PageInfo"
+          },
+          "status": {
+            "description": " 按状态筛选。",
+            "type": "string"
+          }
+        },
+        "title": "ShipmentListReq",
+        "type": "object"
+      },
+      "ShipmentListResp": {
+        "properties": {
+          "list": {
+            "description": " 当前企业可见任务。",
+            "items": {
+              "$ref": "#/components/schemas/ShipmentInfo"
+            },
+            "type": "array"
+          },
+          "total": {
+            "description": " 任务总数。",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "list",
+          "total"
+        ],
+        "title": "ShipmentListResp",
+        "type": "object"
+      },
+      "ShipmentSaveReq": {
+        "properties": {
+          "assetID": {
+            "description": " 关联资产 ID。",
+            "type": "string"
+          },
+          "destination": {
+            "description": " 终点名称。",
+            "type": "string"
+          },
+          "end": {
+            "$ref": "#/components/schemas/Position"
+          },
+          "id": {
+            "description": " 更新时的任务 ID。",
+            "type": "string"
+          },
+          "mode": {
+            "description": " 运输方式。",
+            "type": "string"
+          },
+          "origin": {
+            "description": " 起点名称。",
+            "type": "string"
+          },
+          "plannedDepartureTime": {
+            "description": " 计划发运时间。",
+            "format": "int64",
+            "type": "integer"
+          },
+          "projectID": {
+            "description": " 所属项目。",
+            "type": "string"
+          },
+          "start": {
+            "$ref": "#/components/schemas/Position"
+          },
+          "version": {
+            "description": " 更新时的版本。",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "assetID",
+          "projectID",
+          "mode"
+        ],
+        "title": "ShipmentSaveReq",
+        "type": "object"
+      },
+      "ShipmentStatusReq": {
+        "properties": {
+          "id": {
+            "description": " 任务 ID。",
+            "type": "string"
+          },
+          "status": {
+            "description": " 目标状态。",
+            "type": "string"
+          },
+          "version": {
+            "description": " 当前版本。",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "status"
+        ],
+        "title": "ShipmentStatusReq",
+        "type": "object"
+      },
+      "ShipmentTrackReq": {
+        "properties": {
+          "cursor": {
+            "description": " 快照分页游标。",
+            "format": "int64",
+            "type": "integer"
+          },
+          "id": {
+            "description": " 任务 ID。",
+            "type": "string"
+          },
+          "pageSize": {
+            "description": " 每页点数。",
+            "format": "int64",
+            "type": "integer"
+          },
+          "timeEnd": {
+            "description": " 查询结束时间。",
+            "format": "int64",
+            "type": "integer"
+          },
+          "timeStart": {
+            "description": " 查询起始时间。",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "title": "ShipmentTrackReq",
+        "type": "object"
+      },
+      "ShipmentTrackResp": {
+        "properties": {
+          "hasMore": {
+            "description": " 是否有下一页。",
+            "format": "boolean",
+            "type": "boolean"
+          },
+          "list": {
+            "description": " 任务轨迹点。",
+            "items": {
+              "$ref": "#/components/schemas/Position"
+            },
+            "type": "array"
+          },
+          "nextCursor": {
+            "description": " 下一页游标。",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "list",
+          "nextCursor",
+          "hasMore"
+        ],
+        "title": "ShipmentTrackResp",
+        "type": "object"
+      },
+      "TrackReq": {
+        "properties": {
+          "assetID": {
+            "description": " 只查询资产当前绑定设备。",
+            "type": "string"
+          },
+          "cursor": {
+            "description": " 后续页起始毫秒，使用上页 nextCursor。",
+            "format": "int64",
+            "type": "integer"
+          },
+          "pageSize": {
+            "description": " 返回点数，默认 100，最大 200。",
+            "format": "int64",
+            "type": "integer"
+          },
+          "timeEnd": {
+            "description": " 查询截止毫秒，默认当前时间。",
+            "format": "int64",
+            "type": "integer"
+          },
+          "timeStart": {
+            "description": " 查询起始毫秒，默认最近 24 小时。",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "assetID"
+        ],
+        "title": "TrackReq",
+        "type": "object"
+      },
+      "TrackResp": {
+        "properties": {
+          "deviceName": {
+            "description": " 查询时的当前绑定设备。",
+            "type": "string"
+          },
+          "hasMore": {
+            "description": " 是否仍有候选数据。",
+            "format": "boolean",
+            "type": "boolean"
+          },
+          "list": {
+            "description": " 按同一时间戳配对且质量有效的定位，升序。",
+            "items": {
+              "$ref": "#/components/schemas/Position"
+            },
+            "type": "array"
+          },
+          "nextCursor": {
+            "description": " 后续查询起点。",
+            "format": "int64",
+            "type": "integer"
+          },
+          "productID": {
+            "description": " 查询时的当前绑定产品。",
+            "type": "string"
+          }
+        },
+        "required": [
+          "list",
+          "nextCursor",
+          "hasMore",
+          "productID",
+          "deviceName"
+        ],
+        "title": "TrackResp",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "apiKey": {
+        "description": "Enter JWT Bearer token **_only_**",
+        "in": "header",
+        "name": "Authorization",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "title": "globalStarEye",
+    "version": "1.0.0"
+  },
+  "openapi": "3.0.3",
+  "paths": {
+    "/api/v1/global-star-eye/asset/archive": {
+      "post": {
+        "description": "按版本归档资产并释放当前设备引用，保留业务记录",
+        "operationId": "postApiV1Global-star-eyeAssetArchive",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArchiveReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Empty"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "归档资产",
+        "tags": [
+          "globalStarEye"
+        ],
+        "x-action": "delete",
+        "x-auth-type": "all",
+        "x-group": "global-star-eye",
+        "x-log-mode": "1",
+        "x-oper-type": "delete",
+        "x-resource": "global-star-eye"
+      }
+    },
+    "/api/v1/global-star-eye/asset/get-list": {
+      "post": {
+        "description": "按可信企业与项目权限分页查询资产",
+        "operationId": "postApiV1Global-star-eyeAssetGet-list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssetListReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/AssetListResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "查询资产",
+        "tags": [
+          "globalStarEye"
+        ],
+        "x-action": "view",
+        "x-auth-type": "all",
+        "x-group": "global-star-eye",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "global-star-eye"
+      }
+    },
+    "/api/v1/global-star-eye/asset/save": {
+      "post": {
+        "description": "校验项目和设备权限，以版本和唯一约束原子保存当前绑定",
+        "operationId": "postApiV1Global-star-eyeAssetSave",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssetInfo"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/AssetInfo"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "保存资产与当前绑定",
+        "tags": [
+          "globalStarEye"
+        ],
+        "x-action": "update",
+        "x-auth-type": "all",
+        "x-group": "global-star-eye",
+        "x-log-mode": "1",
+        "x-oper-type": "update",
+        "x-resource": "global-star-eye"
+      }
+    },
+    "/api/v1/global-star-eye/device/get-list": {
+      "post": {
+        "description": "仅查询当前企业可见的天启 MQTT 产品设备与最新位置",
+        "operationId": "postApiV1Global-star-eyeDeviceGet-list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeviceListReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/DeviceListResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "查询标签设备",
+        "tags": [
+          "globalStarEye"
+        ],
+        "x-action": "view",
+        "x-auth-type": "all",
+        "x-group": "global-star-eye",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "global-star-eye"
+      }
+    },
+    "/api/v1/global-star-eye/shipment/archive": {
+      "post": {
+        "description": "按版本归档运输任务并释放未完成任务占用",
+        "operationId": "postApiV1Global-star-eyeShipmentArchive",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShipmentArchiveReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Empty"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "归档运输任务",
+        "tags": [
+          "globalStarEye"
+        ],
+        "x-action": "delete",
+        "x-auth-type": "all",
+        "x-group": "global-star-eye",
+        "x-log-mode": "1",
+        "x-oper-type": "delete",
+        "x-resource": "global-star-eye"
+      }
+    },
+    "/api/v1/global-star-eye/shipment/get-list": {
+      "post": {
+        "description": "按资产和状态查询当前企业运输任务",
+        "operationId": "postApiV1Global-star-eyeShipmentGet-list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShipmentListReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ShipmentListResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "查询运输任务",
+        "tags": [
+          "globalStarEye"
+        ],
+        "x-action": "view",
+        "x-auth-type": "all",
+        "x-group": "global-star-eye",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "global-star-eye"
+      }
+    },
+    "/api/v1/global-star-eye/shipment/save": {
+      "post": {
+        "description": "创建或更新运输任务，未完成任务同一资产只能存在一条",
+        "operationId": "postApiV1Global-star-eyeShipmentSave",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShipmentSaveReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ShipmentInfo"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "保存运输任务",
+        "tags": [
+          "globalStarEye"
+        ],
+        "x-action": "update",
+        "x-auth-type": "all",
+        "x-group": "global-star-eye",
+        "x-log-mode": "1",
+        "x-oper-type": "update",
+        "x-resource": "global-star-eye"
+      }
+    },
+    "/api/v1/global-star-eye/shipment/status": {
+      "post": {
+        "description": "按待发运、运输中、已到达顺序推进任务并保存完成轨迹快照",
+        "operationId": "postApiV1Global-star-eyeShipmentStatus",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShipmentStatusReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ShipmentInfo"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "推进运输任务",
+        "tags": [
+          "globalStarEye"
+        ],
+        "x-action": "operate",
+        "x-auth-type": "all",
+        "x-group": "global-star-eye",
+        "x-log-mode": "1",
+        "x-oper-type": "operate",
+        "x-resource": "global-star-eye"
+      }
+    },
+    "/api/v1/global-star-eye/shipment/track/get-list": {
+      "post": {
+        "description": "已完成任务读取独立历史快照，未完成任务读取当前设备轨迹",
+        "operationId": "postApiV1Global-star-eyeShipmentTrackGet-list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShipmentTrackReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ShipmentTrackResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "查询运输轨迹",
+        "tags": [
+          "globalStarEye"
+        ],
+        "x-action": "view",
+        "x-auth-type": "all",
+        "x-group": "global-star-eye",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "global-star-eye"
+      }
+    },
+    "/api/v1/global-star-eye/track/get-list": {
+      "post": {
+        "description": "直接查询资产当前绑定设备物模型，经纬度按时间戳配对",
+        "operationId": "postApiV1Global-star-eyeTrackGet-list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TrackReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/TrackResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "查询当前设备轨迹",
+        "tags": [
+          "globalStarEye"
+        ],
+        "x-action": "view",
+        "x-auth-type": "all",
+        "x-group": "global-star-eye",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "global-star-eye"
+      }
+    }
+  }
+}

@@ -1,0 +1,5510 @@
+{
+  "components": {
+    "schemas": {
+      "AdminRechargeReq": {
+        "properties": {
+          "accountType": {
+            "description": " 账户类型 1:电费 2:水费",
+            "format": "int64",
+            "type": "integer"
+          },
+          "amount": {
+            "description": " 充值金额（元），最小1元",
+            "format": "double",
+            "type": "number"
+          },
+          "areaID": {
+            "description": " 目标房间区域ID",
+            "type": "string"
+          },
+          "remark": {
+            "description": " 备注",
+            "type": "string"
+          }
+        },
+        "required": [
+          "areaID",
+          "accountType",
+          "amount"
+        ],
+        "title": "AdminRechargeReq",
+        "type": "object"
+      },
+      "AdminRechargeResp": {
+        "properties": {
+          "balanceAfter": {
+            "description": " 充值后余额",
+            "format": "double",
+            "type": "number"
+          },
+          "balanceBefore": {
+            "description": " 充值前余额",
+            "format": "double",
+            "type": "number"
+          },
+          "id": {
+            "description": " 充值记录ID",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "balanceBefore",
+          "balanceAfter"
+        ],
+        "title": "AdminRechargeResp",
+        "type": "object"
+      },
+      "ApartmentPayModeReq": {
+        "properties": {
+          "payMode": {
+            "description": " partner 服务商分账；direct 平台直接收款",
+            "type": "string"
+          },
+          "tenantCode": {
+            "description": " 企业编码",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tenantCode",
+          "payMode"
+        ],
+        "title": "ApartmentPayModeReq",
+        "type": "object"
+      },
+      "ApartmentPayRatioGetReq": {
+        "properties": {
+          "tenantCode": {
+            "description": " 企业编码",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tenantCode"
+        ],
+        "title": "ApartmentPayRatioGetReq",
+        "type": "object"
+      },
+      "ApartmentPayRatioInfo": {
+        "properties": {
+          "payMode": {
+            "description": " 当前企业收款模式",
+            "type": "string"
+          },
+          "ratioBasisPoints": {
+            "description": " 平台分账比例万分比",
+            "format": "int64",
+            "type": "integer"
+          },
+          "ratioConfigured": {
+            "description": " 平台是否设置比例",
+            "format": "boolean",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "payMode",
+          "ratioBasisPoints",
+          "ratioConfigured"
+        ],
+        "title": "ApartmentPayRatioInfo",
+        "type": "object"
+      },
+      "ApartmentPayRatioReq": {
+        "properties": {
+          "ratioBasisPoints": {
+            "description": " 平台分账比例万分比",
+            "format": "int64",
+            "type": "integer"
+          },
+          "tenantCode": {
+            "description": " 企业编码",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tenantCode",
+          "ratioBasisPoints"
+        ],
+        "title": "ApartmentPayRatioReq",
+        "type": "object"
+      },
+      "ApartmentPaymentCapabilities": {
+        "properties": {
+          "canManageEnterprise": {
+            "description": " 是否为当前企业所有者",
+            "format": "boolean",
+            "type": "boolean"
+          },
+          "canManagePlatform": {
+            "description": " 是否为当前平台企业的管理员",
+            "format": "boolean",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "canManagePlatform",
+          "canManageEnterprise"
+        ],
+        "title": "ApartmentPaymentCapabilities",
+        "type": "object"
+      },
+      "ApartmentPlatformPayInfo": {
+        "properties": {
+          "apiV3KeyEnv": {
+            "description": " APIv3密钥环境变量名称",
+            "type": "string"
+          },
+          "appID": {
+            "description": " 服务商公众号AppID",
+            "type": "string"
+          },
+          "mchID": {
+            "description": " 服务商商户号",
+            "type": "string"
+          },
+          "merchantSerialNo": {
+            "description": " 商户API证书序列号",
+            "type": "string"
+          },
+          "notifyURL": {
+            "description": " 支付通知基础地址",
+            "type": "string"
+          },
+          "privateKeyFile": {
+            "description": " 私钥文件路径",
+            "type": "string"
+          },
+          "versionID": {
+            "description": " 当前配置版本，更新时用于冲突检测",
+            "type": "string"
+          },
+          "wechatPublicKeyFile": {
+            "description": " 微信支付公钥文件路径",
+            "type": "string"
+          },
+          "wechatPublicKeyID": {
+            "description": " 微信支付公钥ID",
+            "type": "string"
+          }
+        },
+        "required": [
+          "versionID"
+        ],
+        "title": "ApartmentPlatformPayInfo",
+        "type": "object"
+      },
+      "ApartmentRefundCreateReq": {
+        "properties": {
+          "amountFen": {
+            "description": " 退款金额，单位分",
+            "format": "int64",
+            "type": "integer"
+          },
+          "rechargeID": {
+            "description": " 原充值记录ID",
+            "type": "string"
+          },
+          "requestKey": {
+            "description": " 本次申请的稳定幂等标识",
+            "type": "string"
+          }
+        },
+        "required": [
+          "rechargeID",
+          "amountFen",
+          "requestKey"
+        ],
+        "title": "ApartmentRefundCreateReq",
+        "type": "object"
+      },
+      "ApartmentRefundInfo": {
+        "properties": {
+          "amountFen": {
+            "description": " 退款金额分",
+            "format": "int64",
+            "type": "integer"
+          },
+          "createdTime": {
+            "description": " 申请时间毫秒",
+            "type": "string"
+          },
+          "id": {
+            "description": " 退款ID",
+            "type": "string"
+          },
+          "lastError": {
+            "description": " 处理结果说明",
+            "type": "string"
+          },
+          "refundNo": {
+            "description": " 微信退款单号",
+            "type": "string"
+          },
+          "state": {
+            "description": " 退款处理状态",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "refundNo",
+          "amountFen",
+          "state",
+          "lastError",
+          "createdTime"
+        ],
+        "title": "ApartmentRefundInfo",
+        "type": "object"
+      },
+      "ApartmentRefundListReq": {
+        "properties": {
+          "rechargeID": {
+            "description": " 原充值记录ID",
+            "type": "string"
+          }
+        },
+        "required": [
+          "rechargeID"
+        ],
+        "title": "ApartmentRefundListReq",
+        "type": "object"
+      },
+      "ApartmentRefundListResp": {
+        "properties": {
+          "list": {
+            "description": " 订单退款记录",
+            "items": {
+              "$ref": "#/components/schemas/ApartmentRefundInfo"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "list"
+        ],
+        "title": "ApartmentRefundListResp",
+        "type": "object"
+      },
+      "ApartmentSharedProviderInfo": {
+        "properties": {
+          "apiV3KeyReady": {
+            "description": " APIv3 密钥引用可读取",
+            "format": "boolean",
+            "type": "boolean"
+          },
+          "apiV3KeyRef": {
+            "description": " APIv3 密钥引用",
+            "type": "string"
+          },
+          "payNotifyURL": {
+            "description": " 支付通知地址",
+            "type": "string"
+          },
+          "privateKeyReady": {
+            "description": " 私钥引用可读取",
+            "format": "boolean",
+            "type": "boolean"
+          },
+          "privateKeyRef": {
+            "description": " 商户私钥引用",
+            "type": "string"
+          },
+          "publicKeyID": {
+            "description": " 微信支付公钥 ID",
+            "type": "string"
+          },
+          "publicKeyReady": {
+            "description": " 微信支付公钥引用可读取",
+            "format": "boolean",
+            "type": "boolean"
+          },
+          "publicKeyRef": {
+            "description": " 微信支付公钥引用",
+            "type": "string"
+          },
+          "ready": {
+            "description": " 服务商客户端是否可用",
+            "format": "boolean",
+            "type": "boolean"
+          },
+          "readyError": {
+            "description": " 配置不可用原因",
+            "type": "string"
+          },
+          "refundNotifyURL": {
+            "description": " 退款通知地址",
+            "type": "string"
+          },
+          "serialNo": {
+            "description": " 商户 API 证书序列号",
+            "type": "string"
+          },
+          "spAppID": {
+            "description": " 服务商公众号 AppID",
+            "type": "string"
+          },
+          "spMchID": {
+            "description": " 服务商商户号",
+            "type": "string"
+          },
+          "spMchName": {
+            "description": " 服务商商户全称",
+            "type": "string"
+          }
+        },
+        "required": [
+          "privateKeyReady",
+          "apiV3KeyReady",
+          "publicKeyReady",
+          "ready"
+        ],
+        "title": "ApartmentSharedProviderInfo",
+        "type": "object"
+      },
+      "ApartmentSplitInfo": {
+        "properties": {
+          "amountFen": {
+            "description": " 充值金额分",
+            "format": "int64",
+            "type": "integer"
+          },
+          "id": {
+            "description": " 支付订单ID",
+            "type": "string"
+          },
+          "lastError": {
+            "description": " 脱敏错误或人工处理提示",
+            "type": "string"
+          },
+          "projectID": {
+            "description": " 项目ID",
+            "type": "string"
+          },
+          "retryCount": {
+            "description": " 处理次数",
+            "format": "int64",
+            "type": "integer"
+          },
+          "splitAmountFen": {
+            "description": " 分账金额分",
+            "format": "int64",
+            "type": "integer"
+          },
+          "splitOrderNo": {
+            "description": " 分账单号",
+            "type": "string"
+          },
+          "splitState": {
+            "description": " 分账状态",
+            "type": "string"
+          },
+          "tenantCode": {
+            "description": " 企业编码",
+            "type": "string"
+          },
+          "tradeNo": {
+            "description": " 充值单号",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "tenantCode",
+          "projectID",
+          "tradeNo",
+          "splitOrderNo",
+          "amountFen",
+          "splitAmountFen",
+          "splitState",
+          "retryCount",
+          "lastError"
+        ],
+        "title": "ApartmentSplitInfo",
+        "type": "object"
+      },
+      "ApartmentSplitListReq": {
+        "properties": {
+          "page": {
+            "$ref": "#/components/schemas/PageInfo"
+          },
+          "state": {
+            "description": " 分账状态，留空查看全部",
+            "type": "string"
+          },
+          "tenantCode": {
+            "description": " 企业编码，留空查看全部",
+            "type": "string"
+          }
+        },
+        "title": "ApartmentSplitListReq",
+        "type": "object"
+      },
+      "ApartmentSplitListResp": {
+        "properties": {
+          "list": {
+            "description": " 分账订单列表",
+            "items": {
+              "$ref": "#/components/schemas/ApartmentSplitInfo"
+            },
+            "type": "array"
+          },
+          "total": {
+            "description": " 总数",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "list"
+        ],
+        "title": "ApartmentSplitListResp",
+        "type": "object"
+      },
+      "ApartmentTenantPayInfo": {
+        "properties": {
+          "appID": {
+            "description": " 企业公众号AppID",
+            "type": "string"
+          },
+          "migrationConflict": {
+            "description": " 旧项目配置是否存在冲突",
+            "format": "boolean",
+            "type": "boolean"
+          },
+          "payMode": {
+            "description": " 当前企业收款模式",
+            "type": "string"
+          },
+          "ratioBasisPoints": {
+            "description": " 平台分账比例万分比",
+            "format": "int64",
+            "type": "integer"
+          },
+          "ratioConfigured": {
+            "description": " 平台是否设置比例",
+            "format": "boolean",
+            "type": "boolean"
+          },
+          "subMchID": {
+            "description": " 微信特约商户号",
+            "type": "string"
+          }
+        },
+        "required": [
+          "payMode",
+          "ratioBasisPoints",
+          "ratioConfigured",
+          "migrationConflict"
+        ],
+        "title": "ApartmentTenantPayInfo",
+        "type": "object"
+      },
+      "ApartmentTenantPayUpdateReq": {
+        "properties": {
+          "appID": {
+            "description": " 企业公众号AppID",
+            "type": "string"
+          },
+          "subMchID": {
+            "description": " 微信特约商户号",
+            "type": "string"
+          }
+        },
+        "title": "ApartmentTenantPayUpdateReq",
+        "type": "object"
+      },
+      "ApartmentWechatAuthInfo": {
+        "properties": {
+          "appID": {
+            "description": " 服务商公众号 AppID，公开标识",
+            "type": "string"
+          }
+        },
+        "required": [
+          "appID"
+        ],
+        "title": "ApartmentWechatAuthInfo",
+        "type": "object"
+      },
+      "CConsumptionBrief": {
+        "properties": {
+          "accountType": {
+            "description": " 1:电费 2:水费",
+            "format": "int64",
+            "type": "integer"
+          },
+          "cost": {
+            "description": " 金额",
+            "format": "double",
+            "type": "number"
+          },
+          "createdTime": {
+            "description": " 时间（毫秒时间戳）",
+            "type": "string"
+          },
+          "usageAmount": {
+            "description": " 用量",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "accountType",
+          "usageAmount",
+          "cost",
+          "createdTime"
+        ],
+        "title": "CConsumptionBrief",
+        "type": "object"
+      },
+      "CConsumptionListResp": {
+        "properties": {
+          "list": {
+            "items": {
+              "$ref": "#/components/schemas/CConsumptionRecordInfo"
+            },
+            "type": "array"
+          },
+          "total": {
+            "description": " 总数",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "list"
+        ],
+        "title": "CConsumptionListResp",
+        "type": "object"
+      },
+      "CConsumptionRecordInfo": {
+        "properties": {
+          "accountType": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "areaName": {
+            "type": "string"
+          },
+          "balanceAfter": {
+            "format": "double",
+            "type": "number"
+          },
+          "balanceBefore": {
+            "format": "double",
+            "type": "number"
+          },
+          "cost": {
+            "format": "double",
+            "type": "number"
+          },
+          "createdTime": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "readingAfter": {
+            "format": "double",
+            "type": "number"
+          },
+          "readingBefore": {
+            "format": "double",
+            "type": "number"
+          },
+          "unitPrice": {
+            "format": "double",
+            "type": "number"
+          },
+          "usageAmount": {
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "areaName",
+          "accountType",
+          "readingBefore",
+          "readingAfter",
+          "usageAmount",
+          "unitPrice",
+          "cost",
+          "balanceBefore",
+          "balanceAfter",
+          "createdTime"
+        ],
+        "title": "CConsumptionRecordInfo",
+        "type": "object"
+      },
+      "CHomeDataReq": {
+        "properties": {
+          "areaID": {
+            "description": " 房间ID，为空取第一个绑定房间",
+            "type": "string"
+          }
+        },
+        "title": "CHomeDataReq",
+        "type": "object"
+      },
+      "CHomeDataResp": {
+        "properties": {
+          "areaID": {
+            "description": " 当前房间ID",
+            "type": "string"
+          },
+          "areaName": {
+            "description": " 房间名称",
+            "type": "string"
+          },
+          "areaPath": {
+            "description": " 区域路径",
+            "type": "string"
+          },
+          "bindRooms": {
+            "description": " 绑定的所有房间（用于切换）",
+            "items": {
+              "$ref": "#/components/schemas/CRoomBrief"
+            },
+            "type": "array"
+          },
+          "elecBalance": {
+            "description": " 电费余额",
+            "format": "double",
+            "type": "number"
+          },
+          "elecReading": {
+            "description": " 电表读数",
+            "format": "double",
+            "type": "number"
+          },
+          "features": {
+            "$ref": "#/components/schemas/ProjectFeatureInfo"
+          },
+          "monthElecCost": {
+            "description": " 本月电费消费合计",
+            "format": "double",
+            "type": "number"
+          },
+          "monthWaterCost": {
+            "description": " 本月水费消费合计",
+            "format": "double",
+            "type": "number"
+          },
+          "projectID": {
+            "description": " 本人入住项目，未绑定时为0，支持不带项目参数的登录入口",
+            "type": "string"
+          },
+          "rent": {
+            "$ref": "#/components/schemas/RoomRentInfo"
+          },
+          "waterBalance": {
+            "description": " 水费余额",
+            "format": "double",
+            "type": "number"
+          },
+          "waterReading": {
+            "description": " 水表读数",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "projectID",
+          "areaID",
+          "areaName",
+          "areaPath",
+          "elecBalance",
+          "waterBalance",
+          "elecReading",
+          "waterReading",
+          "monthElecCost",
+          "monthWaterCost",
+          "bindRooms",
+          "features",
+          "rent"
+        ],
+        "title": "CHomeDataResp",
+        "type": "object"
+      },
+      "COrderStatusReq": {
+        "properties": {
+          "orderID": {
+            "description": " 充值订单ID",
+            "type": "string"
+          }
+        },
+        "required": [
+          "orderID"
+        ],
+        "title": "COrderStatusReq",
+        "type": "object"
+      },
+      "COrderStatusResp": {
+        "properties": {
+          "balanceAfter": {
+            "description": " 充值后余额（已支付时返回）",
+            "format": "double",
+            "type": "number"
+          },
+          "status": {
+            "description": " 1:待支付 2:已支付 3:已关闭 4:已退款",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "status",
+          "balanceAfter"
+        ],
+        "title": "COrderStatusResp",
+        "type": "object"
+      },
+      "CPayAuthorizeFinishReq": {
+        "properties": {
+          "areaID": {
+            "description": " 本人当前绑定房间",
+            "type": "string"
+          },
+          "code": {
+            "description": " 微信授权码",
+            "type": "string"
+          },
+          "state": {
+            "description": " 一次性授权状态",
+            "type": "string"
+          }
+        },
+        "required": [
+          "areaID",
+          "state",
+          "code"
+        ],
+        "title": "CPayAuthorizeFinishReq",
+        "type": "object"
+      },
+      "CPayAuthorizeReq": {
+        "properties": {
+          "areaID": {
+            "description": " 本人当前绑定房间",
+            "type": "string"
+          }
+        },
+        "required": [
+          "areaID"
+        ],
+        "title": "CPayAuthorizeReq",
+        "type": "object"
+      },
+      "CPayAuthorizeResp": {
+        "properties": {
+          "state": {
+            "description": " 前端核对本次微信回跳使用",
+            "type": "string"
+          },
+          "url": {
+            "description": " 空表示当前无需额外授权",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "state"
+        ],
+        "title": "CPayAuthorizeResp",
+        "type": "object"
+      },
+      "CPendingRechargeReq": {
+        "properties": {
+          "accountType": {
+            "description": " 1:电费 2:水费",
+            "format": "int64",
+            "type": "integer"
+          },
+          "areaID": {
+            "description": " 本人绑定房间ID",
+            "type": "string"
+          }
+        },
+        "required": [
+          "areaID",
+          "accountType"
+        ],
+        "title": "CPendingRechargeReq",
+        "type": "object"
+      },
+      "CPendingRechargeResp": {
+        "properties": {
+          "amount": {
+            "description": " 充值金额（元）",
+            "format": "double",
+            "type": "number"
+          },
+          "orderID": {
+            "description": " 待确认的订单ID，无订单时为 0 或省略",
+            "type": "string"
+          }
+        },
+        "required": [
+          "amount"
+        ],
+        "title": "CPendingRechargeResp",
+        "type": "object"
+      },
+      "CRechargeCreateReq": {
+        "properties": {
+          "accountType": {
+            "description": " 1:电费 2:水费",
+            "format": "int64",
+            "type": "integer"
+          },
+          "amount": {
+            "description": " 充值金额（元），最小1元，最大9999元",
+            "format": "double",
+            "type": "number"
+          },
+          "areaID": {
+            "description": " 房间ID",
+            "type": "string"
+          }
+        },
+        "required": [
+          "areaID",
+          "accountType",
+          "amount"
+        ],
+        "title": "CRechargeCreateReq",
+        "type": "object"
+      },
+      "CRechargeCreateResp": {
+        "properties": {
+          "appId": {
+            "description": " 微信AppID",
+            "type": "string"
+          },
+          "nonceStr": {
+            "description": " 随机字符串",
+            "type": "string"
+          },
+          "orderID": {
+            "description": " 充值订单ID",
+            "type": "string"
+          },
+          "package": {
+            "description": " 订单详情扩展字符串",
+            "type": "string"
+          },
+          "paySign": {
+            "description": " 签名",
+            "type": "string"
+          },
+          "signType": {
+            "description": " 签名方式",
+            "type": "string"
+          },
+          "timeStamp": {
+            "description": " 时间戳",
+            "type": "string"
+          }
+        },
+        "required": [
+          "orderID",
+          "appId",
+          "timeStamp",
+          "nonceStr",
+          "package",
+          "signType",
+          "paySign"
+        ],
+        "title": "CRechargeCreateResp",
+        "type": "object"
+      },
+      "CRechargeListResp": {
+        "properties": {
+          "list": {
+            "items": {
+              "$ref": "#/components/schemas/CRechargeRecordInfo"
+            },
+            "type": "array"
+          },
+          "total": {
+            "description": " 总数",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "list"
+        ],
+        "title": "CRechargeListResp",
+        "type": "object"
+      },
+      "CRechargeRecordInfo": {
+        "properties": {
+          "accountType": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "amount": {
+            "format": "double",
+            "type": "number"
+          },
+          "areaName": {
+            "type": "string"
+          },
+          "createdTime": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "rechargeMethod": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "areaName",
+          "accountType",
+          "amount",
+          "rechargeMethod",
+          "createdTime"
+        ],
+        "title": "CRechargeRecordInfo",
+        "type": "object"
+      },
+      "CRecordGetListReq": {
+        "properties": {
+          "accountType": {
+            "description": " 0:全部 1:电费 2:水费",
+            "format": "int64",
+            "type": "integer"
+          },
+          "areaID": {
+            "description": " 房间ID，为空查所有绑定房间",
+            "type": "string"
+          },
+          "page": {
+            "$ref": "#/components/schemas/PageInfo"
+          },
+          "timeRange": {
+            "$ref": "#/components/schemas/TimeRange"
+          }
+        },
+        "title": "CRecordGetListReq",
+        "type": "object"
+      },
+      "CRoomBrief": {
+        "properties": {
+          "areaID": {
+            "description": " 房间ID",
+            "type": "string"
+          },
+          "areaName": {
+            "description": " 房间名称",
+            "type": "string"
+          }
+        },
+        "required": [
+          "areaID",
+          "areaName"
+        ],
+        "title": "CRoomBrief",
+        "type": "object"
+      },
+      "CRoomCardInfo": {
+        "properties": {
+          "areaID": {
+            "description": " 房间ID",
+            "type": "string"
+          },
+          "areaName": {
+            "description": " 房间名称",
+            "type": "string"
+          },
+          "areaPath": {
+            "description": " 上级路径",
+            "type": "string"
+          },
+          "elecBalance": {
+            "description": " 电费余额",
+            "format": "double",
+            "type": "number"
+          },
+          "status": {
+            "description": " 状态 1:正常 2:欠费",
+            "format": "int64",
+            "type": "integer"
+          },
+          "waterBalance": {
+            "description": " 水费余额",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "areaID",
+          "areaName",
+          "areaPath",
+          "elecBalance",
+          "waterBalance",
+          "status"
+        ],
+        "title": "CRoomCardInfo",
+        "type": "object"
+      },
+      "CRoomDetailResp": {
+        "properties": {
+          "areaID": {
+            "description": " 房间ID",
+            "type": "string"
+          },
+          "areaName": {
+            "description": " 房间名称",
+            "type": "string"
+          },
+          "areaPath": {
+            "description": " 区域路径",
+            "type": "string"
+          },
+          "elecBalance": {
+            "description": " 电费余额",
+            "format": "double",
+            "type": "number"
+          },
+          "elecPrice": {
+            "description": " 电费单价",
+            "format": "double",
+            "type": "number"
+          },
+          "elecReading": {
+            "description": " 电表读数",
+            "format": "double",
+            "type": "number"
+          },
+          "features": {
+            "$ref": "#/components/schemas/ProjectFeatureInfo"
+          },
+          "monthElecUsage": {
+            "description": " 本月用电量",
+            "format": "double",
+            "type": "number"
+          },
+          "monthWaterUsage": {
+            "description": " 本月用水量",
+            "format": "double",
+            "type": "number"
+          },
+          "recentRecords": {
+            "description": " 近10条消费",
+            "items": {
+              "$ref": "#/components/schemas/CConsumptionBrief"
+            },
+            "type": "array"
+          },
+          "rent": {
+            "$ref": "#/components/schemas/RoomRentInfo"
+          },
+          "waterBalance": {
+            "description": " 水费余额",
+            "format": "double",
+            "type": "number"
+          },
+          "waterPrice": {
+            "description": " 水费单价",
+            "format": "double",
+            "type": "number"
+          },
+          "waterReading": {
+            "description": " 水表读数",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "areaID",
+          "areaName",
+          "areaPath",
+          "elecBalance",
+          "waterBalance",
+          "elecReading",
+          "waterReading",
+          "elecPrice",
+          "waterPrice",
+          "monthElecUsage",
+          "monthWaterUsage",
+          "recentRecords",
+          "features",
+          "rent"
+        ],
+        "title": "CRoomDetailResp",
+        "type": "object"
+      },
+      "CRoomGetListResp": {
+        "properties": {
+          "list": {
+            "description": " 房间卡片列表",
+            "items": {
+              "$ref": "#/components/schemas/CRoomCardInfo"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "list"
+        ],
+        "title": "CRoomGetListResp",
+        "type": "object"
+      },
+      "CRoomGetOneReq": {
+        "properties": {
+          "areaID": {
+            "description": " 房间ID",
+            "type": "string"
+          }
+        },
+        "required": [
+          "areaID"
+        ],
+        "title": "CRoomGetOneReq",
+        "type": "object"
+      },
+      "ConsumptionGetListReq": {
+        "properties": {
+          "accountType": {
+            "description": " 账户类型 0:全部 1:电费 2:水费",
+            "format": "int64",
+            "type": "integer"
+          },
+          "areaID": {
+            "description": " 区域ID精确过滤",
+            "type": "string"
+          },
+          "areaName": {
+            "description": " 房间名称模糊搜索",
+            "type": "string"
+          },
+          "page": {
+            "$ref": "#/components/schemas/PageInfo"
+          },
+          "timeRange": {
+            "$ref": "#/components/schemas/TimeRange"
+          }
+        },
+        "title": "ConsumptionGetListReq",
+        "type": "object"
+      },
+      "ConsumptionGetListResp": {
+        "properties": {
+          "list": {
+            "description": " 消费记录列表",
+            "items": {
+              "$ref": "#/components/schemas/ConsumptionRecordInfo"
+            },
+            "type": "array"
+          },
+          "total": {
+            "description": " 总数",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "list"
+        ],
+        "title": "ConsumptionGetListResp",
+        "type": "object"
+      },
+      "ConsumptionRecordInfo": {
+        "properties": {
+          "accountType": {
+            "description": " 账户类型 1:电费 2:水费",
+            "format": "int64",
+            "type": "integer"
+          },
+          "areaID": {
+            "description": " 区域ID",
+            "type": "string"
+          },
+          "areaName": {
+            "description": " 房间名称",
+            "type": "string"
+          },
+          "balanceAfter": {
+            "description": " 扣费后余额",
+            "format": "double",
+            "type": "number"
+          },
+          "balanceBefore": {
+            "description": " 扣费前余额",
+            "format": "double",
+            "type": "number"
+          },
+          "cost": {
+            "description": " 消费金额（元）",
+            "format": "double",
+            "type": "number"
+          },
+          "createdTime": {
+            "description": " 消费时间（毫秒时间戳）",
+            "type": "string"
+          },
+          "deviceName": {
+            "description": " 设备标识",
+            "type": "string"
+          },
+          "id": {
+            "description": " 记录ID",
+            "type": "string"
+          },
+          "readingAfter": {
+            "description": " 本次读数",
+            "format": "double",
+            "type": "number"
+          },
+          "readingBefore": {
+            "description": " 上次读数",
+            "format": "double",
+            "type": "number"
+          },
+          "unitPrice": {
+            "description": " 单价",
+            "format": "double",
+            "type": "number"
+          },
+          "usageAmount": {
+            "description": " 用量",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "areaID",
+          "areaName",
+          "accountType",
+          "readingBefore",
+          "readingAfter",
+          "usageAmount",
+          "unitPrice",
+          "cost",
+          "balanceBefore",
+          "balanceAfter",
+          "deviceName",
+          "createdTime"
+        ],
+        "title": "ConsumptionRecordInfo",
+        "type": "object"
+      },
+      "DoorBindReq": {
+        "properties": {
+          "areaID": {
+            "description": " 当前项目房间 ID。",
+            "type": "string"
+          },
+          "deviceName": {
+            "description": " 已归属该房间的门锁身份。",
+            "type": "string"
+          },
+          "productID": {
+            "description": " 已归属该房间的门锁产品。",
+            "type": "string"
+          }
+        },
+        "required": [
+          "areaID",
+          "productID",
+          "deviceName"
+        ],
+        "title": "DoorBindReq",
+        "type": "object"
+      },
+      "DoorLockInfo": {
+        "properties": {
+          "allowed": {
+            "description": " 当前业务策略及设备确认均允许通行。",
+            "format": "boolean",
+            "type": "boolean"
+          },
+          "bound": {
+            "description": " 是否已登记门锁。",
+            "format": "boolean",
+            "type": "boolean"
+          },
+          "deviceName": {
+            "description": " 后台可见设备，住户不返回。",
+            "type": "string"
+          },
+          "lastError": {
+            "description": " 仅后台可见设备同步错误。",
+            "type": "string"
+          },
+          "manualDisabled": {
+            "description": " 是否人工停用。",
+            "format": "boolean",
+            "type": "boolean"
+          },
+          "policyVersion": {
+            "description": " 当前授权版本。",
+            "type": "string"
+          },
+          "productID": {
+            "description": " 后台可见产品，住户不返回。",
+            "type": "string"
+          },
+          "reason": {
+            "description": " 不可通行原因或允许原因。",
+            "type": "string"
+          },
+          "syncStatus": {
+            "description": " unbound、pending、confirmed。",
+            "type": "string"
+          }
+        },
+        "required": [
+          "bound",
+          "manualDisabled",
+          "allowed",
+          "reason",
+          "syncStatus",
+          "policyVersion"
+        ],
+        "title": "DoorLockInfo",
+        "type": "object"
+      },
+      "DoorSetDisabledReq": {
+        "properties": {
+          "areaID": {
+            "description": " 当前项目房间 ID。",
+            "type": "string"
+          },
+          "disabled": {
+            "description": " true 人工停用，false 解除人工停用。",
+            "format": "boolean",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "areaID",
+          "disabled"
+        ],
+        "title": "DoorSetDisabledReq",
+        "type": "object"
+      },
+      "DoorUnlockReq": {
+        "properties": {
+          "areaID": {
+            "description": " 本人唯一绑定房间。",
+            "type": "string"
+          },
+          "holdSeconds": {
+            "description": " 锁舌保持秒数，1 至 10。",
+            "format": "int64",
+            "type": "integer"
+          },
+          "requestID": {
+            "description": " 客户端本次请求幂等标识，1 至 64 位 ASCII 字母数字或下划线、中划线。",
+            "type": "string"
+          }
+        },
+        "required": [
+          "areaID",
+          "requestID",
+          "holdSeconds"
+        ],
+        "title": "DoorUnlockReq",
+        "type": "object"
+      },
+      "DoorUnlockResult": {
+        "properties": {
+          "message": {
+            "description": " 结果说明，不把网关受理视为设备已执行。",
+            "type": "string"
+          },
+          "requestID": {
+            "description": " 客户端原始请求标识。",
+            "type": "string"
+          },
+          "status": {
+            "description": " pending、succeeded、failed、unknown；成功仅确认锁舌动作。",
+            "type": "string"
+          }
+        },
+        "required": [
+          "requestID",
+          "status",
+          "message"
+        ],
+        "title": "DoorUnlockResult",
+        "type": "object"
+      },
+      "DoorUnlockResultReq": {
+        "properties": {
+          "areaID": {
+            "description": " 本人唯一绑定房间。",
+            "type": "string"
+          },
+          "requestID": {
+            "description": " 本人已提交的请求标识。",
+            "type": "string"
+          }
+        },
+        "required": [
+          "areaID",
+          "requestID"
+        ],
+        "title": "DoorUnlockResultReq",
+        "type": "object"
+      },
+      "EnergyConfigInfo": {
+        "properties": {
+          "autoCutoffElectricity": {
+            "description": " 自动断电 1:开启 2:关闭",
+            "format": "int64",
+            "type": "integer"
+          },
+          "autoCutoffWater": {
+            "description": " 自动断水 1:开启 2:关闭",
+            "format": "int64",
+            "type": "integer"
+          },
+          "contactPhone": {
+            "description": " 物业联系电话",
+            "type": "string"
+          },
+          "cutoffDelayHours": {
+            "description": " 断供延迟（小时）",
+            "format": "int64",
+            "type": "integer"
+          },
+          "doorLockEnabled": {
+            "description": " 智能门锁 1:启用 2:关闭",
+            "format": "int64",
+            "type": "integer"
+          },
+          "electricMeterEnabled": {
+            "description": " 智能电表 1:启用 2:关闭",
+            "format": "int64",
+            "type": "integer"
+          },
+          "electricityPrice": {
+            "description": " 电费单价（元/kWh）",
+            "format": "double",
+            "type": "number"
+          },
+          "electricityWarnThreshold": {
+            "description": " 电费预警值（元）",
+            "format": "double",
+            "type": "number"
+          },
+          "priceType": {
+            "description": " 电价类型 1:固定 2:峰谷",
+            "format": "int64",
+            "type": "integer"
+          },
+          "rentLockAfterDays": {
+            "description": " 房租逾期关门天数",
+            "format": "int64",
+            "type": "integer"
+          },
+          "rentManagementEnabled": {
+            "description": " 房租管理 1:启用 2:关闭",
+            "format": "int64",
+            "type": "integer"
+          },
+          "timePrices": {
+            "description": " 峰谷时段电价",
+            "items": {
+              "$ref": "#/components/schemas/TimePriceInfo"
+            },
+            "type": "array"
+          },
+          "waterMeterEnabled": {
+            "description": " 智能水表 1:启用 2:关闭",
+            "format": "int64",
+            "type": "integer"
+          },
+          "waterPrice": {
+            "description": " 水费单价（元/m³）",
+            "format": "double",
+            "type": "number"
+          },
+          "waterWarnThreshold": {
+            "description": " 水费预警值（元）",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "electricityPrice",
+          "waterPrice",
+          "priceType",
+          "timePrices",
+          "electricityWarnThreshold",
+          "waterWarnThreshold",
+          "autoCutoffElectricity",
+          "autoCutoffWater",
+          "cutoffDelayHours",
+          "doorLockEnabled",
+          "electricMeterEnabled",
+          "waterMeterEnabled",
+          "rentManagementEnabled",
+          "rentLockAfterDays"
+        ],
+        "title": "EnergyConfigInfo",
+        "type": "object"
+      },
+      "EnergyConfigUpdateReq": {
+        "properties": {
+          "autoCutoffElectricity": {
+            "description": " 自动断电",
+            "format": "int64",
+            "type": "integer"
+          },
+          "autoCutoffWater": {
+            "description": " 自动断水",
+            "format": "int64",
+            "type": "integer"
+          },
+          "contactPhone": {
+            "description": " 联系电话",
+            "type": "string"
+          },
+          "cutoffDelayHours": {
+            "description": " 断供延迟",
+            "format": "int64",
+            "type": "integer"
+          },
+          "doorLockEnabled": {
+            "description": " 智能门锁开关",
+            "format": "int64",
+            "type": "integer"
+          },
+          "electricMeterEnabled": {
+            "description": " 智能电表开关",
+            "format": "int64",
+            "type": "integer"
+          },
+          "electricityPrice": {
+            "description": " 电费单价",
+            "format": "double",
+            "type": "number"
+          },
+          "electricityWarnThreshold": {
+            "description": " 电费预警值",
+            "format": "double",
+            "type": "number"
+          },
+          "priceType": {
+            "description": " 电价类型",
+            "format": "int64",
+            "type": "integer"
+          },
+          "rentLockAfterDays": {
+            "description": " 房租逾期关门天数",
+            "format": "int64",
+            "type": "integer"
+          },
+          "rentManagementEnabled": {
+            "description": " 房租管理开关",
+            "format": "int64",
+            "type": "integer"
+          },
+          "timePrices": {
+            "description": " 峰谷时段电价",
+            "items": {
+              "$ref": "#/components/schemas/TimePriceInfo"
+            },
+            "type": "array"
+          },
+          "waterMeterEnabled": {
+            "description": " 智能水表开关",
+            "format": "int64",
+            "type": "integer"
+          },
+          "waterPrice": {
+            "description": " 水费单价",
+            "format": "double",
+            "type": "number"
+          },
+          "waterWarnThreshold": {
+            "description": " 水费预警值",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "title": "EnergyConfigUpdateReq",
+        "type": "object"
+      },
+      "OpLogGetListReq": {
+        "properties": {
+          "areaID": {
+            "description": " 区域ID",
+            "type": "string"
+          },
+          "opType": {
+            "description": " 操作类型",
+            "format": "int64",
+            "type": "integer"
+          },
+          "page": {
+            "$ref": "#/components/schemas/PageInfo"
+          },
+          "timeRange": {
+            "$ref": "#/components/schemas/TimeRange"
+          }
+        },
+        "title": "OpLogGetListReq",
+        "type": "object"
+      },
+      "OpLogGetListResp": {
+        "properties": {
+          "list": {
+            "description": " 日志列表",
+            "items": {
+              "$ref": "#/components/schemas/OpLogInfo"
+            },
+            "type": "array"
+          },
+          "total": {
+            "description": " 总数",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "list"
+        ],
+        "title": "OpLogGetListResp",
+        "type": "object"
+      },
+      "OpLogInfo": {
+        "properties": {
+          "areaID": {
+            "description": " 区域ID",
+            "type": "string"
+          },
+          "areaName": {
+            "description": " 房间名称",
+            "type": "string"
+          },
+          "createdTime": {
+            "description": " 操作时间（毫秒时间戳）",
+            "type": "string"
+          },
+          "id": {
+            "description": " 日志ID",
+            "type": "string"
+          },
+          "opDetail": {
+            "description": " 操作详情（JSON）",
+            "type": "string"
+          },
+          "opType": {
+            "description": " 操作类型 1:通断控制 2:费率变更 3:入住 4:退房 5:退款 6:充值 7:抄表扣费",
+            "format": "int64",
+            "type": "integer"
+          },
+          "operatorName": {
+            "description": " 操作人",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "areaID",
+          "areaName",
+          "opType",
+          "opDetail",
+          "operatorName",
+          "createdTime"
+        ],
+        "title": "OpLogInfo",
+        "type": "object"
+      },
+      "OrderBy": {
+        "properties": {
+          "field": {
+            "description": " 排序字段名",
+            "type": "string"
+          },
+          "sort": {
+            "description": " 排序方式 1:升序 2:降序",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "title": "OrderBy",
+        "type": "object"
+      },
+      "PageInfo": {
+        "properties": {
+          "orders": {
+            "description": " 排序",
+            "items": {
+              "$ref": "#/components/schemas/OrderBy"
+            },
+            "type": "array"
+          },
+          "page": {
+            "description": " 页码",
+            "format": "int64",
+            "type": "integer"
+          },
+          "size": {
+            "description": " 每页大小",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "title": "PageInfo",
+        "type": "object"
+      },
+      "PageResp": {
+        "properties": {
+          "total": {
+            "description": " 总数",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "total"
+        ],
+        "title": "PageResp",
+        "type": "object"
+      },
+      "ProjectFeatureInfo": {
+        "properties": {
+          "doorLockEnabled": {
+            "description": " 智能门锁 1:启用 2:关闭",
+            "format": "int64",
+            "type": "integer"
+          },
+          "electricMeterEnabled": {
+            "description": " 智能电表 1:启用 2:关闭",
+            "format": "int64",
+            "type": "integer"
+          },
+          "rentLockAfterDays": {
+            "description": " 房租逾期关门天数",
+            "format": "int64",
+            "type": "integer"
+          },
+          "rentManagementEnabled": {
+            "description": " 房租管理 1:启用 2:关闭",
+            "format": "int64",
+            "type": "integer"
+          },
+          "waterMeterEnabled": {
+            "description": " 智能水表 1:启用 2:关闭",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "doorLockEnabled",
+          "electricMeterEnabled",
+          "waterMeterEnabled",
+          "rentManagementEnabled",
+          "rentLockAfterDays"
+        ],
+        "title": "ProjectFeatureInfo",
+        "type": "object"
+      },
+      "RechargeGetListReq": {
+        "properties": {
+          "accountType": {
+            "description": " 账户类型 0:全部 1:电费 2:水费",
+            "format": "int64",
+            "type": "integer"
+          },
+          "areaID": {
+            "description": " 区域ID精确过滤",
+            "type": "string"
+          },
+          "areaName": {
+            "description": " 房间名称模糊搜索",
+            "type": "string"
+          },
+          "page": {
+            "$ref": "#/components/schemas/PageInfo"
+          },
+          "rechargeMethod": {
+            "description": " 充值方式 0:全部 1:微信 2:代充",
+            "format": "int64",
+            "type": "integer"
+          },
+          "status": {
+            "description": " 状态过滤",
+            "format": "int64",
+            "type": "integer"
+          },
+          "timeRange": {
+            "$ref": "#/components/schemas/TimeRange"
+          }
+        },
+        "title": "RechargeGetListReq",
+        "type": "object"
+      },
+      "RechargeGetListResp": {
+        "properties": {
+          "list": {
+            "description": " 充值记录列表",
+            "items": {
+              "$ref": "#/components/schemas/RechargeRecordInfo"
+            },
+            "type": "array"
+          },
+          "total": {
+            "description": " 总数",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "list"
+        ],
+        "title": "RechargeGetListResp",
+        "type": "object"
+      },
+      "RechargeRecordInfo": {
+        "properties": {
+          "accountType": {
+            "description": " 账户类型 1:电费 2:水费",
+            "format": "int64",
+            "type": "integer"
+          },
+          "amount": {
+            "description": " 充值金额（元）",
+            "format": "double",
+            "type": "number"
+          },
+          "areaID": {
+            "description": " 区域ID",
+            "type": "string"
+          },
+          "areaName": {
+            "description": " 房间名称",
+            "type": "string"
+          },
+          "balanceAfter": {
+            "description": " 充值后余额",
+            "format": "double",
+            "type": "number"
+          },
+          "balanceBefore": {
+            "description": " 充值前余额",
+            "format": "double",
+            "type": "number"
+          },
+          "createdTime": {
+            "description": " 充值时间（毫秒时间戳）",
+            "type": "string"
+          },
+          "id": {
+            "description": " 记录ID",
+            "type": "string"
+          },
+          "operatorName": {
+            "description": " 操作人姓名",
+            "type": "string"
+          },
+          "payOrderNo": {
+            "description": " 支付订单号",
+            "type": "string"
+          },
+          "rechargeMethod": {
+            "description": " 充值方式 1:微信支付 2:管理员代充",
+            "format": "int64",
+            "type": "integer"
+          },
+          "remark": {
+            "description": " 备注",
+            "type": "string"
+          },
+          "status": {
+            "description": " 状态 1:待支付 2:已支付 3:已关闭 4:已退款",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "areaID",
+          "areaName",
+          "accountType",
+          "amount",
+          "balanceBefore",
+          "balanceAfter",
+          "rechargeMethod",
+          "payOrderNo",
+          "operatorName",
+          "remark",
+          "status",
+          "createdTime"
+        ],
+        "title": "RechargeRecordInfo",
+        "type": "object"
+      },
+      "RentBillInfo": {
+        "properties": {
+          "amountFen": {
+            "description": " 应付分",
+            "format": "int64",
+            "type": "integer"
+          },
+          "areaID": {
+            "description": " 房间",
+            "type": "string"
+          },
+          "contractEnd": {
+            "description": " 合同止日",
+            "type": "string"
+          },
+          "contractStart": {
+            "description": " 合同起日",
+            "type": "string"
+          },
+          "dueDate": {
+            "description": " 缴费日",
+            "type": "string"
+          },
+          "graceExhausted": {
+            "description": " 项目启用门锁时，账单已达到宽限期阈值",
+            "format": "boolean",
+            "type": "boolean"
+          },
+          "id": {
+            "description": " 账单编号",
+            "type": "string"
+          },
+          "orderNo": {
+            "description": " 当前付款单号，仅向付款住户和管理端返回",
+            "type": "string"
+          },
+          "overdueDays": {
+            "description": " 待付账单逾期自然日数",
+            "format": "int64",
+            "type": "integer"
+          },
+          "paidAt": {
+            "description": " 确认支付毫秒时间",
+            "type": "string"
+          },
+          "paymentPending": {
+            "description": " 已有付款在确认中，不能重复发起",
+            "format": "boolean",
+            "type": "boolean"
+          },
+          "period": {
+            "description": " 付款方式",
+            "type": "string"
+          },
+          "periodEnd": {
+            "description": " 账期止日",
+            "type": "string"
+          },
+          "periodStart": {
+            "description": " 账期起日",
+            "type": "string"
+          },
+          "state": {
+            "description": " pending 或 paid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "areaID",
+          "contractStart",
+          "contractEnd",
+          "period",
+          "periodStart",
+          "periodEnd",
+          "dueDate",
+          "amountFen",
+          "state",
+          "paidAt",
+          "orderNo"
+        ],
+        "title": "RentBillInfo",
+        "type": "object"
+      },
+      "RentBillListReq": {
+        "properties": {
+          "areaID": {
+            "description": " 房间",
+            "type": "string"
+          },
+          "page": {
+            "$ref": "#/components/schemas/PageInfo"
+          },
+          "state": {
+            "description": " pending 或 paid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "areaID",
+          "state"
+        ],
+        "title": "RentBillListReq",
+        "type": "object"
+      },
+      "RentBillListResp": {
+        "properties": {
+          "ledgerInitialized": {
+            "description": " 已建立账本后不能通过资料表单改写已缴日期",
+            "format": "boolean",
+            "type": "boolean"
+          },
+          "list": {
+            "description": " 账单列表",
+            "items": {
+              "$ref": "#/components/schemas/RentBillInfo"
+            },
+            "type": "array"
+          },
+          "paidUntil": {
+            "description": " 后端实际已缴至日期",
+            "type": "string"
+          },
+          "settlement": {
+            "$ref": "#/components/schemas/RentSettlementInfo"
+          },
+          "total": {
+            "description": " 总数",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "paidUntil",
+          "ledgerInitialized",
+          "list"
+        ],
+        "title": "RentBillListResp",
+        "type": "object"
+      },
+      "RentMiniProgramPayResp": {
+        "properties": {
+          "appId": {
+            "description": " 签名对应的小程序 AppID",
+            "type": "string"
+          },
+          "nonceStr": {
+            "description": " 微信支付随机串",
+            "type": "string"
+          },
+          "orderNo": {
+            "description": " 房租支付单号，用于查询或取消",
+            "type": "string"
+          },
+          "package": {
+            "description": " 微信预支付标识",
+            "type": "string"
+          },
+          "paySign": {
+            "description": " 服务端生成的调起签名",
+            "type": "string"
+          },
+          "signType": {
+            "description": " 签名类型",
+            "type": "string"
+          },
+          "timeStamp": {
+            "description": " 微信支付时间戳",
+            "type": "string"
+          }
+        },
+        "required": [
+          "orderNo",
+          "appId",
+          "timeStamp",
+          "nonceStr",
+          "package",
+          "signType",
+          "paySign"
+        ],
+        "title": "RentMiniProgramPayResp",
+        "type": "object"
+      },
+      "RentOrderReq": {
+        "properties": {
+          "orderNo": {
+            "description": " 当前房租支付单号",
+            "type": "string"
+          }
+        },
+        "required": [
+          "orderNo"
+        ],
+        "title": "RentOrderReq",
+        "type": "object"
+      },
+      "RentOrderResp": {
+        "properties": {
+          "billState": {
+            "description": " pending/paid",
+            "type": "string"
+          },
+          "paymentState": {
+            "description": " pending/query_pending/paid/closed",
+            "type": "string"
+          }
+        },
+        "required": [
+          "paymentState",
+          "billState"
+        ],
+        "title": "RentOrderResp",
+        "type": "object"
+      },
+      "RentPayReq": {
+        "properties": {
+          "billID": {
+            "description": " 只允许当前房间待付账单，不接收客户端金额",
+            "type": "string"
+          }
+        },
+        "required": [
+          "billID"
+        ],
+        "title": "RentPayReq",
+        "type": "object"
+      },
+      "RentSettlementInfo": {
+        "properties": {
+          "closedAt": {
+            "description": " 结算毫秒时间",
+            "type": "string"
+          },
+          "depositFen": {
+            "description": " 实收押金，单位分",
+            "format": "int64",
+            "type": "integer"
+          },
+          "note": {
+            "description": " 人工结算说明",
+            "type": "string"
+          },
+          "refundFen": {
+            "description": " 实退押金，单位分",
+            "format": "int64",
+            "type": "integer"
+          },
+          "userID": {
+            "description": " 退租住户",
+            "type": "string"
+          }
+        },
+        "required": [
+          "userID",
+          "depositFen",
+          "refundFen",
+          "note",
+          "closedAt"
+        ],
+        "title": "RentSettlementInfo",
+        "type": "object"
+      },
+      "RentSettlementReq": {
+        "properties": {
+          "areaID": {
+            "description": " 房间",
+            "type": "string"
+          },
+          "contractEnd": {
+            "description": " 操作员确认的合同止日",
+            "type": "string"
+          },
+          "contractStart": {
+            "description": " 操作员确认的合同起日",
+            "type": "string"
+          },
+          "depositFen": {
+            "description": " 实收押金，单位分",
+            "format": "int64",
+            "type": "integer"
+          },
+          "note": {
+            "description": " 人工结算说明",
+            "type": "string"
+          },
+          "refundFen": {
+            "description": " 实退押金，单位分",
+            "format": "int64",
+            "type": "integer"
+          },
+          "userID": {
+            "description": " 退租住户",
+            "type": "string"
+          }
+        },
+        "required": [
+          "areaID",
+          "userID",
+          "contractStart",
+          "contractEnd",
+          "depositFen",
+          "refundFen",
+          "note"
+        ],
+        "title": "RentSettlementReq",
+        "type": "object"
+      },
+      "RentSettlementResp": {
+        "properties": {
+          "occupancySynced": {
+            "description": " 房间摘要是否同步成功",
+            "format": "boolean",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "occupancySynced"
+        ],
+        "title": "RentSettlementResp",
+        "type": "object"
+      },
+      "RoomAccountSummaryReq": {
+        "title": "RoomAccountSummaryReq",
+        "type": "object"
+      },
+      "RoomAccountSummaryResp": {
+        "properties": {
+          "debtRooms": {
+            "description": " 欠费房间数",
+            "format": "int64",
+            "type": "integer"
+          },
+          "emptyRooms": {
+            "description": " 空闲房间数",
+            "format": "int64",
+            "type": "integer"
+          },
+          "occupiedRooms": {
+            "description": " 已入住房间数",
+            "format": "int64",
+            "type": "integer"
+          },
+          "totalElecBalance": {
+            "description": " 电费余额合计",
+            "format": "double",
+            "type": "number"
+          },
+          "totalRooms": {
+            "description": " 总房间数",
+            "format": "int64",
+            "type": "integer"
+          },
+          "totalWaterBalance": {
+            "description": " 水费余额合计",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "totalRooms",
+          "occupiedRooms",
+          "emptyRooms",
+          "debtRooms",
+          "totalElecBalance",
+          "totalWaterBalance"
+        ],
+        "title": "RoomAccountSummaryResp",
+        "type": "object"
+      },
+      "RoomCheckOutReq": {
+        "properties": {
+          "areaID": {
+            "description": " 房间区域ID",
+            "type": "string"
+          }
+        },
+        "required": [
+          "areaID"
+        ],
+        "title": "RoomCheckOutReq",
+        "type": "object"
+      },
+      "RoomCheckOutResp": {
+        "title": "RoomCheckOutResp",
+        "type": "object"
+      },
+      "RoomContractClaimReq": {
+        "properties": {
+          "areaID": {
+            "description": " 合同所属房间",
+            "type": "string"
+          },
+          "filePath": {
+            "description": " 当前用户刚上传的临时对象键",
+            "type": "string"
+          }
+        },
+        "required": [
+          "areaID",
+          "filePath"
+        ],
+        "title": "RoomContractClaimReq",
+        "type": "object"
+      },
+      "RoomContractClaimResp": {
+        "properties": {
+          "objectKey": {
+            "description": " 私有桶稳定键，随租住资料保存",
+            "type": "string"
+          }
+        },
+        "required": [
+          "objectKey"
+        ],
+        "title": "RoomContractClaimResp",
+        "type": "object"
+      },
+      "RoomContractFileURL": {
+        "properties": {
+          "name": {
+            "description": " 上传时的附件名称",
+            "type": "string"
+          },
+          "objectKey": {
+            "description": " 本房间私有对象键",
+            "type": "string"
+          },
+          "url": {
+            "description": " 五分钟有效的私有下载地址",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "objectKey",
+          "url"
+        ],
+        "title": "RoomContractFileURL",
+        "type": "object"
+      },
+      "RoomContractURLResp": {
+        "properties": {
+          "files": {
+            "description": " 按上传顺序返回合同附件，最多二十份",
+            "items": {
+              "$ref": "#/components/schemas/RoomContractFileURL"
+            },
+            "type": "array"
+          },
+          "url": {
+            "description": " 第一份附件的五分钟下载地址，兼容旧客户端",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "files"
+        ],
+        "title": "RoomContractURLResp",
+        "type": "object"
+      },
+      "RoomRentInfo": {
+        "properties": {
+          "amount": {
+            "description": " 月租金额",
+            "format": "double",
+            "type": "number"
+          },
+          "contractEnd": {
+            "description": " 合同结束日期",
+            "type": "string"
+          },
+          "contractFile": {
+            "description": " 合同附件地址",
+            "type": "string"
+          },
+          "contractStart": {
+            "description": " 合同开始日期",
+            "type": "string"
+          },
+          "dueDay": {
+            "description": " 每月缴费日",
+            "format": "int64",
+            "type": "integer"
+          },
+          "paidUntil": {
+            "description": " 已缴至日期",
+            "type": "string"
+          },
+          "period": {
+            "description": " 付款周期为 1～36 的整月数字字符串，兼容 month/quarter/halfYear/year",
+            "type": "string"
+          },
+          "records": {
+            "description": " 已确认房租记录",
+            "items": {
+              "$ref": "#/components/schemas/RoomRentRecord"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "amount",
+          "period",
+          "dueDay",
+          "paidUntil",
+          "contractStart",
+          "contractEnd",
+          "contractFile",
+          "records"
+        ],
+        "title": "RoomRentInfo",
+        "type": "object"
+      },
+      "RoomRentRecord": {
+        "properties": {
+          "amount": {
+            "description": " 实付金额",
+            "format": "double",
+            "type": "number"
+          },
+          "paidAt": {
+            "description": " 支付时间",
+            "type": "string"
+          },
+          "period": {
+            "description": " 账期",
+            "type": "string"
+          }
+        },
+        "required": [
+          "period",
+          "amount",
+          "paidAt"
+        ],
+        "title": "RoomRentRecord",
+        "type": "object"
+      },
+      "RoomResidentListResp": {
+        "properties": {
+          "userIDs": {
+            "description": " 房间当前在住用户，返回字符串避免大整数精度丢失。",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "userIDs"
+        ],
+        "title": "RoomResidentListResp",
+        "type": "object"
+      },
+      "RoomResidentReq": {
+        "properties": {
+          "areaID": {
+            "description": " 当前项目内房间 ID。",
+            "type": "string"
+          },
+          "userID": {
+            "description": " 当前企业内住户 ID。",
+            "type": "string"
+          }
+        },
+        "required": [
+          "areaID",
+          "userID"
+        ],
+        "title": "RoomResidentReq",
+        "type": "object"
+      },
+      "TimePriceInfo": {
+        "properties": {
+          "endHour": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "endMinute": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "price": {
+            "format": "double",
+            "type": "number"
+          },
+          "priceName": {
+            "type": "string"
+          },
+          "sort": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "startHour": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "startMinute": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "startHour",
+          "startMinute",
+          "endHour",
+          "endMinute",
+          "price",
+          "priceName",
+          "sort"
+        ],
+        "title": "TimePriceInfo",
+        "type": "object"
+      },
+      "TimeRange": {
+        "properties": {
+          "end": {
+            "description": " 结束时间 RFC3339",
+            "type": "string"
+          },
+          "start": {
+            "description": " 开始时间 RFC3339",
+            "type": "string"
+          }
+        },
+        "title": "TimeRange",
+        "type": "object"
+      },
+      "WithID": {
+        "properties": {
+          "id": {
+            "description": " ID",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "title": "WithID",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "apiKey": {
+        "description": "Enter JWT Bearer token **_only_**",
+        "in": "header",
+        "name": "Authorization",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "title": "apartment-api",
+    "version": "1.0.0"
+  },
+  "openapi": "3.0.3",
+  "paths": {
+    "/api/v1/apartment/c/door/get-one": {
+      "post": {
+        "description": "业务说明：仅当前有效住户可访问本人唯一房间；开门由后端实时检查项目、合同、欠租和人工停用状态，相同请求只下发一次，超时不自动重新开门。",
+        "operationId": "postApiV1ApartmentCDoorGet-one",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoomCheckOutReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/DoorLockInfo"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "查询本人房间通行状态",
+        "tags": [
+          "c/door",
+          "cDoor"
+        ],
+        "x-action": "view",
+        "x-auth-type": "all",
+        "x-group": "公寓住户门锁",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "apartment.tenantRoom"
+      }
+    },
+    "/api/v1/apartment/c/door/result/get-one": {
+      "post": {
+        "description": "业务说明：仅当前有效住户可访问本人唯一房间；开门由后端实时检查项目、合同、欠租和人工停用状态，相同请求只下发一次，超时不自动重新开门。",
+        "operationId": "postApiV1ApartmentCDoorResultGet-one",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DoorUnlockResultReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/DoorUnlockResult"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "查询本人开门请求结果",
+        "tags": [
+          "c/door",
+          "cDoor"
+        ],
+        "x-action": "view",
+        "x-auth-type": "all",
+        "x-group": "公寓住户门锁",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "apartment.tenantRoom"
+      }
+    },
+    "/api/v1/apartment/c/door/unlock": {
+      "post": {
+        "description": "业务说明：仅当前有效住户可访问本人唯一房间；开门由后端实时检查项目、合同、欠租和人工停用状态，相同请求只下发一次，超时不自动重新开门。",
+        "operationId": "postApiV1ApartmentCDoorUnlock",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DoorUnlockReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/DoorUnlockResult"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "申请本人房间单次开门",
+        "tags": [
+          "c/door",
+          "cDoor"
+        ],
+        "x-action": "operate",
+        "x-auth-type": "all",
+        "x-group": "公寓住户门锁",
+        "x-log-mode": "1",
+        "x-oper-type": "operate",
+        "x-resource": "apartment.tenantRoom"
+      }
+    },
+    "/api/v1/apartment/c/home/get-data": {
+      "post": {
+        "description": "业务说明：查询租客首页所需的当前房间余额、读数、本月消费摘要以及绑定房间列表，用于租客端首页展示。",
+        "operationId": "postApiV1ApartmentCHomeGet-data",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CHomeDataReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/CHomeDataResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "租客首页数据（当前房间余额+本月消费摘要）",
+        "tags": [
+          "c/home",
+          "cHome"
+        ],
+        "x-action": "view",
+        "x-auth-type": "all",
+        "x-group": "预付费-C端",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "apartment.tenantHome"
+      }
+    },
+    "/api/v1/apartment/c/pay-identity/authorize": {
+      "post": {
+        "description": "业务说明：验证本人房间和当前收款公众号，按需返回固定回跳地址的微信授权入口，不创建订单。",
+        "operationId": "postApiV1ApartmentCPay-identityAuthorize",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CPayAuthorizeReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/CPayAuthorizeResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "准备住户微信付款授权",
+        "tags": [
+          "c/payidentity",
+          "cPayidentity"
+        ],
+        "x-action": "create",
+        "x-auth-type": "all",
+        "x-group": "预付费-C端",
+        "x-log-mode": "3",
+        "x-oper-type": "create",
+        "x-resource": "apartment.tenantRecharge"
+      }
+    },
+    "/api/v1/apartment/c/pay-identity/authorize-finish": {
+      "post": {
+        "description": "业务说明：校验当前房间及一次性状态，并在服务端兑换短期付款身份。不会修改登录账户或创建订单。",
+        "operationId": "postApiV1ApartmentCPay-identityAuthorize-finish",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CPayAuthorizeFinishReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "完成住户微信付款授权",
+        "tags": [
+          "c/payidentity",
+          "cPayidentity"
+        ],
+        "x-action": "create",
+        "x-auth-type": "all",
+        "x-group": "预付费-C端",
+        "x-log-mode": "3",
+        "x-oper-type": "create",
+        "x-resource": "apartment.tenantRecharge"
+      }
+    },
+    "/api/v1/apartment/c/recharge/cancel-order": {
+      "post": {
+        "description": "请求关闭本人当前绑定房间的共享充值订单；支付与关单并发时，以微信查单和公寓入账结果为准。",
+        "operationId": "postApiV1ApartmentCRechargeCancel-order",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/COrderStatusReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/COrderStatusResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "取消本人待支付的共享充值订单",
+        "tags": [
+          "c/recharge",
+          "cRecharge"
+        ],
+        "x-action": "create",
+        "x-auth-type": "all",
+        "x-group": "预付费-C端",
+        "x-log-mode": "2",
+        "x-oper-type": "create",
+        "x-resource": "apartment.tenantRecharge"
+      }
+    },
+    "/api/v1/apartment/c/recharge/create-mini-program-order": {
+      "post": {
+        "description": "使用住户本人绑定的小程序微信身份，为本人房间的电费或水费账户创建共享收款订单。",
+        "operationId": "postApiV1ApartmentCRechargeCreate-mini-program-order",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CRechargeCreateReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/CRechargeCreateResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "创建小程序充值订单",
+        "tags": [
+          "c/recharge",
+          "cRecharge"
+        ],
+        "x-action": "create",
+        "x-auth-type": "all",
+        "x-group": "预付费-C端",
+        "x-log-mode": "2",
+        "x-oper-type": "create",
+        "x-resource": "apartment.tenantRecharge"
+      }
+    },
+    "/api/v1/apartment/c/recharge/create-order": {
+      "post": {
+        "description": "业务说明：为租客端指定房间创建一笔待支付充值订单，并返回微信支付所需参数。用于租客发起电费或水费在线充值。",
+        "operationId": "postApiV1ApartmentCRechargeCreate-order",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CRechargeCreateReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/CRechargeCreateResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "创建充值订单（调起微信支付前）",
+        "tags": [
+          "c/recharge",
+          "cRecharge"
+        ],
+        "x-action": "create",
+        "x-auth-type": "all",
+        "x-group": "预付费-C端",
+        "x-log-mode": "2",
+        "x-oper-type": "create",
+        "x-resource": "apartment.tenantRecharge"
+      }
+    },
+    "/api/v1/apartment/c/recharge/get-order-status": {
+      "post": {
+        "description": "业务说明：查询租客端充值订单的支付状态和充值后余额，用于前端轮询确认支付结果。",
+        "operationId": "postApiV1ApartmentCRechargeGet-order-status",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/COrderStatusReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/COrderStatusResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "查询充值订单状态（前端轮询）",
+        "tags": [
+          "c/recharge",
+          "cRecharge"
+        ],
+        "x-action": "view",
+        "x-auth-type": "all",
+        "x-group": "预付费-C端",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "apartment.tenantRecharge"
+      }
+    },
+    "/api/v1/apartment/c/recharge/get-pending-order": {
+      "post": {
+        "description": "查询本人在当前房间指定账户下的待确认共享充值单，供下单结果不明或重新打开小程序时恢复。",
+        "operationId": "postApiV1ApartmentCRechargeGet-pending-order",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CPendingRechargeReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/CPendingRechargeResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "获取本人待确认充值订单",
+        "tags": [
+          "c/recharge",
+          "cRecharge"
+        ],
+        "x-action": "view",
+        "x-auth-type": "all",
+        "x-group": "预付费-C端",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "apartment.tenantRecharge"
+      }
+    },
+    "/api/v1/apartment/c/record/consumption-list": {
+      "post": {
+        "description": "业务说明：查询租客端当前绑定房间的消费明细列表，返回电费或水费的扣费记录。用于租客查看近期用量和扣费情况。",
+        "operationId": "postApiV1ApartmentCRecordConsumption-list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CRecordGetListReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/CConsumptionListResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "租客消费明细列表",
+        "tags": [
+          "c/record",
+          "cRecord"
+        ],
+        "x-action": "view",
+        "x-auth-type": "all",
+        "x-group": "预付费-C端",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "apartment.tenantRecord"
+      }
+    },
+    "/api/v1/apartment/c/record/recharge-list": {
+      "post": {
+        "description": "业务说明：查询租客端当前绑定房间的充值记录列表，支持按房间、账户类型和时间范围过滤。用于租客查看历史充值流水。",
+        "operationId": "postApiV1ApartmentCRecordRecharge-list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CRecordGetListReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/CRechargeListResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "租客充值记录列表",
+        "tags": [
+          "c/record",
+          "cRecord"
+        ],
+        "x-action": "view",
+        "x-auth-type": "all",
+        "x-group": "预付费-C端",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "apartment.tenantRecord"
+      }
+    },
+    "/api/v1/apartment/c/rent/cancel-order": {
+      "post": {
+        "description": "仅付款本人可请求关闭订单，微信确认关闭后账单仍可重新支付。",
+        "operationId": "postApiV1ApartmentCRentCancel-order",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RentOrderReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/RentOrderResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "取消本人房租支付",
+        "tags": [
+          "c/rent",
+          "cRent"
+        ],
+        "x-action": "create",
+        "x-auth-type": "all",
+        "x-group": "住户房租",
+        "x-log-mode": "1",
+        "x-oper-type": "create",
+        "x-resource": "apartment.tenantRecharge"
+      }
+    },
+    "/api/v1/apartment/c/rent/create-mini-program-order": {
+      "post": {
+        "description": "只使用已绑定的公寓小程序身份，按本人待付房租账单金额创建微信订单。",
+        "operationId": "postApiV1ApartmentCRentCreate-mini-program-order",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RentPayReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/RentMiniProgramPayResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "小程序支付本人房租",
+        "tags": [
+          "c/rent",
+          "cRent"
+        ],
+        "x-action": "create",
+        "x-auth-type": "all",
+        "x-group": "住户房租",
+        "x-log-mode": "1",
+        "x-oper-type": "create",
+        "x-resource": "apartment.tenantRecharge"
+      }
+    },
+    "/api/v1/apartment/c/rent/create-order": {
+      "post": {
+        "description": "按服务端账单金额创建微信支付，当前账单未确认前不能再付下一期。",
+        "operationId": "postApiV1ApartmentCRentCreate-order",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RentPayReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/CRechargeCreateResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "支付下一周期房租",
+        "tags": [
+          "c/rent",
+          "cRent"
+        ],
+        "x-action": "create",
+        "x-auth-type": "all",
+        "x-group": "住户房租",
+        "x-log-mode": "1",
+        "x-oper-type": "create",
+        "x-resource": "apartment.tenantRecharge"
+      }
+    },
+    "/api/v1/apartment/c/rent/get-list": {
+      "post": {
+        "description": "住户仅查看本人绑定房间待付与已付账单。",
+        "operationId": "postApiV1ApartmentCRentGet-list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RentBillListReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/RentBillListResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "本人房租账单列表",
+        "tags": [
+          "c/rent",
+          "cRent"
+        ],
+        "x-action": "view",
+        "x-auth-type": "all",
+        "x-group": "住户房租",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "apartment.tenantRecord"
+      }
+    },
+    "/api/v1/apartment/c/rent/get-order-status": {
+      "post": {
+        "description": "查询微信后返回服务端账单入账结果，不采信客户端支付成功。",
+        "operationId": "postApiV1ApartmentCRentGet-order-status",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RentOrderReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/RentOrderResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "查询房租支付结果",
+        "tags": [
+          "c/rent",
+          "cRent"
+        ],
+        "x-action": "view",
+        "x-auth-type": "all",
+        "x-group": "住户房租",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "apartment.tenantRecord"
+      }
+    },
+    "/api/v1/apartment/c/room/contract/get-one": {
+      "post": {
+        "description": "业务说明：核验当前企业和项目内的房间权限后，操作私有合同附件。住户仅能读取本人绑定房间。",
+        "operationId": "postApiV1ApartmentCRoomContractGet-one",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CRoomGetOneReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/RoomContractURLResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "读取本人房间合同",
+        "tags": [
+          "c/room",
+          "cRoom"
+        ],
+        "x-action": "view",
+        "x-auth-type": "all",
+        "x-group": "预付费-C端",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "apartment.tenantRoom"
+      }
+    },
+    "/api/v1/apartment/c/room/get-list": {
+      "post": {
+        "description": "业务说明：查询当前租客绑定的房间列表，返回房间名称、路径和余额概况。用于租客切换房间。",
+        "operationId": "postApiV1ApartmentCRoomGet-list",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/CRoomGetListResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "租客绑定的房间列表",
+        "tags": [
+          "c/room",
+          "cRoom"
+        ],
+        "x-action": "view",
+        "x-auth-type": "all",
+        "x-group": "预付费-C端",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "apartment.tenantRoom"
+      }
+    },
+    "/api/v1/apartment/c/room/get-one": {
+      "post": {
+        "description": "业务说明：查询租客端单个房间的余额、读数、本月用量和近期消费记录。用于租客查看房间账户详情。",
+        "operationId": "postApiV1ApartmentCRoomGet-one",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CRoomGetOneReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/CRoomDetailResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "房间详情（余额+读数+本月用量+近期消费）",
+        "tags": [
+          "c/room",
+          "cRoom"
+        ],
+        "x-action": "view",
+        "x-auth-type": "all",
+        "x-group": "预付费-C端",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "apartment.tenantRoom"
+      }
+    },
+    "/api/v1/apartment/config/get-one": {
+      "post": {
+        "description": "业务说明：查询预付费系统配置，包括水电单价、预警阈值和自动断供参数。用于后台配置页面回显。",
+        "operationId": "postApiV1ApartmentConfigGet-one",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/EnergyConfigInfo"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "获取系统配置",
+        "tags": [
+          "config"
+        ],
+        "x-action": "view",
+        "x-auth-type": "admin",
+        "x-group": "公寓管理",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "apartment.energyConfig"
+      }
+    },
+    "/api/v1/apartment/config/update": {
+      "post": {
+        "description": "业务说明：更新预付费系统配置，包括水电单价、预警阈值和自动断供参数。用于管理员维护收费和支付规则。",
+        "operationId": "postApiV1ApartmentConfigUpdate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EnergyConfigUpdateReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "更新系统配置",
+        "tags": [
+          "config"
+        ],
+        "x-action": "update",
+        "x-auth-type": "admin",
+        "x-group": "公寓管理",
+        "x-log-mode": "2",
+        "x-oper-type": "update",
+        "x-resource": "apartment.energyConfig"
+      }
+    },
+    "/api/v1/apartment/consumption/get-list": {
+      "post": {
+        "description": "业务说明：分页查询房间的消费扣费记录，支持按房间、账户类型和时间范围过滤。用于管理员核对水电扣费明细。",
+        "operationId": "postApiV1ApartmentConsumptionGet-list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsumptionGetListReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ConsumptionGetListResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "获取消费记录列表",
+        "tags": [
+          "consumption"
+        ],
+        "x-action": "view",
+        "x-auth-type": "admin",
+        "x-group": "公寓管理",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "apartment.consumptionRecord"
+      }
+    },
+    "/api/v1/apartment/door/bind": {
+      "post": {
+        "description": "业务说明：核验当前企业、项目和房间资源权限，查询或维护唯一门锁；人工启用仅解除人工停用，仍受合同和房租策略限制。",
+        "operationId": "postApiV1ApartmentDoorBind",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DoorBindReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/DoorLockInfo"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "绑定房间门锁",
+        "tags": [
+          "door"
+        ],
+        "x-action": "update",
+        "x-auth-type": "admin",
+        "x-group": "公寓管理",
+        "x-log-mode": "1",
+        "x-oper-type": "update",
+        "x-resource": "apartment.roomAccount"
+      }
+    },
+    "/api/v1/apartment/door/get-one": {
+      "post": {
+        "description": "业务说明：核验当前企业、项目和房间资源权限，查询或维护唯一门锁；人工启用仅解除人工停用，仍受合同和房租策略限制。",
+        "operationId": "postApiV1ApartmentDoorGet-one",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoomCheckOutReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/DoorLockInfo"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "查询房间门锁",
+        "tags": [
+          "door"
+        ],
+        "x-action": "view",
+        "x-auth-type": "admin",
+        "x-group": "公寓管理",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "apartment.roomAccount"
+      }
+    },
+    "/api/v1/apartment/door/set-disabled": {
+      "post": {
+        "description": "业务说明：核验当前企业、项目和房间资源权限，查询或维护唯一门锁；人工启用仅解除人工停用，仍受合同和房租策略限制。",
+        "operationId": "postApiV1ApartmentDoorSet-disabled",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DoorSetDisabledReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/DoorLockInfo"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "设置门锁人工停用",
+        "tags": [
+          "door"
+        ],
+        "x-action": "update",
+        "x-auth-type": "admin",
+        "x-group": "公寓管理",
+        "x-log-mode": "1",
+        "x-oper-type": "update",
+        "x-resource": "apartment.roomAccount"
+      }
+    },
+    "/api/v1/apartment/oplog/get-list": {
+      "post": {
+        "description": "业务说明：分页查询预付费业务的操作日志，支持按房间、操作类型和时间范围过滤。用于管理员审计充值、退款、入住退房和控制操作。",
+        "operationId": "postApiV1ApartmentOplogGet-list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpLogGetListReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/OpLogGetListResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "获取操作日志列表",
+        "tags": [
+          "oplog"
+        ],
+        "x-action": "view",
+        "x-auth-type": "admin",
+        "x-group": "公寓管理",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "apartment.operationLog"
+      }
+    },
+    "/api/v1/apartment/payment-config/capabilities": {
+      "post": {
+        "description": "返回当前用户是否可管理平台或企业支付配置，不返回支付信息。",
+        "operationId": "postApiV1ApartmentPayment-configCapabilities",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ApartmentPaymentCapabilities"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "获取支付配置权限",
+        "tags": [
+          "paymentconfig"
+        ],
+        "x-action": "view",
+        "x-auth-type": "all",
+        "x-group": "公寓管理",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "apartment.paymentCapability"
+      }
+    },
+    "/api/v1/apartment/payment-config/enterprise/get-one": {
+      "post": {
+        "description": "仅当前企业所有者读取子商户标识和分账比例。",
+        "operationId": "postApiV1ApartmentPayment-configEnterpriseGet-one",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ApartmentTenantPayInfo"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "获取企业支付配置",
+        "tags": [
+          "paymentconfig"
+        ],
+        "x-action": "view",
+        "x-auth-type": "admin",
+        "x-group": "公寓管理",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "apartment.tenantPayment"
+      }
+    },
+    "/api/v1/apartment/payment-config/enterprise/update": {
+      "post": {
+        "description": "仅当前企业所有者维护公众号及特约商户号。",
+        "operationId": "postApiV1ApartmentPayment-configEnterpriseUpdate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApartmentTenantPayUpdateReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "更新企业支付配置",
+        "tags": [
+          "paymentconfig"
+        ],
+        "x-action": "update",
+        "x-auth-type": "admin",
+        "x-group": "公寓管理",
+        "x-log-mode": "2",
+        "x-oper-type": "update",
+        "x-resource": "apartment.tenantPayment"
+      }
+    },
+    "/api/v1/apartment/payment-config/platform/get-one": {
+      "post": {
+        "description": "仅平台管理员读取服务商配置及凭据引用。",
+        "operationId": "postApiV1ApartmentPayment-configPlatformGet-one",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ApartmentPlatformPayInfo"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "获取平台支付配置",
+        "tags": [
+          "paymentconfig"
+        ],
+        "x-action": "view",
+        "x-auth-type": "admin",
+        "x-group": "公寓管理",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "apartment.platformPayment"
+      }
+    },
+    "/api/v1/apartment/payment-config/platform/get-ratio": {
+      "post": {
+        "description": "仅平台管理员查询指定企业的分账比例。",
+        "operationId": "postApiV1ApartmentPayment-configPlatformGet-ratio",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApartmentPayRatioGetReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ApartmentPayRatioInfo"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "获取企业分账比例",
+        "tags": [
+          "paymentconfig"
+        ],
+        "x-action": "view",
+        "x-auth-type": "admin",
+        "x-group": "公寓管理",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "apartment.platformPayment"
+      }
+    },
+    "/api/v1/apartment/payment-config/platform/set-mode": {
+      "post": {
+        "description": "平台管理员选择企业使用特约商户分账或平台直接收款。",
+        "operationId": "postApiV1ApartmentPayment-configPlatformSet-mode",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApartmentPayModeReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "设置企业收款模式",
+        "tags": [
+          "paymentconfig"
+        ],
+        "x-action": "update",
+        "x-auth-type": "platform",
+        "x-group": "公寓管理",
+        "x-log-mode": "2",
+        "x-oper-type": "update",
+        "x-resource": "apartment.platformPayment"
+      }
+    },
+    "/api/v1/apartment/payment-config/platform/set-ratio": {
+      "post": {
+        "description": "仅平台管理员为指定企业设置分账比例，单位万分比。",
+        "operationId": "postApiV1ApartmentPayment-configPlatformSet-ratio",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApartmentPayRatioReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "设置企业分账比例",
+        "tags": [
+          "paymentconfig"
+        ],
+        "x-action": "update",
+        "x-auth-type": "admin",
+        "x-group": "公寓管理",
+        "x-log-mode": "2",
+        "x-oper-type": "update",
+        "x-resource": "apartment.platformPayment"
+      }
+    },
+    "/api/v1/apartment/payment-config/platform/shared-provider/get-one": {
+      "post": {
+        "description": "平台管理员读取共享服务商资料和密钥引用状态，不返回密钥明文。",
+        "operationId": "postApiV1ApartmentPayment-configPlatformShared-providerGet-one",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ApartmentSharedProviderInfo"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "获取共享服务商支付配置",
+        "tags": [
+          "paymentconfig"
+        ],
+        "x-action": "view",
+        "x-auth-type": "admin",
+        "x-group": "公寓管理",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "apartment.platformPayment"
+      }
+    },
+    "/api/v1/apartment/payment-config/platform/shared-provider/update": {
+      "post": {
+        "description": "平台管理员设置共享服务商资料，密钥只接受服务端文件或环境变量引用。",
+        "operationId": "postApiV1ApartmentPayment-configPlatformShared-providerUpdate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApartmentSharedProviderInfo"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "更新共享服务商支付配置",
+        "tags": [
+          "paymentconfig"
+        ],
+        "x-action": "update",
+        "x-auth-type": "admin",
+        "x-group": "公寓管理",
+        "x-log-mode": "2",
+        "x-oper-type": "update",
+        "x-resource": "apartment.platformPayment"
+      }
+    },
+    "/api/v1/apartment/payment-config/platform/split/get-list": {
+      "post": {
+        "description": "平台管理员查看企业支付单的分账状态和脱敏处理结果。",
+        "operationId": "postApiV1ApartmentPayment-configPlatformSplitGet-list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApartmentSplitListReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ApartmentSplitListResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "查询分账处理记录",
+        "tags": [
+          "paymentconfig"
+        ],
+        "x-action": "view",
+        "x-auth-type": "platform",
+        "x-group": "公寓管理",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "apartment.platformPayment"
+      }
+    },
+    "/api/v1/apartment/payment-config/platform/split/retry": {
+      "post": {
+        "description": "平台管理员触发待处理分账的恢复查询，沿用原分账单号。",
+        "operationId": "postApiV1ApartmentPayment-configPlatformSplitRetry",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WithID"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "重试分账查询",
+        "tags": [
+          "paymentconfig"
+        ],
+        "x-action": "operate",
+        "x-auth-type": "platform",
+        "x-group": "公寓管理",
+        "x-log-mode": "2",
+        "x-oper-type": "operate",
+        "x-resource": "apartment.platformPayment"
+      }
+    },
+    "/api/v1/apartment/payment-config/platform/update": {
+      "post": {
+        "description": "仅平台管理员保存新的配置版本，密钥由服务端注入。",
+        "operationId": "postApiV1ApartmentPayment-configPlatformUpdate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApartmentPlatformPayInfo"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/WithID"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "更新平台支付配置",
+        "tags": [
+          "paymentconfig"
+        ],
+        "x-action": "update",
+        "x-auth-type": "admin",
+        "x-group": "公寓管理",
+        "x-log-mode": "2",
+        "x-oper-type": "update",
+        "x-resource": "apartment.platformPayment"
+      }
+    },
+    "/api/v1/apartment/public/wechat-auth/get-one": {
+      "post": {
+        "description": "返回服务商公众号公开 AppID，供住户在微信内发起网页授权。",
+        "operationId": "postApiV1ApartmentPublicWechat-authGet-one",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ApartmentWechatAuthInfo"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "获取住户微信授权公众号",
+        "tags": [
+          "public"
+        ],
+        "x-action": "view",
+        "x-auth-type": "public",
+        "x-group": "公寓管理",
+        "x-log-mode": "3",
+        "x-oper-type": "view",
+        "x-resource": "apartment.publicWechat"
+      }
+    },
+    "/api/v1/apartment/recharge/admin-recharge": {
+      "post": {
+        "description": "业务说明：由管理员为指定房间账户执行人工代充值，直接增加余额并生成充值记录。用于线下收费或人工补录场景。",
+        "operationId": "postApiV1ApartmentRechargeAdmin-recharge",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminRechargeReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/AdminRechargeResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "管理员代充值",
+        "tags": [
+          "recharge"
+        ],
+        "x-action": "create",
+        "x-auth-type": "admin",
+        "x-group": "公寓管理",
+        "x-log-mode": "2",
+        "x-oper-type": "create",
+        "x-resource": "apartment.rechargeRecord"
+      }
+    },
+    "/api/v1/apartment/recharge/get-list": {
+      "post": {
+        "description": "业务说明：分页查询房间充值记录，支持按房间、充值方式、状态和时间范围过滤。用于管理员核对充值流水和支付状态。",
+        "operationId": "postApiV1ApartmentRechargeGet-list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RechargeGetListReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/RechargeGetListResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "获取充值记录列表",
+        "tags": [
+          "recharge"
+        ],
+        "x-action": "view",
+        "x-auth-type": "admin",
+        "x-group": "公寓管理",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "apartment.rechargeRecord"
+      }
+    },
+    "/api/v1/apartment/recharge/refund/create": {
+      "post": {
+        "description": "业务说明：企业所有者按原订单申请部分退款，冻结可用余额后异步完成分账回退与微信退款。",
+        "operationId": "postApiV1ApartmentRechargeRefundCreate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApartmentRefundCreateReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "申请微信订单部分退款",
+        "tags": [
+          "recharge"
+        ],
+        "x-action": "operate",
+        "x-auth-type": "all",
+        "x-group": "公寓管理",
+        "x-log-mode": "2",
+        "x-oper-type": "operate",
+        "x-resource": "apartment.rechargeRecord"
+      }
+    },
+    "/api/v1/apartment/recharge/refund/get-list": {
+      "post": {
+        "description": "企业所有者查看本项目充值订单的部分退款状态与金额。",
+        "operationId": "postApiV1ApartmentRechargeRefundGet-list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApartmentRefundListReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ApartmentRefundListResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "查询充值订单退款记录",
+        "tags": [
+          "recharge"
+        ],
+        "x-action": "view",
+        "x-auth-type": "all",
+        "x-group": "公寓管理",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "apartment.rechargeRecord"
+      }
+    },
+    "/api/v1/apartment/rent/get-list": {
+      "post": {
+        "description": "查看授权房间的待付或已付账单；只生成下一合同周期。",
+        "operationId": "postApiV1ApartmentRentGet-list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RentBillListReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/RentBillListResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "房间房租账单列表",
+        "tags": [
+          "rent"
+        ],
+        "x-action": "view",
+        "x-auth-type": "admin",
+        "x-group": "房租管理",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "apartment.roomAccount"
+      }
+    },
+    "/api/v1/apartment/rent/settle": {
+      "post": {
+        "description": "确认人工押金结算并结束当前合同；未决支付先确认，保留历史账本。",
+        "operationId": "postApiV1ApartmentRentSettle",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RentSettlementReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/RentSettlementResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "记录提前退租押金结算",
+        "tags": [
+          "rent"
+        ],
+        "x-action": "update",
+        "x-auth-type": "admin",
+        "x-group": "房租管理",
+        "x-log-mode": "1",
+        "x-oper-type": "update",
+        "x-resource": "apartment.roomAccount"
+      }
+    },
+    "/api/v1/apartment/room/check-out": {
+      "post": {
+        "description": "业务说明：执行房间退房，删除该房间绑定用户、软删除水电历史记录并清空预付费状态。",
+        "operationId": "postApiV1ApartmentRoomCheck-out",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoomCheckOutReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/RoomCheckOutResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "房间退房",
+        "tags": [
+          "room"
+        ],
+        "x-action": "update",
+        "x-auth-type": "admin",
+        "x-group": "公寓管理",
+        "x-log-mode": "1",
+        "x-oper-type": "update",
+        "x-resource": "apartment.roomAccount"
+      }
+    },
+    "/api/v1/apartment/room/contract/claim": {
+      "post": {
+        "description": "业务说明：核验当前企业和项目内的房间权限后，操作私有合同附件。住户仅能读取本人绑定房间。",
+        "operationId": "postApiV1ApartmentRoomContractClaim",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoomContractClaimReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/RoomContractClaimResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "认领合同附件",
+        "tags": [
+          "room"
+        ],
+        "x-action": "update",
+        "x-auth-type": "admin",
+        "x-group": "公寓管理",
+        "x-log-mode": "1",
+        "x-oper-type": "update",
+        "x-resource": "apartment.roomAccount"
+      }
+    },
+    "/api/v1/apartment/room/contract/get-one": {
+      "post": {
+        "description": "业务说明：核验当前企业和项目内的房间权限后，操作私有合同附件。住户仅能读取本人绑定房间。",
+        "operationId": "postApiV1ApartmentRoomContractGet-one",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoomCheckOutReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/RoomContractURLResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "读取合同附件",
+        "tags": [
+          "room"
+        ],
+        "x-action": "view",
+        "x-auth-type": "admin",
+        "x-group": "公寓管理",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "apartment.roomAccount"
+      }
+    },
+    "/api/v1/apartment/room/get-summary": {
+      "post": {
+        "description": "业务说明：统计当前租户下房间账户的余额和入住概况，返回总房间数、欠费房间数以及水电余额汇总。用于预付费管理首页概览。",
+        "operationId": "postApiV1ApartmentRoomGet-summary",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoomAccountSummaryReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/RoomAccountSummaryResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "房间余额汇总统计",
+        "tags": [
+          "room"
+        ],
+        "x-action": "view",
+        "x-auth-type": "admin",
+        "x-group": "公寓管理",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "apartment.roomAccount"
+      }
+    },
+    "/api/v1/apartment/room/resident/create": {
+      "post": {
+        "description": "业务说明：按公寓入住关系管理住户；同一企业内一名住户只能绑定一个房间，解除绑定保留账户和历史记录。",
+        "operationId": "postApiV1ApartmentRoomResidentCreate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoomResidentReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/RoomCheckOutResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "绑定住户",
+        "tags": [
+          "room"
+        ],
+        "x-action": "update",
+        "x-auth-type": "admin",
+        "x-group": "公寓管理",
+        "x-log-mode": "1",
+        "x-oper-type": "update",
+        "x-resource": "apartment.roomAccount"
+      }
+    },
+    "/api/v1/apartment/room/resident/delete": {
+      "post": {
+        "description": "业务说明：按公寓入住关系管理住户；同一企业内一名住户只能绑定一个房间，解除绑定保留账户和历史记录。",
+        "operationId": "postApiV1ApartmentRoomResidentDelete",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoomResidentReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/RoomCheckOutResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "解除住户绑定",
+        "tags": [
+          "room"
+        ],
+        "x-action": "update",
+        "x-auth-type": "admin",
+        "x-group": "公寓管理",
+        "x-log-mode": "1",
+        "x-oper-type": "update",
+        "x-resource": "apartment.roomAccount"
+      }
+    },
+    "/api/v1/apartment/room/resident/get-list": {
+      "post": {
+        "description": "业务说明：按公寓入住关系管理住户；同一企业内一名住户只能绑定一个房间，解除绑定保留账户和历史记录。",
+        "operationId": "postApiV1ApartmentRoomResidentGet-list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoomCheckOutReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/RoomResidentListResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "查询房间住户",
+        "tags": [
+          "room"
+        ],
+        "x-action": "view",
+        "x-auth-type": "admin",
+        "x-group": "公寓管理",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "apartment.roomAccount"
+      }
+    },
+    "/api/v1/apartment/wxpay/notify/direct/{tenantCode}/{projectID}/{versionID}": {
+      "post": {
+        "description": "按订单配置版本验证平台直连支付通知并幂等入账。",
+        "operationId": "postApiV1ApartmentWxpayNotifyDirect:tenantCode:projectID:versionID",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "平台直连微信支付异步通知",
+        "tags": [
+          "wxpay"
+        ],
+        "x-action": "update",
+        "x-auth-type": "public",
+        "x-group": "公寓管理",
+        "x-log-mode": "3",
+        "x-oper-type": "update",
+        "x-resource": "apartment.energyWxPay"
+      }
+    },
+    "/api/v1/apartment/wxpay/notify/{tenantCode}/{projectID}": {
+      "post": {
+        "description": "业务说明：接收微信支付结果通知并驱动预付费充值订单入账。该接口无需用户鉴权，依赖微信签名校验保证安全。",
+        "operationId": "postApiV1ApartmentWxpayNotify:tenantCode:projectID",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "微信支付异步通知回调",
+        "tags": [
+          "wxpay"
+        ],
+        "x-action": "update",
+        "x-auth-type": "public",
+        "x-group": "公寓管理",
+        "x-log-mode": "3",
+        "x-oper-type": "update",
+        "x-resource": "apartment.energyWxPay"
+      }
+    },
+    "/api/v1/apartment/wxpay/notify/{tenantCode}/{projectID}/{versionID}": {
+      "post": {
+        "description": "按订单配置版本验证服务商支付通知并幂等入账。",
+        "operationId": "postApiV1ApartmentWxpayNotify:tenantCode:projectID:versionID",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "服务商微信支付异步通知",
+        "tags": [
+          "wxpay"
+        ],
+        "x-action": "update",
+        "x-auth-type": "public",
+        "x-group": "公寓管理",
+        "x-log-mode": "3",
+        "x-oper-type": "update",
+        "x-resource": "apartment.energyWxPay"
+      }
+    }
+  }
+}

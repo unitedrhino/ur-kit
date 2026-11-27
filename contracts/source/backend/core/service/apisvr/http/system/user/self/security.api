@@ -1,0 +1,99 @@
+info (
+    title: "账号首绑与换绑"
+    desc: "兼容旧接口的账号安全变更申请与确认"
+    author: "Codex"
+    version: "v0.1.0"
+)
+
+@server (
+    group:           system/user/self
+    prefix:          /api/v1/system/user/self
+    defaultAuthType: "all"
+    defaultNeedAuth: "false"
+    middleware:      OptionalUserTokenWare,InitCtxsWare
+)
+service api {
+    @doc(
+        summary: "验证换绑前的原手机号"
+        description: "验证原手机号短信验证码，返回短效凭证供手机号换绑申请使用。"
+        authType: "all"
+        group: "system/user/self"
+        resource: "system/user/self"
+        action: "bind"
+        recordLogMode: "3"
+    )
+    @handler securityVerifyOldPhone
+    post /security-verify-old-phone (UserSecurityOldPhoneReq) returns (UserSecurityOldPhoneResp)
+
+    @doc(
+        summary: "创建账号安全变更申请"
+        description: "验证旧凭据及新身份；未登录时仅允许手机号关联新微信或新华为。"
+        authType: "all"
+        group: "system/user/self"
+        resource: "system/user/self"
+        action: "bind"
+        recordLogMode: "3"
+    )
+    @handler securityPrepare
+    post /security-prepare (UserSecurityPrepareReq) returns (UserSecurityPrepareResp)
+
+    @doc(
+        summary: "确认账号安全变更"
+        description: "短效申请确认成功后，原子变更身份并使旧会话失效。"
+        authType: "all"
+        group: "system/user/self"
+        resource: "system/user/self"
+        action: "bind"
+        recordLogMode: "3"
+    )
+    @handler securityConfirm
+    post /security-confirm (UserSecurityConfirmReq)
+
+    @doc(
+        summary: "确认账号安全变更并继续登录"
+        description: "确认后使旧会话失效，并为当前设备签发新登录态。"
+        authType: "all"
+        group: "system/user/self"
+        resource: "system/user/self"
+        action: "bind"
+        recordLogMode: "3"
+    )
+    @handler securityConfirmSession
+    post /security-confirm-session (UserSecurityConfirmReq) returns (UserLoginResp)
+
+    @doc(
+        summary: "验证第二版绑定及换绑申请"
+        description: "第二版仅转移登录入口，不合并账号或迁移资产；短效凭证限定申请、应用和设备。"
+        authType: "all"
+        group: "system/user/self"
+        resource: "system/user/self"
+        action: "bind"
+        recordLogMode: "3"
+    )
+    @handler securityV2Prepare
+    post /security-v2/prepare (UserSecurityV2PrepareReq) returns (UserSecurityV2PrepareResp)
+
+    @doc(
+        summary: "确认第二版绑定并安全恢复会话"
+        description: "第二版仅转移登录入口，不合并账号或迁移资产；短效凭证限定申请、应用和设备。"
+        authType: "all"
+        group: "system/user/self"
+        resource: "system/user/self"
+        action: "bind"
+        recordLogMode: "3"
+    )
+    @handler securityV2ConfirmSession
+    post /security-v2/confirm-session (UserSecurityV2TicketReq) returns (UserLoginResp)
+
+    @doc(
+        summary: "使用一次性凭证登录来源账号"
+        description: "第二版仅转移登录入口，不合并账号或迁移资产；短效凭证限定申请、应用和设备。"
+        authType: "all"
+        group: "system/user/self"
+        resource: "system/user/self"
+        action: "bind"
+        recordLogMode: "3"
+    )
+    @handler securityV2LoginExisting
+    post /security-v2/login-existing (UserSecurityV2TicketReq) returns (UserLoginResp)
+}

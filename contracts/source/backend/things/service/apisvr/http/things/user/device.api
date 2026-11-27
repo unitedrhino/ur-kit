@@ -65,6 +65,18 @@ service api {
 	defaultNeedAuth: "true"
 )
 service api {
+    @doc(
+        summary: "精准搜索设备分享用户"
+        description: "业务说明：验证调用方对指定设备的分享权限后，精准查找已注册用户并返回必要资料。搜索不创建企业成员或设备授权。"
+        authType: "all"
+        group: "things/user/device/share"
+        resource: "things/user/device/share"
+        action: "view"
+        recordLogMode: "1"
+    )
+    @handler shareUserSearch
+    post /user-search (DeviceShareUserSearchReq) returns (InviteUserCore)
+
 	@doc(
 	    summary: "分享设备"
 	    description: "业务说明：设备所有者将设备权限分享给其他用户，支持全部授权（完整控制权限）和部分授权（指定功能权限）。可设置分享权限范围（物模型功能、系统功能）和过期时间，分享记录写入设备分享表。"
@@ -148,6 +160,30 @@ service api {
 	)
 	@handler update
 	post /update (UserDeviceShareInfo)
+
+	@doc(
+	    summary: "设置设备通话授权"
+	    description: "设备主人为已有分享单独设置语音及视频通话权限；撤权不会自动结束已建立的通话。"
+	    authType: "all"
+	    group: "things/user/device/share"
+	    resource: "things/user/device/share"
+	    action: "update"
+	    recordLogMode: "3"
+	)
+	@handler callGrantSet
+	post /call-grant/set (UserDeviceCallGrantSetReq)
+
+	@doc(
+	    summary: "查询设备通话授权"
+	    description: "设备主人查询指定分享当前有效的语音及视频通话权限。"
+	    authType: "all"
+	    group: "things/user/device/share"
+	    resource: "things/user/device/share"
+	    action: "view"
+	    recordLogMode: "1"
+	)
+	@handler callGrantGet
+	post /call-grant/get (WithID) returns (UserDeviceCallGrantView)
 
 	@doc(
 	    summary: "获取分享设备详情"
@@ -301,6 +337,15 @@ type (
 		User              *UserCore             `json:"user,optional"` //只读,传withUser会赋值
 		CreatedTime       int64                 `json:"createdTime,string,optional"`
 	}
+	UserDeviceCallGrantSetReq {
+		ShareID int64 `json:"shareID,string"` // 已有分享 ID。
+		Voice *bool `json:"voice"` // 必须明确提供，true 表示允许语音。
+		Video *bool `json:"video"` // 必须明确提供，true 表示允许视频。
+	}
+	UserDeviceCallGrantView {
+		Voice bool `json:"voice"` // 当前有效语音权限。
+		Video bool `json:"video"` // 当前有效视频权限。
+	}
 	UserDeviceShareBatchInfo {
 		Devices     []*DeviceCore         `json:"devices,optional"` //批量设备信息
 		AuthType    int64                 `json:"authType,optional"` //授权类型:1:全部授权 2:部分授权
@@ -329,6 +374,13 @@ type (
 		CreatedTime  int64  `json:"createdTime,optional"` // Token 创建时间，Unix 秒
 		UseBy        string `json:"useBy,optional,omitempty"` // 用途
 		DeviceCount  int64  `json:"deviceCount,optional"` // 分享设备数量
+		SharerName   string `json:"sharerName,optional"` // 分享人昵称
+		PreviewDevices []*UserDeviceSharePreview `json:"previewDevices,optional"` // 有效令牌对应的设备展示资料
+	}
+	UserDeviceSharePreview {
+		Name string `json:"name"` // 设备展示名称
+		ProductName string `json:"productName,optional"` // 产品名称
+		ProductImg string `json:"productImg,optional"` // 产品图片
 	}
 	SharePerm {
 		Perm int64 `json:"perm,optional,default=3"` //2:读写权限 3读权限
@@ -440,3 +492,9 @@ type (
 		Devices []*DeviceInfo `json:"devices"`
 	}
 )
+
+// DeviceShareUserSearchReq 设备分享对象精准查询，设备身份用于校验分享资格。
+type DeviceShareUserSearchReq {
+    Device DeviceCore `json:"device"` //需分享的设备身份
+    Account string `json:"account"` //精确匹配的手机号、账号或邮箱
+}

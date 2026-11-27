@@ -10,13 +10,13 @@ info (
 // ---- 技能包类型定义 ----
 
 type SkillInfo {
-	ID            int64  `json:"id,optional"`            // 技能ID
+	ID            int64  `json:"id,optional,string"`            // 技能ID
 	tenantCode    string `json:"tenantCode,optional"`    // 租户编码，"common"=平台级
 	code          string `json:"code"`                   // 技能编码
 	name          string `json:"name"`                   // 技能名称
 	desc          string `json:"desc,optional"`          // 描述
 	version       string `json:"version,optional"`       // 版本号
-	parentID      int64  `json:"parentID,optional"`      // 父技能ID（0=顶级）
+	parentID      int64  `json:"parentID,optional,string"`      // 父技能ID（0=顶级）
 	manifest      string `json:"manifest,optional"`      // skill.yaml内容（JSON字符串）
 	ossPath       string `json:"ossPath,optional"`       // OSS存储路径
 	sort          int64  `json:"sort,optional"`          // 排序
@@ -34,7 +34,7 @@ type SkillGetListReq {
 	page       PageInfo `json:"page"`                 // 分页信息
 	tenantCode string   `json:"tenantCode,optional"`  // 租户编码过滤
 	name       string   `json:"name,optional"`        // 名称模糊搜索
-	parentID   int64    `json:"parentID,optional"`    // 父技能ID过滤
+	parentID   int64    `json:"parentID,optional,string"`    // 父技能ID过滤
 	status     int64    `json:"status,optional"`      // 状态过滤
 }
 
@@ -50,11 +50,11 @@ type SkillUploadReq {
 	code       string `json:"code"`                // 技能编码
 	name       string `json:"name"`                // 技能名称
 	zipData    string `json:"zipData"`             // Base64编码的zip包数据
-	parentID   int64  `json:"parentID,optional"`   // 父技能ID
+	parentID   int64  `json:"parentID,optional,string"`   // 父技能ID
 }
 
 type SkillPublishReq {
-	skillID int64  `json:"skillID"` // 技能ID
+	skillID int64  `json:"skillID,string"` // 技能ID
 	version string `json:"version"` // 新版本号
 }
 
@@ -74,7 +74,7 @@ type SkillFileInfo {
 }
 
 type SkillFileListReq {
-	skillID int64  `json:"skillID"`          // 技能ID
+	skillID int64  `json:"skillID,string"`          // 技能ID
 	path    string `json:"path,optional"`    // 目录路径（默认根目录）
 }
 
@@ -83,7 +83,7 @@ type SkillFileListResp {
 }
 
 type SkillFileGetReq {
-	skillID int64  `json:"skillID"` // 技能ID
+	skillID int64  `json:"skillID,string"` // 技能ID
 	path    string `json:"path"`    // 文件路径
 }
 
@@ -94,31 +94,31 @@ type SkillFileGetResp {
 }
 
 type SkillFileUpdateReq {
-	skillID int64  `json:"skillID"` // 技能ID
+	skillID int64  `json:"skillID,string"` // 技能ID
 	path    string `json:"path"`    // 文件路径
 	content string `json:"content"` // 文件内容
 }
 
 type SkillFileAddReq {
-	skillID int64  `json:"skillID"` // 技能ID
+	skillID int64  `json:"skillID,string"` // 技能ID
 	path    string `json:"path"`    // 文件路径
 	content string `json:"content"` // 文件内容
 	isDir   bool   `json:"isDir"`   // 是否为目录
 }
 
 type SkillFileDeleteReq {
-	skillID int64  `json:"skillID"` // 技能ID
+	skillID int64  `json:"skillID,string"` // 技能ID
 	path    string `json:"path"`    // 文件路径
 }
 
 // ---- 技能治理类型定义 ----
 
 type SkillSubmitReq {
-	id int64 `json:"id"` // 技能ID
+	id int64 `json:"id,string"` // 技能ID
 }
 
 type SkillValidateReq {
-	id int64 `json:"id"` // 技能ID
+	id int64 `json:"id,string"` // 技能ID
 }
 
 type SkillValidateResp {
@@ -128,12 +128,12 @@ type SkillValidateResp {
 }
 
 type SkillReviewReq {
-	id    int64 `json:"id"`              // 技能ID
+	id    int64 `json:"id,string"`              // 技能ID
 	force bool  `json:"force,optional"`  // 是否强制通过
 }
 
 type SkillTestReq {
-	id        int64  `json:"id"`                  // 技能ID
+	id        int64  `json:"id,string"`                  // 技能ID
 	testInput string `json:"testInput,optional"`  // 测试输入
 }
 
@@ -145,7 +145,7 @@ type SkillTestResp {
 }
 
 type SkillApproveReq {
-	id       int64  `json:"id"`                // 技能ID
+	id       int64  `json:"id,string"`                // 技能ID
 	approved bool   `json:"approved"`          // 是否通过
 	comment  string `json:"comment,optional"`  // 审批意见
 }

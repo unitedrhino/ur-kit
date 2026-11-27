@@ -16,6 +16,9 @@ message UserEmpty{
 }
 
 service UserManage {
+  // UserThirdBinding 在现有用户服务中管理本人绑定、解绑和短期授权会话。
+  rpc UserThirdBinding (UserThirdBindingReq) returns (UserThirdBindingResp);
+
   rpc userInfoBatchCreate(UserInfoBatchCreateReq) returns(UserInfoBatchCreateResp);//批量创建用户并分配企业角色
   rpc userInfoCreate(UserInfoCreateReq) returns(UserCreateResp);//创建用户信息
   rpc userInfoGetList(UserInfoGetListReq) returns(UserInfoGetListResp);//获取用户列表（支持分页和过滤）
@@ -23,6 +26,7 @@ service UserManage {
   rpc userInfoGetOne(UserInfoGetOneReq) returns(UserInfo);//获取用户详细信息
   rpc userInfoDelete(UserInfoDeleteReq) returns(UserEmpty);//删除用户
   rpc userLogin(UserLoginReq) returns(UserLoginResp);//用户登录
+  rpc userWxMiniQr(UserWxMiniQrReq) returns(UserWxMiniQrResp);//微信小程序扫码会话与电脑登录兑换
   rpc userThirdAuthStart(UserThirdAuthStartReq) returns(UserThirdAuthStartResp);//第三方登录授权起跳
   rpc userThirdLogin(UserThirdLoginReq) returns(UserThirdLoginResp);//第三方登录回调换平台登录态
   rpc userThirdRegister(UserThirdRegisterReq) returns(UserLoginResp);//第三方补全注册并登录
@@ -35,7 +39,14 @@ service UserManage {
 //  rpc userTaRegister(UserTaRegisterReq) returns(UserLoginResp);//Tenant Admin register 只有开启了租户管理员注册才可使用
   rpc userChangePwd(UserChangePwdReq) returns(UserEmpty);//用户修改密码
   rpc userBindAccount(UserBindAccountReq)returns(UserEmpty);//用户绑定账号
+  // 账号绑定第二版独立于原合并接口，申请与恢复凭证不可交叉消费。
+  rpc userSecurityV2Prepare(UserSecurityV2PrepareReq) returns(UserSecurityV2PrepareResp);
+  rpc userSecurityV2ConfirmSession(UserSecurityV2TicketReq) returns(UserLoginResp);
+  rpc userSecurityV2LoginExisting(UserSecurityV2TicketReq) returns(UserLoginResp);
   rpc userInfoResetPwd(UserInfoResetPwdReq) returns(UserEmpty);//管理员重置用户密码(仅平台超管)
+  rpc userSecurityPrepare(UserSecurityPrepareReq) returns(UserSecurityPrepareResp);//创建首绑或换绑申请
+  rpc userSecurityConfirm(UserSecurityConfirmReq) returns(UserEmpty);//确认并提交首绑或换绑
+  rpc userSecurityConfirmSession(UserSecurityConfirmReq) returns(UserLoginResp);//确认首绑或换绑并签发新会话
 
   rpc userRoleGetList(UserRoleGetListReq) returns (UserRoleGetListResp); //获取用户角色列表
   rpc userRoleBatchUpdate(UserRoleBatchUpdateReq) returns(UserEmpty); //更新用户角色
@@ -159,6 +170,23 @@ message UserLoginResp{
   UserInfo info = 1;
   JwtToken token =2;
 }
+// UserWxMiniQrReq 描述扫码会话操作，身份和应用来自认证上下文。
+message UserWxMiniQrReq {
+  string action = 1; // 操作：create/status/exchange/cancel/claim/confirm/reject。
+  string ticket = 2; // 随机扫码票据。
+  string pollToken = 3; // 仅电脑持有的查询及兑换凭证。
+}
+// UserWxMiniQrResp 返回公开会话信息；仅电脑兑换成功时返回标准登录结果。
+message UserWxMiniQrResp {
+  string ticket = 1; // 仅创建时返回的扫码票据。
+  string pollToken = 2; // 仅创建时向电脑返回的查询凭证。
+  string urlLink = 3; // 默认首页接收票据的微信 URL Link。
+  string status = 4; // pending/scanned/confirmed/cancelled/exchanging/consumed/expired。
+  int64 expiresAt = 5; // 过期毫秒时间戳。
+  string appName = 6; // 目标 Web 应用名称。
+  UserLoginResp login = 7; // 仅兑换成功时返回目标 Web 应用的登录结果。
+}
+
 message UserThirdAuthStartReq{
   string provider = 1;
   string platform = 2;
@@ -262,6 +290,30 @@ message UserBindAccountReq{
   string account = 2; //手机号,邮箱需要填写
   string code = 3;//验证码    微信登录填code
   string codeID = 4;//验证码编号 微信登录填state
+}
+message UserSecurityPrepareReq {
+  string operation = 1; // link 或 replace
+  string type = 2; // wxOpen、huawei、apple、google、phone、email
+  string account = 3; // 新手机号或邮箱；匿名首绑微信/华为时为现有手机号
+  string code = 4; // 新联系方式验证码或新第三方授权码
+  string codeID = 5;
+  string oldType = 6; // phone、email、pwd、oneClick
+  string oldCode = 7;
+  string oldCodeID = 8;
+  string secondType = 9; // 风险加验的另一项旧凭据
+  string secondCode = 10;
+  string secondCodeID = 11;
+}
+message UserSecurityPrepareResp {
+  string requestID = 1;
+  string maskedAccount = 2;
+  int64 expiresAt = 3;
+  string maskedTarget = 4; // 仅目标身份的脱敏展示，不包含合并说明
+  bool mergeRequired = 5; // 目标身份已属于其他账号，确认前必须展示合并说明
+  bool mergeHasAssets = 6; // 来源账号有设备或收到的设备分享
+}
+message UserSecurityConfirmReq {
+  string requestID = 1;
 }
 message UserRoleGetListReq{
   int64 userID = 1;
@@ -475,4 +527,65 @@ message UserInfoBatchCreateResp {
   int64 successCount = 2; // 成功数量
   int64 skipCount = 3; // 跳过数量
   int64 failCount = 4; // 失败数量
+}
+
+// UserThirdBindingReq 的 action 由网关固定映射，userID 仅取鉴权上下文。
+message UserThirdBindingReq {
+ string action = 1;
+ string id = 2;
+ string provider = 3;
+ string state = 4;
+ string code = 5;
+}
+// ThirdBindingInfo 仅向本人返回脱敏绑定信息。
+message ThirdBindingInfo {
+ string id = 1;
+ string provider = 2;
+ string thirdAppID = 3;
+ string appName = 4;
+ string accountHint = 5;
+ bool bound = 6;
+ bool canAuthorize = 7;
+ int64 createdTime = 8;
+}
+// UserThirdBindingResp 包含绑定列表或授权状态，不携带登录令牌。
+message UserThirdBindingResp {
+ repeated ThirdBindingInfo list = 1;
+ string state = 2;
+ string status = 3;
+ string provider = 4;
+ string authUrl = 5;
+ string urlLink = 6;
+ int64 expiresAt = 7;
+ string accountName = 8;
+ string appName = 9;
+}
+
+// 第二版申请：继续验证时仅传申请、恢复凭证和旧侧证明。
+message UserSecurityV2PrepareReq {
+  string operation = 1;
+  string type = 2;
+  string account = 3;
+  string code = 4;
+  string codeID = 5;
+  string oldType = 6;
+  string oldCode = 7;
+  string oldCodeID = 8;
+  string requestID = 9;
+  string recoveryToken = 10;
+}
+// 第二版结果：服务端决定后续动作及可用的当前账号验证方式。
+message UserSecurityV2PrepareResp {
+  string requestID = 1;
+  string recoveryToken = 2;
+  string status = 3;
+  string maskedTarget = 4;
+  int64 expiresAt = 5;
+  repeated string verificationMethods = 6;
+  string maskedEmail = 7;
+}
+// 短效凭证由申请、应用和设备共同限定，数据库仅保存其摘要。
+message UserSecurityV2TicketReq {
+  string requestID = 1;
+  string recoveryToken = 2;
 }

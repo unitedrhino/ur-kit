@@ -48,6 +48,14 @@ const (
 	ProtocolManage_ProtocolConfigUpdate_FullMethodName        = "/dm.ProtocolManage/protocolConfigUpdate"
 	ProtocolManage_ProtocolConfigDelete_FullMethodName        = "/dm.ProtocolManage/protocolConfigDelete"
 	ProtocolManage_ProtocolRuntimeConfigGetOne_FullMethodName = "/dm.ProtocolManage/protocolRuntimeConfigGetOne"
+	ProtocolManage_ProtocolScopeConfigGet_FullMethodName      = "/dm.ProtocolManage/protocolScopeConfigGet"
+	ProtocolManage_ProtocolScopeConfigSave_FullMethodName     = "/dm.ProtocolManage/protocolScopeConfigSave"
+	ProtocolManage_ProtocolScopeCheckGrant_FullMethodName     = "/dm.ProtocolManage/protocolScopeCheckGrant"
+	ProtocolManage_ProtocolScopeInstanceList_FullMethodName   = "/dm.ProtocolManage/protocolScopeInstanceList"
+	ProtocolManage_ProtocolScopeInstanceCreate_FullMethodName = "/dm.ProtocolManage/protocolScopeInstanceCreate"
+	ProtocolManage_ProtocolScopeProductBind_FullMethodName    = "/dm.ProtocolManage/protocolScopeProductBind"
+	ProtocolManage_ProtocolOAuthBegin_FullMethodName          = "/dm.ProtocolManage/protocolOAuthBegin"
+	ProtocolManage_ProtocolOAuthComplete_FullMethodName       = "/dm.ProtocolManage/protocolOAuthComplete"
 	ProtocolManage_ProtocolImagePull_FullMethodName           = "/dm.ProtocolManage/protocolImagePull"
 	ProtocolManage_ProtocolContainerInstall_FullMethodName    = "/dm.ProtocolManage/protocolContainerInstall"
 	ProtocolManage_ProtocolContainerStop_FullMethodName       = "/dm.ProtocolManage/protocolContainerStop"
@@ -110,6 +118,20 @@ type ProtocolManageClient interface {
 	ProtocolConfigDelete(ctx context.Context, in *ProtocolManageWithID, opts ...grpc.CallOption) (*ProtocolManageEmpty, error)
 	// 协议运行时配置（启动时按需获取）
 	ProtocolRuntimeConfigGetOne(ctx context.Context, in *ProtocolRuntimeConfigGetReq, opts ...grpc.CallOption) (*ProtocolRuntimeConfigResp, error)
+	// 企业或项目协议配置只返回脱敏后的字段和密钥存在状态。
+	ProtocolScopeConfigGet(ctx context.Context, in *ProtocolScopeConfigKey, opts ...grpc.CallOption) (*ProtocolScopeConfigView, error)
+	ProtocolScopeConfigSave(ctx context.Context, in *ProtocolScopeConfigSaveReq, opts ...grpc.CallOption) (*ProtocolScopeConfigView, error)
+	// 验证范围后签发一次性连通检查凭证。
+	ProtocolScopeCheckGrant(ctx context.Context, in *ProtocolScopeCheckGrantReq, opts ...grpc.CallOption) (*ProtocolScopeCheckGrantResp, error)
+	// 多实例入口区分旧默认配置与新增实例；调用者需具备对应范围权限。
+	ProtocolScopeInstanceList(ctx context.Context, in *ProtocolScopeConfigKey, opts ...grpc.CallOption) (*ProtocolScopeInstanceListResp, error)
+	ProtocolScopeInstanceCreate(ctx context.Context, in *ProtocolScopeInstanceCreateReq, opts ...grpc.CallOption) (*ProtocolScopeInstance, error)
+	// 将已绑定小米协议的产品关联到同范围账号实例。
+	ProtocolScopeProductBind(ctx context.Context, in *ProtocolScopeProductBindReq, opts ...grpc.CallOption) (*ProtocolManageEmpty, error)
+	// 发起小米账号授权，state 与用户、范围及配置版本绑定。
+	ProtocolOAuthBegin(ctx context.Context, in *ProtocolOAuthBeginReq, opts ...grpc.CallOption) (*ProtocolOAuthBeginResp, error)
+	// 校验一次性 state 后兑换授权码并按版本保存。
+	ProtocolOAuthComplete(ctx context.Context, in *ProtocolOAuthCompleteReq, opts ...grpc.CallOption) (*ProtocolScopeConfigView, error)
 	// ===== 协议容器镜像管理 =====
 	ProtocolImagePull(ctx context.Context, in *ProtocolImagePullReq, opts ...grpc.CallOption) (*ProtocolManageEmpty, error)
 	ProtocolContainerInstall(ctx context.Context, in *ProtocolContainerInstallReq, opts ...grpc.CallOption) (*ProtocolManageWithID, error)
@@ -397,6 +419,86 @@ func (c *protocolManageClient) ProtocolRuntimeConfigGetOne(ctx context.Context, 
 	return out, nil
 }
 
+func (c *protocolManageClient) ProtocolScopeConfigGet(ctx context.Context, in *ProtocolScopeConfigKey, opts ...grpc.CallOption) (*ProtocolScopeConfigView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ProtocolScopeConfigView)
+	err := c.cc.Invoke(ctx, ProtocolManage_ProtocolScopeConfigGet_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *protocolManageClient) ProtocolScopeConfigSave(ctx context.Context, in *ProtocolScopeConfigSaveReq, opts ...grpc.CallOption) (*ProtocolScopeConfigView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ProtocolScopeConfigView)
+	err := c.cc.Invoke(ctx, ProtocolManage_ProtocolScopeConfigSave_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *protocolManageClient) ProtocolScopeCheckGrant(ctx context.Context, in *ProtocolScopeCheckGrantReq, opts ...grpc.CallOption) (*ProtocolScopeCheckGrantResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ProtocolScopeCheckGrantResp)
+	err := c.cc.Invoke(ctx, ProtocolManage_ProtocolScopeCheckGrant_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *protocolManageClient) ProtocolScopeInstanceList(ctx context.Context, in *ProtocolScopeConfigKey, opts ...grpc.CallOption) (*ProtocolScopeInstanceListResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ProtocolScopeInstanceListResp)
+	err := c.cc.Invoke(ctx, ProtocolManage_ProtocolScopeInstanceList_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *protocolManageClient) ProtocolScopeInstanceCreate(ctx context.Context, in *ProtocolScopeInstanceCreateReq, opts ...grpc.CallOption) (*ProtocolScopeInstance, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ProtocolScopeInstance)
+	err := c.cc.Invoke(ctx, ProtocolManage_ProtocolScopeInstanceCreate_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *protocolManageClient) ProtocolScopeProductBind(ctx context.Context, in *ProtocolScopeProductBindReq, opts ...grpc.CallOption) (*ProtocolManageEmpty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ProtocolManageEmpty)
+	err := c.cc.Invoke(ctx, ProtocolManage_ProtocolScopeProductBind_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *protocolManageClient) ProtocolOAuthBegin(ctx context.Context, in *ProtocolOAuthBeginReq, opts ...grpc.CallOption) (*ProtocolOAuthBeginResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ProtocolOAuthBeginResp)
+	err := c.cc.Invoke(ctx, ProtocolManage_ProtocolOAuthBegin_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *protocolManageClient) ProtocolOAuthComplete(ctx context.Context, in *ProtocolOAuthCompleteReq, opts ...grpc.CallOption) (*ProtocolScopeConfigView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ProtocolScopeConfigView)
+	err := c.cc.Invoke(ctx, ProtocolManage_ProtocolOAuthComplete_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *protocolManageClient) ProtocolImagePull(ctx context.Context, in *ProtocolImagePullReq, opts ...grpc.CallOption) (*ProtocolManageEmpty, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ProtocolManageEmpty)
@@ -511,6 +613,20 @@ type ProtocolManageServer interface {
 	ProtocolConfigDelete(context.Context, *ProtocolManageWithID) (*ProtocolManageEmpty, error)
 	// 协议运行时配置（启动时按需获取）
 	ProtocolRuntimeConfigGetOne(context.Context, *ProtocolRuntimeConfigGetReq) (*ProtocolRuntimeConfigResp, error)
+	// 企业或项目协议配置只返回脱敏后的字段和密钥存在状态。
+	ProtocolScopeConfigGet(context.Context, *ProtocolScopeConfigKey) (*ProtocolScopeConfigView, error)
+	ProtocolScopeConfigSave(context.Context, *ProtocolScopeConfigSaveReq) (*ProtocolScopeConfigView, error)
+	// 验证范围后签发一次性连通检查凭证。
+	ProtocolScopeCheckGrant(context.Context, *ProtocolScopeCheckGrantReq) (*ProtocolScopeCheckGrantResp, error)
+	// 多实例入口区分旧默认配置与新增实例；调用者需具备对应范围权限。
+	ProtocolScopeInstanceList(context.Context, *ProtocolScopeConfigKey) (*ProtocolScopeInstanceListResp, error)
+	ProtocolScopeInstanceCreate(context.Context, *ProtocolScopeInstanceCreateReq) (*ProtocolScopeInstance, error)
+	// 将已绑定小米协议的产品关联到同范围账号实例。
+	ProtocolScopeProductBind(context.Context, *ProtocolScopeProductBindReq) (*ProtocolManageEmpty, error)
+	// 发起小米账号授权，state 与用户、范围及配置版本绑定。
+	ProtocolOAuthBegin(context.Context, *ProtocolOAuthBeginReq) (*ProtocolOAuthBeginResp, error)
+	// 校验一次性 state 后兑换授权码并按版本保存。
+	ProtocolOAuthComplete(context.Context, *ProtocolOAuthCompleteReq) (*ProtocolScopeConfigView, error)
 	// ===== 协议容器镜像管理 =====
 	ProtocolImagePull(context.Context, *ProtocolImagePullReq) (*ProtocolManageEmpty, error)
 	ProtocolContainerInstall(context.Context, *ProtocolContainerInstallReq) (*ProtocolManageWithID, error)
@@ -608,6 +724,30 @@ func (UnimplementedProtocolManageServer) ProtocolConfigDelete(context.Context, *
 }
 func (UnimplementedProtocolManageServer) ProtocolRuntimeConfigGetOne(context.Context, *ProtocolRuntimeConfigGetReq) (*ProtocolRuntimeConfigResp, error) {
 	return nil, status.Error(codes.Unimplemented, "method ProtocolRuntimeConfigGetOne not implemented")
+}
+func (UnimplementedProtocolManageServer) ProtocolScopeConfigGet(context.Context, *ProtocolScopeConfigKey) (*ProtocolScopeConfigView, error) {
+	return nil, status.Error(codes.Unimplemented, "method ProtocolScopeConfigGet not implemented")
+}
+func (UnimplementedProtocolManageServer) ProtocolScopeConfigSave(context.Context, *ProtocolScopeConfigSaveReq) (*ProtocolScopeConfigView, error) {
+	return nil, status.Error(codes.Unimplemented, "method ProtocolScopeConfigSave not implemented")
+}
+func (UnimplementedProtocolManageServer) ProtocolScopeCheckGrant(context.Context, *ProtocolScopeCheckGrantReq) (*ProtocolScopeCheckGrantResp, error) {
+	return nil, status.Error(codes.Unimplemented, "method ProtocolScopeCheckGrant not implemented")
+}
+func (UnimplementedProtocolManageServer) ProtocolScopeInstanceList(context.Context, *ProtocolScopeConfigKey) (*ProtocolScopeInstanceListResp, error) {
+	return nil, status.Error(codes.Unimplemented, "method ProtocolScopeInstanceList not implemented")
+}
+func (UnimplementedProtocolManageServer) ProtocolScopeInstanceCreate(context.Context, *ProtocolScopeInstanceCreateReq) (*ProtocolScopeInstance, error) {
+	return nil, status.Error(codes.Unimplemented, "method ProtocolScopeInstanceCreate not implemented")
+}
+func (UnimplementedProtocolManageServer) ProtocolScopeProductBind(context.Context, *ProtocolScopeProductBindReq) (*ProtocolManageEmpty, error) {
+	return nil, status.Error(codes.Unimplemented, "method ProtocolScopeProductBind not implemented")
+}
+func (UnimplementedProtocolManageServer) ProtocolOAuthBegin(context.Context, *ProtocolOAuthBeginReq) (*ProtocolOAuthBeginResp, error) {
+	return nil, status.Error(codes.Unimplemented, "method ProtocolOAuthBegin not implemented")
+}
+func (UnimplementedProtocolManageServer) ProtocolOAuthComplete(context.Context, *ProtocolOAuthCompleteReq) (*ProtocolScopeConfigView, error) {
+	return nil, status.Error(codes.Unimplemented, "method ProtocolOAuthComplete not implemented")
 }
 func (UnimplementedProtocolManageServer) ProtocolImagePull(context.Context, *ProtocolImagePullReq) (*ProtocolManageEmpty, error) {
 	return nil, status.Error(codes.Unimplemented, "method ProtocolImagePull not implemented")
@@ -1134,6 +1274,150 @@ func _ProtocolManage_ProtocolRuntimeConfigGetOne_Handler(srv interface{}, ctx co
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ProtocolManage_ProtocolScopeConfigGet_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ProtocolScopeConfigKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ProtocolManageServer).ProtocolScopeConfigGet(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ProtocolManage_ProtocolScopeConfigGet_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ProtocolManageServer).ProtocolScopeConfigGet(ctx, req.(*ProtocolScopeConfigKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ProtocolManage_ProtocolScopeConfigSave_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ProtocolScopeConfigSaveReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ProtocolManageServer).ProtocolScopeConfigSave(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ProtocolManage_ProtocolScopeConfigSave_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ProtocolManageServer).ProtocolScopeConfigSave(ctx, req.(*ProtocolScopeConfigSaveReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ProtocolManage_ProtocolScopeCheckGrant_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ProtocolScopeCheckGrantReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ProtocolManageServer).ProtocolScopeCheckGrant(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ProtocolManage_ProtocolScopeCheckGrant_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ProtocolManageServer).ProtocolScopeCheckGrant(ctx, req.(*ProtocolScopeCheckGrantReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ProtocolManage_ProtocolScopeInstanceList_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ProtocolScopeConfigKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ProtocolManageServer).ProtocolScopeInstanceList(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ProtocolManage_ProtocolScopeInstanceList_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ProtocolManageServer).ProtocolScopeInstanceList(ctx, req.(*ProtocolScopeConfigKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ProtocolManage_ProtocolScopeInstanceCreate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ProtocolScopeInstanceCreateReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ProtocolManageServer).ProtocolScopeInstanceCreate(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ProtocolManage_ProtocolScopeInstanceCreate_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ProtocolManageServer).ProtocolScopeInstanceCreate(ctx, req.(*ProtocolScopeInstanceCreateReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ProtocolManage_ProtocolScopeProductBind_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ProtocolScopeProductBindReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ProtocolManageServer).ProtocolScopeProductBind(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ProtocolManage_ProtocolScopeProductBind_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ProtocolManageServer).ProtocolScopeProductBind(ctx, req.(*ProtocolScopeProductBindReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ProtocolManage_ProtocolOAuthBegin_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ProtocolOAuthBeginReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ProtocolManageServer).ProtocolOAuthBegin(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ProtocolManage_ProtocolOAuthBegin_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ProtocolManageServer).ProtocolOAuthBegin(ctx, req.(*ProtocolOAuthBeginReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ProtocolManage_ProtocolOAuthComplete_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ProtocolOAuthCompleteReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ProtocolManageServer).ProtocolOAuthComplete(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ProtocolManage_ProtocolOAuthComplete_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ProtocolManageServer).ProtocolOAuthComplete(ctx, req.(*ProtocolOAuthCompleteReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _ProtocolManage_ProtocolImagePull_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ProtocolImagePullReq)
 	if err := dec(in); err != nil {
@@ -1356,6 +1640,38 @@ var ProtocolManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "protocolRuntimeConfigGetOne",
 			Handler:    _ProtocolManage_ProtocolRuntimeConfigGetOne_Handler,
+		},
+		{
+			MethodName: "protocolScopeConfigGet",
+			Handler:    _ProtocolManage_ProtocolScopeConfigGet_Handler,
+		},
+		{
+			MethodName: "protocolScopeConfigSave",
+			Handler:    _ProtocolManage_ProtocolScopeConfigSave_Handler,
+		},
+		{
+			MethodName: "protocolScopeCheckGrant",
+			Handler:    _ProtocolManage_ProtocolScopeCheckGrant_Handler,
+		},
+		{
+			MethodName: "protocolScopeInstanceList",
+			Handler:    _ProtocolManage_ProtocolScopeInstanceList_Handler,
+		},
+		{
+			MethodName: "protocolScopeInstanceCreate",
+			Handler:    _ProtocolManage_ProtocolScopeInstanceCreate_Handler,
+		},
+		{
+			MethodName: "protocolScopeProductBind",
+			Handler:    _ProtocolManage_ProtocolScopeProductBind_Handler,
+		},
+		{
+			MethodName: "protocolOAuthBegin",
+			Handler:    _ProtocolManage_ProtocolOAuthBegin_Handler,
+		},
+		{
+			MethodName: "protocolOAuthComplete",
+			Handler:    _ProtocolManage_ProtocolOAuthComplete_Handler,
 		},
 		{
 			MethodName: "protocolImagePull",

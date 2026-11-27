@@ -123,6 +123,9 @@ type OpsWorkOrder struct {
 	Annex         string                 `protobuf:"bytes,17,opt,name=annex,proto3" json:"annex,omitempty"`                //附件（oss 资源 id，逗号分隔）
 	Remark        string                 `protobuf:"bytes,18,opt,name=remark,proto3" json:"remark,omitempty"`              //工单备注
 	CancelReason  string                 `protobuf:"bytes,19,opt,name=cancelReason,proto3" json:"cancelReason,omitempty"`  //取消原因
+	SourceKind    string                 `protobuf:"bytes,21,opt,name=sourceKind,proto3" json:"sourceKind,omitempty"`      //内部业务来源类型，旧客户端可省略
+	SourceID      string                 `protobuf:"bytes,22,opt,name=sourceID,proto3" json:"sourceID,omitempty"`          //内部业务来源唯一键，重试保持一致
+	ProjectID     int64                  `protobuf:"varint,23,opt,name=projectID,proto3" json:"projectID,omitempty"`       //所属项目，只读并由用户上下文确定
 	AreaName      string                 `protobuf:"bytes,20,opt,name=areaName,proto3" json:"areaName,omitempty"`          //项目区域名称（只读，按 areaID 关联查询）
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -277,6 +280,27 @@ func (x *OpsWorkOrder) GetCancelReason() string {
 	return ""
 }
 
+func (x *OpsWorkOrder) GetSourceKind() string {
+	if x != nil {
+		return x.SourceKind
+	}
+	return ""
+}
+
+func (x *OpsWorkOrder) GetSourceID() string {
+	if x != nil {
+		return x.SourceID
+	}
+	return ""
+}
+
+func (x *OpsWorkOrder) GetProjectID() int64 {
+	if x != nil {
+		return x.ProjectID
+	}
+	return 0
+}
+
 func (x *OpsWorkOrder) GetAreaName() string {
 	if x != nil {
 		return x.AreaName
@@ -286,6 +310,7 @@ func (x *OpsWorkOrder) GetAreaName() string {
 
 type OpsWorkOrderGetListReq struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	ProjectID     int64                  `protobuf:"varint,8,opt,name=projectID,proto3" json:"projectID,omitempty"`     //可选显式当前项目过滤，旧请求省略时保持既有范围
 	Page          *PageInfo              `protobuf:"bytes,1,opt,name=page,proto3" json:"page,omitempty"`                //分页信息 只获取一个则不填
 	Status        int64                  `protobuf:"varint,2,opt,name=status,proto3" json:"status,omitempty"`           //状态（1 待处理 2:处理中 3:已完成）
 	AreaID        int64                  `protobuf:"varint,3,opt,name=areaID,proto3" json:"areaID,omitempty"`           //区域ID过滤
@@ -325,6 +350,13 @@ func (x *OpsWorkOrderGetListReq) ProtoReflect() protoreflect.Message {
 // Deprecated: Use OpsWorkOrderGetListReq.ProtoReflect.Descriptor instead.
 func (*OpsWorkOrderGetListReq) Descriptor() ([]byte, []int) {
 	return file_ops_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *OpsWorkOrderGetListReq) GetProjectID() int64 {
+	if x != nil {
+		return x.ProjectID
+	}
+	return 0
 }
 
 func (x *OpsWorkOrderGetListReq) GetPage() *PageInfo {
@@ -720,6 +752,230 @@ func (x *OpsFeedbackGetListResp) GetTotal() int64 {
 	return 0
 }
 
+type OpsEvidenceStoreReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RecordID      int64                  `protobuf:"varint,1,opt,name=recordID,proto3" json:"recordID,omitempty"` //受权巡检记录标识，由energy核实
+	FilePath      string                 `protobuf:"bytes,2,opt,name=filePath,proto3" json:"filePath,omitempty"`  //既有上传接口返回的临时对象键，不接受外部URL
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OpsEvidenceStoreReq) Reset() {
+	*x = OpsEvidenceStoreReq{}
+	mi := &file_ops_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OpsEvidenceStoreReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OpsEvidenceStoreReq) ProtoMessage() {}
+
+func (x *OpsEvidenceStoreReq) ProtoReflect() protoreflect.Message {
+	mi := &file_ops_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OpsEvidenceStoreReq.ProtoReflect.Descriptor instead.
+func (*OpsEvidenceStoreReq) Descriptor() ([]byte, []int) {
+	return file_ops_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *OpsEvidenceStoreReq) GetRecordID() int64 {
+	if x != nil {
+		return x.RecordID
+	}
+	return 0
+}
+
+func (x *OpsEvidenceStoreReq) GetFilePath() string {
+	if x != nil {
+		return x.FilePath
+	}
+	return ""
+}
+
+type OpsEvidenceGetOneReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`             //证据资源标识
+	RecordID      int64                  `protobuf:"varint,2,opt,name=recordID,proto3" json:"recordID,omitempty"` //已核实有权读取的巡检记录标识
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OpsEvidenceGetOneReq) Reset() {
+	*x = OpsEvidenceGetOneReq{}
+	mi := &file_ops_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OpsEvidenceGetOneReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OpsEvidenceGetOneReq) ProtoMessage() {}
+
+func (x *OpsEvidenceGetOneReq) ProtoReflect() protoreflect.Message {
+	mi := &file_ops_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OpsEvidenceGetOneReq.ProtoReflect.Descriptor instead.
+func (*OpsEvidenceGetOneReq) Descriptor() ([]byte, []int) {
+	return file_ops_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *OpsEvidenceGetOneReq) GetId() int64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *OpsEvidenceGetOneReq) GetRecordID() int64 {
+	if x != nil {
+		return x.RecordID
+	}
+	return 0
+}
+
+type OpsEvidence struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`             //稳定资源标识
+	RecordID      int64                  `protobuf:"varint,2,opt,name=recordID,proto3" json:"recordID,omitempty"` //所属巡检记录
+	FileName      string                 `protobuf:"bytes,3,opt,name=fileName,proto3" json:"fileName,omitempty"`  //原始文件名称
+	Url           string                 `protobuf:"bytes,4,opt,name=url,proto3" json:"url,omitempty"`            //有权限时生成的短期签名URL，禁止入库
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OpsEvidence) Reset() {
+	*x = OpsEvidence{}
+	mi := &file_ops_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OpsEvidence) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OpsEvidence) ProtoMessage() {}
+
+func (x *OpsEvidence) ProtoReflect() protoreflect.Message {
+	mi := &file_ops_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OpsEvidence.ProtoReflect.Descriptor instead.
+func (*OpsEvidence) Descriptor() ([]byte, []int) {
+	return file_ops_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *OpsEvidence) GetId() int64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *OpsEvidence) GetRecordID() int64 {
+	if x != nil {
+		return x.RecordID
+	}
+	return 0
+}
+
+func (x *OpsEvidence) GetFileName() string {
+	if x != nil {
+		return x.FileName
+	}
+	return ""
+}
+
+func (x *OpsEvidence) GetUrl() string {
+	if x != nil {
+		return x.Url
+	}
+	return ""
+}
+
+type OpsWorkOrderPatrolGrantReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	WorkOrderID   int64                  `protobuf:"varint,1,opt,name=workOrderID,proto3" json:"workOrderID,omitempty"`    // 管理员已确认关联的有效维修单
+	ReaderIDs     []int64                `protobuf:"varint,2,rep,packed,name=readerIDs,proto3" json:"readerIDs,omitempty"` // 缺陷来源记录冻结的巡检人员
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OpsWorkOrderPatrolGrantReq) Reset() {
+	*x = OpsWorkOrderPatrolGrantReq{}
+	mi := &file_ops_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OpsWorkOrderPatrolGrantReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OpsWorkOrderPatrolGrantReq) ProtoMessage() {}
+
+func (x *OpsWorkOrderPatrolGrantReq) ProtoReflect() protoreflect.Message {
+	mi := &file_ops_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OpsWorkOrderPatrolGrantReq.ProtoReflect.Descriptor instead.
+func (*OpsWorkOrderPatrolGrantReq) Descriptor() ([]byte, []int) {
+	return file_ops_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *OpsWorkOrderPatrolGrantReq) GetWorkOrderID() int64 {
+	if x != nil {
+		return x.WorkOrderID
+	}
+	return 0
+}
+
+func (x *OpsWorkOrderPatrolGrantReq) GetReaderIDs() []int64 {
+	if x != nil {
+		return x.ReaderIDs
+	}
+	return nil
+}
+
 var File_ops_proto protoreflect.FileDescriptor
 
 const file_ops_proto_rawDesc = "" +
@@ -728,7 +984,7 @@ const file_ops_proto_rawDesc = "" +
 	"\tOpsWithID\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\"\n" +
 	"\n" +
-	"\bOpsEmpty\"\xe0\x04\n" +
+	"\bOpsEmpty\"\xba\x05\n" +
 	"\fOpsWorkOrder\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x16\n" +
 	"\x06number\x18\x02 \x01(\tR\x06number\x12 \n" +
@@ -751,12 +1007,18 @@ const file_ops_proto_rawDesc = "" +
 	"\bfinishBy\x18\x10 \x01(\x03R\bfinishBy\x12\x14\n" +
 	"\x05annex\x18\x11 \x01(\tR\x05annex\x12\x16\n" +
 	"\x06remark\x18\x12 \x01(\tR\x06remark\x12\"\n" +
-	"\fcancelReason\x18\x13 \x01(\tR\fcancelReason\x12\x1a\n" +
+	"\fcancelReason\x18\x13 \x01(\tR\fcancelReason\x12\x1e\n" +
+	"\n" +
+	"sourceKind\x18\x15 \x01(\tR\n" +
+	"sourceKind\x12\x1a\n" +
+	"\bsourceID\x18\x16 \x01(\tR\bsourceID\x12\x1c\n" +
+	"\tprojectID\x18\x17 \x01(\x03R\tprojectID\x12\x1a\n" +
 	"\bareaName\x18\x14 \x01(\tR\bareaName\x1a9\n" +
 	"\vParamsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xd5\x01\n" +
-	"\x16OpsWorkOrderGetListReq\x12!\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xf3\x01\n" +
+	"\x16OpsWorkOrderGetListReq\x12\x1c\n" +
+	"\tprojectID\x18\b \x01(\x03R\tprojectID\x12!\n" +
 	"\x04page\x18\x01 \x01(\v2\r.sys.PageInfoR\x04page\x12\x16\n" +
 	"\x06status\x18\x02 \x01(\x03R\x06status\x12\x16\n" +
 	"\x06areaID\x18\x03 \x01(\x03R\x06areaID\x12\x12\n" +
@@ -797,8 +1059,25 @@ const file_ops_proto_rawDesc = "" +
 	"\ffeedbackType\x18\b \x01(\tR\ffeedbackType\"T\n" +
 	"\x16OpsFeedbackGetListResp\x12$\n" +
 	"\x04list\x18\x01 \x03(\v2\x10.sys.OpsFeedbackR\x04list\x12\x14\n" +
-	"\x05total\x18\x02 \x01(\x03R\x05total2\xf2\x03\n" +
-	"\x03ops\x127\n" +
+	"\x05total\x18\x02 \x01(\x03R\x05total\"M\n" +
+	"\x13OpsEvidenceStoreReq\x12\x1a\n" +
+	"\brecordID\x18\x01 \x01(\x03R\brecordID\x12\x1a\n" +
+	"\bfilePath\x18\x02 \x01(\tR\bfilePath\"B\n" +
+	"\x14OpsEvidenceGetOneReq\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x1a\n" +
+	"\brecordID\x18\x02 \x01(\x03R\brecordID\"g\n" +
+	"\vOpsEvidence\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x1a\n" +
+	"\brecordID\x18\x02 \x01(\x03R\brecordID\x12\x1a\n" +
+	"\bfileName\x18\x03 \x01(\tR\bfileName\x12\x10\n" +
+	"\x03url\x18\x04 \x01(\tR\x03url\"\\\n" +
+	"\x1aOpsWorkOrderPatrolGrantReq\x12 \n" +
+	"\vworkOrderID\x18\x01 \x01(\x03R\vworkOrderID\x12\x1c\n" +
+	"\treaderIDs\x18\x02 \x03(\x03R\treaderIDs2\xbf\x05\n" +
+	"\x03ops\x12I\n" +
+	"\x17opsWorkOrderPatrolGrant\x12\x1f.sys.OpsWorkOrderPatrolGrantReq\x1a\r.sys.OpsEmpty\x12>\n" +
+	"\x10opsEvidenceStore\x12\x18.sys.OpsEvidenceStoreReq\x1a\x10.sys.OpsEvidence\x12@\n" +
+	"\x11opsEvidenceGetOne\x12\x19.sys.OpsEvidenceGetOneReq\x1a\x10.sys.OpsEvidence\x127\n" +
 	"\x12opsWorkOrderCreate\x12\x11.sys.OpsWorkOrder\x1a\x0e.sys.OpsWithID\x126\n" +
 	"\x12opsWorkOrderUpdate\x12\x11.sys.OpsWorkOrder\x1a\r.sys.OpsEmpty\x12P\n" +
 	"\x13opsWorkOrderGetList\x12\x1b.sys.OpsWorkOrderGetListReq\x1a\x1c.sys.OpsWorkOrderGetListResp\x127\n" +
@@ -820,43 +1099,53 @@ func file_ops_proto_rawDescGZIP() []byte {
 	return file_ops_proto_rawDescData
 }
 
-var file_ops_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
+var file_ops_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
 var file_ops_proto_goTypes = []any{
-	(*OpsWithID)(nil),               // 0: sys.OpsWithID
-	(*OpsEmpty)(nil),                // 1: sys.OpsEmpty
-	(*OpsWorkOrder)(nil),            // 2: sys.OpsWorkOrder
-	(*OpsWorkOrderGetListReq)(nil),  // 3: sys.OpsWorkOrderGetListReq
-	(*OpsWorkOrderGetListResp)(nil), // 4: sys.OpsWorkOrderGetListResp
-	(*OpsFeedback)(nil),             // 5: sys.OpsFeedback
-	(*OpsFeedbackGetListReq)(nil),   // 6: sys.OpsFeedbackGetListReq
-	(*OpsFeedbackGetListResp)(nil),  // 7: sys.OpsFeedbackGetListResp
-	nil,                             // 8: sys.OpsWorkOrder.ParamsEntry
-	(*PageInfo)(nil),                // 9: sys.PageInfo
+	(*OpsWithID)(nil),                  // 0: sys.OpsWithID
+	(*OpsEmpty)(nil),                   // 1: sys.OpsEmpty
+	(*OpsWorkOrder)(nil),               // 2: sys.OpsWorkOrder
+	(*OpsWorkOrderGetListReq)(nil),     // 3: sys.OpsWorkOrderGetListReq
+	(*OpsWorkOrderGetListResp)(nil),    // 4: sys.OpsWorkOrderGetListResp
+	(*OpsFeedback)(nil),                // 5: sys.OpsFeedback
+	(*OpsFeedbackGetListReq)(nil),      // 6: sys.OpsFeedbackGetListReq
+	(*OpsFeedbackGetListResp)(nil),     // 7: sys.OpsFeedbackGetListResp
+	(*OpsEvidenceStoreReq)(nil),        // 8: sys.OpsEvidenceStoreReq
+	(*OpsEvidenceGetOneReq)(nil),       // 9: sys.OpsEvidenceGetOneReq
+	(*OpsEvidence)(nil),                // 10: sys.OpsEvidence
+	(*OpsWorkOrderPatrolGrantReq)(nil), // 11: sys.OpsWorkOrderPatrolGrantReq
+	nil,                                // 12: sys.OpsWorkOrder.ParamsEntry
+	(*PageInfo)(nil),                   // 13: sys.PageInfo
 }
 var file_ops_proto_depIdxs = []int32{
-	8,  // 0: sys.OpsWorkOrder.params:type_name -> sys.OpsWorkOrder.ParamsEntry
-	9,  // 1: sys.OpsWorkOrderGetListReq.page:type_name -> sys.PageInfo
+	12, // 0: sys.OpsWorkOrder.params:type_name -> sys.OpsWorkOrder.ParamsEntry
+	13, // 1: sys.OpsWorkOrderGetListReq.page:type_name -> sys.PageInfo
 	2,  // 2: sys.OpsWorkOrderGetListResp.list:type_name -> sys.OpsWorkOrder
-	9,  // 3: sys.OpsFeedbackGetListReq.page:type_name -> sys.PageInfo
+	13, // 3: sys.OpsFeedbackGetListReq.page:type_name -> sys.PageInfo
 	5,  // 4: sys.OpsFeedbackGetListResp.list:type_name -> sys.OpsFeedback
-	2,  // 5: sys.ops.opsWorkOrderCreate:input_type -> sys.OpsWorkOrder
-	2,  // 6: sys.ops.opsWorkOrderUpdate:input_type -> sys.OpsWorkOrder
-	3,  // 7: sys.ops.opsWorkOrderGetList:input_type -> sys.OpsWorkOrderGetListReq
-	0,  // 8: sys.ops.opsWorkOrderGetOne:input_type -> sys.OpsWithID
-	0,  // 9: sys.ops.opsWorkOrderDelete:input_type -> sys.OpsWithID
-	5,  // 10: sys.ops.opsFeedbackCreate:input_type -> sys.OpsFeedback
-	5,  // 11: sys.ops.opsFeedbackUpdate:input_type -> sys.OpsFeedback
-	6,  // 12: sys.ops.opsFeedbackGetList:input_type -> sys.OpsFeedbackGetListReq
-	0,  // 13: sys.ops.opsWorkOrderCreate:output_type -> sys.OpsWithID
-	1,  // 14: sys.ops.opsWorkOrderUpdate:output_type -> sys.OpsEmpty
-	4,  // 15: sys.ops.opsWorkOrderGetList:output_type -> sys.OpsWorkOrderGetListResp
-	2,  // 16: sys.ops.opsWorkOrderGetOne:output_type -> sys.OpsWorkOrder
-	1,  // 17: sys.ops.opsWorkOrderDelete:output_type -> sys.OpsEmpty
-	0,  // 18: sys.ops.opsFeedbackCreate:output_type -> sys.OpsWithID
-	1,  // 19: sys.ops.opsFeedbackUpdate:output_type -> sys.OpsEmpty
-	7,  // 20: sys.ops.opsFeedbackGetList:output_type -> sys.OpsFeedbackGetListResp
-	13, // [13:21] is the sub-list for method output_type
-	5,  // [5:13] is the sub-list for method input_type
+	11, // 5: sys.ops.opsWorkOrderPatrolGrant:input_type -> sys.OpsWorkOrderPatrolGrantReq
+	8,  // 6: sys.ops.opsEvidenceStore:input_type -> sys.OpsEvidenceStoreReq
+	9,  // 7: sys.ops.opsEvidenceGetOne:input_type -> sys.OpsEvidenceGetOneReq
+	2,  // 8: sys.ops.opsWorkOrderCreate:input_type -> sys.OpsWorkOrder
+	2,  // 9: sys.ops.opsWorkOrderUpdate:input_type -> sys.OpsWorkOrder
+	3,  // 10: sys.ops.opsWorkOrderGetList:input_type -> sys.OpsWorkOrderGetListReq
+	0,  // 11: sys.ops.opsWorkOrderGetOne:input_type -> sys.OpsWithID
+	0,  // 12: sys.ops.opsWorkOrderDelete:input_type -> sys.OpsWithID
+	5,  // 13: sys.ops.opsFeedbackCreate:input_type -> sys.OpsFeedback
+	5,  // 14: sys.ops.opsFeedbackUpdate:input_type -> sys.OpsFeedback
+	6,  // 15: sys.ops.opsFeedbackGetList:input_type -> sys.OpsFeedbackGetListReq
+	1,  // 16: sys.ops.opsWorkOrderPatrolGrant:output_type -> sys.OpsEmpty
+	10, // 17: sys.ops.opsEvidenceStore:output_type -> sys.OpsEvidence
+	10, // 18: sys.ops.opsEvidenceGetOne:output_type -> sys.OpsEvidence
+	0,  // 19: sys.ops.opsWorkOrderCreate:output_type -> sys.OpsWithID
+	1,  // 20: sys.ops.opsWorkOrderUpdate:output_type -> sys.OpsEmpty
+	4,  // 21: sys.ops.opsWorkOrderGetList:output_type -> sys.OpsWorkOrderGetListResp
+	2,  // 22: sys.ops.opsWorkOrderGetOne:output_type -> sys.OpsWorkOrder
+	1,  // 23: sys.ops.opsWorkOrderDelete:output_type -> sys.OpsEmpty
+	0,  // 24: sys.ops.opsFeedbackCreate:output_type -> sys.OpsWithID
+	1,  // 25: sys.ops.opsFeedbackUpdate:output_type -> sys.OpsEmpty
+	7,  // 26: sys.ops.opsFeedbackGetList:output_type -> sys.OpsFeedbackGetListResp
+	16, // [16:27] is the sub-list for method output_type
+	5,  // [5:16] is the sub-list for method input_type
 	5,  // [5:5] is the sub-list for extension type_name
 	5,  // [5:5] is the sub-list for extension extendee
 	0,  // [0:5] is the sub-list for field type_name
@@ -874,7 +1163,7 @@ func file_ops_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_ops_proto_rawDesc), len(file_ops_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   9,
+			NumMessages:   13,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

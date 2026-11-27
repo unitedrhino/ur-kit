@@ -35,6 +35,58 @@ type AvSipConfigSaveReq {
     AlarmSubscribeCycle  int64 `json:"alarmSubscribeCycle,string"` // 报警订阅周期（秒）
 }
 
+// AvSipConnection 仅包含可交付设备端的非敏感平台参数。
+type AvSipConnection {
+    SipID string `json:"sipID"` // 平台20位编号
+    Domain string `json:"domain"` // 后端派生的SIP域
+    ServerIP string `json:"serverIP"` // 设备可达地址
+    Port int64 `json:"port"` // 同号映射的SIP端口
+}
+
+type AvSipConnectionResp {
+    Ready bool `json:"ready"` // 当前进程真实监听是否就绪
+    Status string `json:"status"` // notConfigured/starting/ready/failed
+    ConfigVersion string `json:"configVersion"` // 生效版本，十进制字符串
+    Connection AvSipConnection `json:"connection"` // 未就绪时为空值，禁止复制
+    HasPendingChange bool `json:"hasPendingChange"` // 是否存在草稿
+}
+
+type AvSipRevision {
+    Version string `json:"version"` // 不丢失精度的版本号
+    BaseVersion string `json:"baseVersion"` // 草稿基线
+    Status string `json:"status"` // saved/applying/applied/failed/discarded/superseded
+    Connection AvSipConnection `json:"connection"` // 无凭据快照
+    CreatedTime int64 `json:"createdTime"` // Unix秒
+    AppliedTime int64 `json:"appliedTime"` // Unix秒，未应用为0
+    FailureReason string `json:"failureReason"` // 脱敏错误
+}
+
+type AvSipAdminResp {
+    Active AvSipConnectionResp `json:"active"` // 当前运行状态
+    Draft AvSipRevision `json:"draft"` // 无草稿时version为0
+    GBDeviceCount int64 `json:"gbDeviceCount"` // 全平台受影响国标设备数
+}
+
+type AvSipDraftSaveReq {
+    ExpectedActiveVersion string `json:"expectedActiveVersion"` // 必须匹配生效版本
+    ExpectedDraftVersion string `json:"expectedDraftVersion"` // 无草稿为0
+    Connection AvSipConnection `json:"connection"` // 只修改公共连接参数
+}
+
+type AvSipDraftDiscardReq {
+    Version string `json:"version"` // 精确放弃未应用版本
+}
+
+type AvSipHistoryReq {
+    Page int64 `json:"page"` // 页码，从1开始
+    Size int64 `json:"size,range=[1:100]"` // 每页数量，1至100
+}
+
+type AvSipHistoryResp {
+    List []AvSipRevision `json:"list"` // 不含凭据的版本记录
+    Total int64 `json:"total"` // 总数
+}
+
 @server(
     middleware: CheckTokenWare // 用户 JWT 鉴权（安全修复：全部业务接口强制登录）
 )
@@ -53,8 +105,8 @@ service av-api {
 
     @doc(
         summary: "保存 SIP 平台配置"
-        description: "业务说明：保存 GB28181 SIP 平台配置，覆盖原有配置。"
-        authType: "admin"
+        description: "业务说明：兼容旧入口，保存待生效连接配置；保持现有密码及策略，普通重启不应用草稿。"
+        authType: "platform"
         resource: "av"
         action: "update"
         group: "things/av"
@@ -62,4 +114,24 @@ service av-api {
     )
     @handler AvSipConfigSave
     post /api/v1/av/config/sip/save (AvSipConfigSaveReq) returns (EmptyResp)
+
+    @doc(summary: "获取当前生效接入参数" description: "业务说明：读取当前进程已就绪的非敏感SIP参数，未就绪禁止复制，不返回任何共享或设备密码。" authType: "all" resource: "av" action: "view" group: "things/av" recordLogMode: "1")
+    @handler AvSipConnectionGetOne
+    post /api/v1/av/config/sip/connection/get-one (EmptyReq) returns (AvSipConnectionResp)
+
+    @doc(summary: "获取平台接入配置管理状态" description: "业务说明：仅平台范围管理员查看生效参数、待生效草稿和全平台受影响设备数量。" authType: "platform" resource: "av" action: "view" group: "things/av" recordLogMode: "1")
+    @handler AvSipAdminGetOne
+    post /api/v1/av/config/sip/admin/get-one (EmptyReq) returns (AvSipAdminResp)
+
+    @doc(summary: "保存待生效接入配置" description: "业务说明：校验基线版本并保存非敏感草稿，SIP域由平台编号前十位派生，不改变运行配置。" authType: "platform" resource: "av" action: "update" group: "things/av" recordLogMode: "1")
+    @handler AvSipDraftSave
+    post /api/v1/av/config/sip/draft/save (AvSipDraftSaveReq) returns (AvSipRevision)
+
+    @doc(summary: "放弃待生效接入配置" description: "业务说明：仅放弃指定未应用版本，应用中拒绝放弃，保留审计历史。" authType: "platform" resource: "av" action: "update" group: "things/av" recordLogMode: "1")
+    @handler AvSipDraftDiscard
+    post /api/v1/av/config/sip/draft/discard (AvSipDraftDiscardReq) returns (EmptyResp)
+
+    @doc(summary: "查询接入配置变更记录" description: "业务说明：平台范围管理员分页查看无凭据的草稿及应用结果，时间使用Unix秒。" authType: "platform" resource: "av" action: "view" group: "things/av" recordLogMode: "1")
+    @handler AvSipHistoryGetList
+    post /api/v1/av/config/sip/history/get-list (AvSipHistoryReq) returns (AvSipHistoryResp)
 }

@@ -68,6 +68,11 @@ type AvWebhookServerShutdownReq {
 type AvWebhookResp {
     Code int    `json:"code"` // 0 表示成功
     Msg  string `json:"msg,optional"` // 错误信息
+ EnableMP4 bool `json:"enable_mp4,optional,omitempty"` // 从首包启用本流 MP4 录制
+ MP4MaxSecond int64 `json:"mp4_max_second,optional,omitempty"` // 本流单文件最大时长（秒）
+ MP4AsPlayer bool `json:"mp4_as_player,optional,omitempty"` // 录制器计入读者，保护无人观看的下载
+ MP4SavePath string `json:"mp4_save_path,optional,omitempty"` // 媒体节点的配置录像根目录
+
 }
 
 // AvWebhookPublishReq ZLM 推流鉴权事件请求

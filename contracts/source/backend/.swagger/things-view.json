@@ -202,12 +202,221 @@
         "title": "AssetView",
         "type": "object"
       },
+      "BuiltinImageCategory": {
+        "properties": {
+          "id": {
+            "description": "分类id",
+            "type": "string"
+          },
+          "name": {
+            "description": "分类名称",
+            "type": "string"
+          },
+          "num": {
+            "description": "分类下图元数量",
+            "format": "int64",
+            "type": "integer"
+          },
+          "sub": {
+            "description": "二级分类名称列表",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "num"
+        ],
+        "title": "BuiltinImageCategory",
+        "type": "object"
+      },
+      "BuiltinImageCategoryListResp": {
+        "properties": {
+          "list": {
+            "description": "分类列表",
+            "items": {
+              "$ref": "#/components/schemas/BuiltinImageCategory"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "list"
+        ],
+        "title": "BuiltinImageCategoryListResp",
+        "type": "object"
+      },
+      "BuiltinImageGetListReq": {
+        "properties": {
+          "category": {
+            "description": "一级分类id筛选",
+            "type": "string"
+          },
+          "format": {
+            "description": "格式筛选 svg/png/jpg/gif",
+            "type": "string"
+          },
+          "keyword": {
+            "description": "关键词，匹配名称、别名、标签与描述",
+            "type": "string"
+          },
+          "page": {
+            "$ref": "#/components/schemas/PageInfo"
+          },
+          "status": {
+            "description": "识别状态筛选 confirmed/unconfirmed",
+            "type": "string"
+          },
+          "subCategory": {
+            "description": "二级分类名称筛选",
+            "type": "string"
+          },
+          "tags": {
+            "description": "标签筛选，命中任一即返回",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "title": "BuiltinImageGetListReq",
+        "type": "object"
+      },
+      "BuiltinImageGetListResp": {
+        "properties": {
+          "list": {
+            "description": "图元列表",
+            "items": {
+              "$ref": "#/components/schemas/BuiltinImageView"
+            },
+            "type": "array"
+          },
+          "num": {
+            "description": "本次返回数量",
+            "format": "int64",
+            "type": "integer"
+          },
+          "total": {
+            "description": "命中总数",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "list",
+          "total"
+        ],
+        "title": "BuiltinImageGetListResp",
+        "type": "object"
+      },
+      "BuiltinImageGetOneReq": {
+        "properties": {
+          "id": {
+            "description": "图元稳定id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "title": "BuiltinImageGetOneReq",
+        "type": "object"
+      },
+      "BuiltinImageView": {
+        "properties": {
+          "aliases": {
+            "description": "名称别名",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "animated": {
+            "description": "是否含动画效果",
+            "format": "boolean",
+            "type": "boolean"
+          },
+          "category": {
+            "description": "一级分类id",
+            "type": "string"
+          },
+          "categoryName": {
+            "description": "一级分类名称",
+            "type": "string"
+          },
+          "description": {
+            "description": "中文描述：是什么、外观特点、适用场景",
+            "type": "string"
+          },
+          "format": {
+            "description": "格式 svg/png/jpg/gif",
+            "type": "string"
+          },
+          "height": {
+            "description": "原始高度像素",
+            "format": "int64",
+            "type": "integer"
+          },
+          "id": {
+            "description": "图元稳定id",
+            "type": "string"
+          },
+          "name": {
+            "description": "图元名称",
+            "type": "string"
+          },
+          "status": {
+            "description": "识别状态 confirmed/unconfirmed",
+            "type": "string"
+          },
+          "subCategory": {
+            "description": "二级分类名称",
+            "type": "string"
+          },
+          "tags": {
+            "description": "搜索标签",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "thumbUrl": {
+            "description": "缩略图地址，列表展示用",
+            "type": "string"
+          },
+          "url": {
+            "description": "原图地址，可直接用于图片组件dataset",
+            "type": "string"
+          },
+          "width": {
+            "description": "原始宽度像素",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "category",
+          "categoryName",
+          "subCategory",
+          "description",
+          "format",
+          "animated",
+          "status",
+          "url"
+        ],
+        "title": "BuiltinImageView",
+        "type": "object"
+      },
       "CommonResp": {
         "properties": {
           "id": {
             "description": " id",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "title": "CommonResp",
@@ -216,7 +425,7 @@
       "CompareInt64": {
         "properties": {
           "cmpTYpe": {
-            "description": "\"=\":相等 \"!=\":不相等 \">\":大于\">=\":大于等于\"<\":小于\"<=\":小于等于 \"like\":模糊查询",
+            "description": "\"=\":相等 \"!=\":不相等 \"\u003e\":大于\"\u003e=\":大于等于\"\u003c\":小于\"\u003c=\":小于等于 \"like\":模糊查询",
             "type": "string"
           },
           "value": {
@@ -2215,8 +2424,7 @@
         "properties": {
           "id": {
             "description": " id",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "title": "WithID",
@@ -2229,8 +2437,7 @@
           },
           "id": {
             "description": " id",
-            "format": "int64",
-            "type": "integer"
+            "type": "string"
           }
         },
         "title": "WithIDOrCode",
@@ -2529,6 +2736,157 @@
         "x-log-mode": "2",
         "x-oper-type": "create",
         "x-resource": "viewAsset"
+      }
+    },
+    "/api/v1/view/builtin-image/category/get-list": {
+      "post": {
+        "description": "业务说明：查询新版大屏内置图元库的一级分类、二级分类及各分类图元数量，用于图片面板分类导航与AI图元检索入口。",
+        "operationId": "postApiV1ViewBuiltin-imageCategoryGet-list",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/BuiltinImageCategoryListResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "获取内置图元分类列表",
+        "tags": [
+          "view/builtinimage",
+          "viewBuiltinimage"
+        ],
+        "x-action": "view",
+        "x-auth-type": "admin",
+        "x-group": "可视化管理",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "viewBuiltinImage"
+      }
+    },
+    "/api/v1/view/builtin-image/get-list": {
+      "post": {
+        "description": "业务说明：按关键词、一级分类、二级分类、标签、格式与识别状态分页查询内置图元，搜索覆盖名称、别名、标签与描述，同等匹配下已确认素材优先返回。用于图片面板浏览、拖拽取图与AI图元检索。",
+        "operationId": "postApiV1ViewBuiltin-imageGet-list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BuiltinImageGetListReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/BuiltinImageGetListResp"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "分页查询内置图元",
+        "tags": [
+          "view/builtinimage",
+          "viewBuiltinimage"
+        ],
+        "x-action": "view",
+        "x-auth-type": "admin",
+        "x-group": "可视化管理",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "viewBuiltinImage"
+      }
+    },
+    "/api/v1/view/builtin-image/get-one": {
+      "post": {
+        "description": "业务说明：按稳定ID获取单个内置图元的完整描述、分类、标签与图片地址，用于确认图元详情后填入图片组件配置或AI答复引用。",
+        "operationId": "postApiV1ViewBuiltin-imageGet-one",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BuiltinImageGetOneReq"
+              }
+            }
+          },
+          "required": true,
+          "x-originalParamName": "body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "default": "200",
+                      "title": "返回code",
+                      "type": "integer"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/BuiltinImageView"
+                    },
+                    "msg": {
+                      "title": "返回的消息",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A successful response."
+          }
+        },
+        "summary": "获取内置图元详情",
+        "tags": [
+          "view/builtinimage",
+          "viewBuiltinimage"
+        ],
+        "x-action": "view",
+        "x-auth-type": "admin",
+        "x-group": "可视化管理",
+        "x-log-mode": "1",
+        "x-oper-type": "view",
+        "x-resource": "viewBuiltinImage"
       }
     },
     "/api/v1/view/component/copy": {

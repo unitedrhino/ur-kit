@@ -21,6 +21,7 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	UserManage_UserThirdBinding_FullMethodName              = "/sys.UserManage/UserThirdBinding"
 	UserManage_UserInfoBatchCreate_FullMethodName           = "/sys.UserManage/userInfoBatchCreate"
 	UserManage_UserInfoCreate_FullMethodName                = "/sys.UserManage/userInfoCreate"
 	UserManage_UserInfoGetList_FullMethodName               = "/sys.UserManage/userInfoGetList"
@@ -28,6 +29,7 @@ const (
 	UserManage_UserInfoGetOne_FullMethodName                = "/sys.UserManage/userInfoGetOne"
 	UserManage_UserInfoDelete_FullMethodName                = "/sys.UserManage/userInfoDelete"
 	UserManage_UserLogin_FullMethodName                     = "/sys.UserManage/userLogin"
+	UserManage_UserWxMiniQr_FullMethodName                  = "/sys.UserManage/userWxMiniQr"
 	UserManage_UserThirdAuthStart_FullMethodName            = "/sys.UserManage/userThirdAuthStart"
 	UserManage_UserThirdLogin_FullMethodName                = "/sys.UserManage/userThirdLogin"
 	UserManage_UserThirdRegister_FullMethodName             = "/sys.UserManage/userThirdRegister"
@@ -38,7 +40,13 @@ const (
 	UserManage_UserRegister_FullMethodName                  = "/sys.UserManage/userRegister"
 	UserManage_UserChangePwd_FullMethodName                 = "/sys.UserManage/userChangePwd"
 	UserManage_UserBindAccount_FullMethodName               = "/sys.UserManage/userBindAccount"
+	UserManage_UserSecurityV2Prepare_FullMethodName         = "/sys.UserManage/userSecurityV2Prepare"
+	UserManage_UserSecurityV2ConfirmSession_FullMethodName  = "/sys.UserManage/userSecurityV2ConfirmSession"
+	UserManage_UserSecurityV2LoginExisting_FullMethodName   = "/sys.UserManage/userSecurityV2LoginExisting"
 	UserManage_UserInfoResetPwd_FullMethodName              = "/sys.UserManage/userInfoResetPwd"
+	UserManage_UserSecurityPrepare_FullMethodName           = "/sys.UserManage/userSecurityPrepare"
+	UserManage_UserSecurityConfirm_FullMethodName           = "/sys.UserManage/userSecurityConfirm"
+	UserManage_UserSecurityConfirmSession_FullMethodName    = "/sys.UserManage/userSecurityConfirmSession"
 	UserManage_UserRoleGetList_FullMethodName               = "/sys.UserManage/userRoleGetList"
 	UserManage_UserRoleBatchUpdate_FullMethodName           = "/sys.UserManage/userRoleBatchUpdate"
 	UserManage_UserRoleBatchCreate_FullMethodName           = "/sys.UserManage/userRoleBatchCreate"
@@ -68,6 +76,8 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type UserManageClient interface {
+	// UserThirdBinding 在现有用户服务中管理本人绑定、解绑和短期授权会话。
+	UserThirdBinding(ctx context.Context, in *UserThirdBindingReq, opts ...grpc.CallOption) (*UserThirdBindingResp, error)
 	UserInfoBatchCreate(ctx context.Context, in *UserInfoBatchCreateReq, opts ...grpc.CallOption) (*UserInfoBatchCreateResp, error)
 	UserInfoCreate(ctx context.Context, in *UserInfoCreateReq, opts ...grpc.CallOption) (*UserCreateResp, error)
 	UserInfoGetList(ctx context.Context, in *UserInfoGetListReq, opts ...grpc.CallOption) (*UserInfoGetListResp, error)
@@ -75,6 +85,7 @@ type UserManageClient interface {
 	UserInfoGetOne(ctx context.Context, in *UserInfoGetOneReq, opts ...grpc.CallOption) (*UserInfo, error)
 	UserInfoDelete(ctx context.Context, in *UserInfoDeleteReq, opts ...grpc.CallOption) (*UserEmpty, error)
 	UserLogin(ctx context.Context, in *UserLoginReq, opts ...grpc.CallOption) (*UserLoginResp, error)
+	UserWxMiniQr(ctx context.Context, in *UserWxMiniQrReq, opts ...grpc.CallOption) (*UserWxMiniQrResp, error)
 	UserThirdAuthStart(ctx context.Context, in *UserThirdAuthStartReq, opts ...grpc.CallOption) (*UserThirdAuthStartResp, error)
 	UserThirdLogin(ctx context.Context, in *UserThirdLoginReq, opts ...grpc.CallOption) (*UserThirdLoginResp, error)
 	UserThirdRegister(ctx context.Context, in *UserThirdRegisterReq, opts ...grpc.CallOption) (*UserLoginResp, error)
@@ -86,7 +97,14 @@ type UserManageClient interface {
 	// rpc userTaRegister(UserTaRegisterReq) returns(UserLoginResp);//Tenant Admin register 只有开启了租户管理员注册才可使用
 	UserChangePwd(ctx context.Context, in *UserChangePwdReq, opts ...grpc.CallOption) (*UserEmpty, error)
 	UserBindAccount(ctx context.Context, in *UserBindAccountReq, opts ...grpc.CallOption) (*UserEmpty, error)
+	// 账号绑定第二版独立于原合并接口，申请与恢复凭证不可交叉消费。
+	UserSecurityV2Prepare(ctx context.Context, in *UserSecurityV2PrepareReq, opts ...grpc.CallOption) (*UserSecurityV2PrepareResp, error)
+	UserSecurityV2ConfirmSession(ctx context.Context, in *UserSecurityV2TicketReq, opts ...grpc.CallOption) (*UserLoginResp, error)
+	UserSecurityV2LoginExisting(ctx context.Context, in *UserSecurityV2TicketReq, opts ...grpc.CallOption) (*UserLoginResp, error)
 	UserInfoResetPwd(ctx context.Context, in *UserInfoResetPwdReq, opts ...grpc.CallOption) (*UserEmpty, error)
+	UserSecurityPrepare(ctx context.Context, in *UserSecurityPrepareReq, opts ...grpc.CallOption) (*UserSecurityPrepareResp, error)
+	UserSecurityConfirm(ctx context.Context, in *UserSecurityConfirmReq, opts ...grpc.CallOption) (*UserEmpty, error)
+	UserSecurityConfirmSession(ctx context.Context, in *UserSecurityConfirmReq, opts ...grpc.CallOption) (*UserLoginResp, error)
 	UserRoleGetList(ctx context.Context, in *UserRoleGetListReq, opts ...grpc.CallOption) (*UserRoleGetListResp, error)
 	UserRoleBatchUpdate(ctx context.Context, in *UserRoleBatchUpdateReq, opts ...grpc.CallOption) (*UserEmpty, error)
 	UserRoleBatchCreate(ctx context.Context, in *UserRoleBatchUpdateReq, opts ...grpc.CallOption) (*UserEmpty, error)
@@ -119,6 +137,16 @@ type userManageClient struct {
 
 func NewUserManageClient(cc grpc.ClientConnInterface) UserManageClient {
 	return &userManageClient{cc}
+}
+
+func (c *userManageClient) UserThirdBinding(ctx context.Context, in *UserThirdBindingReq, opts ...grpc.CallOption) (*UserThirdBindingResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UserThirdBindingResp)
+	err := c.cc.Invoke(ctx, UserManage_UserThirdBinding_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *userManageClient) UserInfoBatchCreate(ctx context.Context, in *UserInfoBatchCreateReq, opts ...grpc.CallOption) (*UserInfoBatchCreateResp, error) {
@@ -185,6 +213,16 @@ func (c *userManageClient) UserLogin(ctx context.Context, in *UserLoginReq, opts
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(UserLoginResp)
 	err := c.cc.Invoke(ctx, UserManage_UserLogin_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *userManageClient) UserWxMiniQr(ctx context.Context, in *UserWxMiniQrReq, opts ...grpc.CallOption) (*UserWxMiniQrResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UserWxMiniQrResp)
+	err := c.cc.Invoke(ctx, UserManage_UserWxMiniQr_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -291,10 +329,70 @@ func (c *userManageClient) UserBindAccount(ctx context.Context, in *UserBindAcco
 	return out, nil
 }
 
+func (c *userManageClient) UserSecurityV2Prepare(ctx context.Context, in *UserSecurityV2PrepareReq, opts ...grpc.CallOption) (*UserSecurityV2PrepareResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UserSecurityV2PrepareResp)
+	err := c.cc.Invoke(ctx, UserManage_UserSecurityV2Prepare_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *userManageClient) UserSecurityV2ConfirmSession(ctx context.Context, in *UserSecurityV2TicketReq, opts ...grpc.CallOption) (*UserLoginResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UserLoginResp)
+	err := c.cc.Invoke(ctx, UserManage_UserSecurityV2ConfirmSession_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *userManageClient) UserSecurityV2LoginExisting(ctx context.Context, in *UserSecurityV2TicketReq, opts ...grpc.CallOption) (*UserLoginResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UserLoginResp)
+	err := c.cc.Invoke(ctx, UserManage_UserSecurityV2LoginExisting_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *userManageClient) UserInfoResetPwd(ctx context.Context, in *UserInfoResetPwdReq, opts ...grpc.CallOption) (*UserEmpty, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(UserEmpty)
 	err := c.cc.Invoke(ctx, UserManage_UserInfoResetPwd_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *userManageClient) UserSecurityPrepare(ctx context.Context, in *UserSecurityPrepareReq, opts ...grpc.CallOption) (*UserSecurityPrepareResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UserSecurityPrepareResp)
+	err := c.cc.Invoke(ctx, UserManage_UserSecurityPrepare_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *userManageClient) UserSecurityConfirm(ctx context.Context, in *UserSecurityConfirmReq, opts ...grpc.CallOption) (*UserEmpty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UserEmpty)
+	err := c.cc.Invoke(ctx, UserManage_UserSecurityConfirm_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *userManageClient) UserSecurityConfirmSession(ctx context.Context, in *UserSecurityConfirmReq, opts ...grpc.CallOption) (*UserLoginResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UserLoginResp)
+	err := c.cc.Invoke(ctx, UserManage_UserSecurityConfirmSession_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -535,6 +633,8 @@ func (c *userManageClient) UserAccessTokenGetList(ctx context.Context, in *UserA
 // All implementations must embed UnimplementedUserManageServer
 // for forward compatibility.
 type UserManageServer interface {
+	// UserThirdBinding 在现有用户服务中管理本人绑定、解绑和短期授权会话。
+	UserThirdBinding(context.Context, *UserThirdBindingReq) (*UserThirdBindingResp, error)
 	UserInfoBatchCreate(context.Context, *UserInfoBatchCreateReq) (*UserInfoBatchCreateResp, error)
 	UserInfoCreate(context.Context, *UserInfoCreateReq) (*UserCreateResp, error)
 	UserInfoGetList(context.Context, *UserInfoGetListReq) (*UserInfoGetListResp, error)
@@ -542,6 +642,7 @@ type UserManageServer interface {
 	UserInfoGetOne(context.Context, *UserInfoGetOneReq) (*UserInfo, error)
 	UserInfoDelete(context.Context, *UserInfoDeleteReq) (*UserEmpty, error)
 	UserLogin(context.Context, *UserLoginReq) (*UserLoginResp, error)
+	UserWxMiniQr(context.Context, *UserWxMiniQrReq) (*UserWxMiniQrResp, error)
 	UserThirdAuthStart(context.Context, *UserThirdAuthStartReq) (*UserThirdAuthStartResp, error)
 	UserThirdLogin(context.Context, *UserThirdLoginReq) (*UserThirdLoginResp, error)
 	UserThirdRegister(context.Context, *UserThirdRegisterReq) (*UserLoginResp, error)
@@ -553,7 +654,14 @@ type UserManageServer interface {
 	// rpc userTaRegister(UserTaRegisterReq) returns(UserLoginResp);//Tenant Admin register 只有开启了租户管理员注册才可使用
 	UserChangePwd(context.Context, *UserChangePwdReq) (*UserEmpty, error)
 	UserBindAccount(context.Context, *UserBindAccountReq) (*UserEmpty, error)
+	// 账号绑定第二版独立于原合并接口，申请与恢复凭证不可交叉消费。
+	UserSecurityV2Prepare(context.Context, *UserSecurityV2PrepareReq) (*UserSecurityV2PrepareResp, error)
+	UserSecurityV2ConfirmSession(context.Context, *UserSecurityV2TicketReq) (*UserLoginResp, error)
+	UserSecurityV2LoginExisting(context.Context, *UserSecurityV2TicketReq) (*UserLoginResp, error)
 	UserInfoResetPwd(context.Context, *UserInfoResetPwdReq) (*UserEmpty, error)
+	UserSecurityPrepare(context.Context, *UserSecurityPrepareReq) (*UserSecurityPrepareResp, error)
+	UserSecurityConfirm(context.Context, *UserSecurityConfirmReq) (*UserEmpty, error)
+	UserSecurityConfirmSession(context.Context, *UserSecurityConfirmReq) (*UserLoginResp, error)
 	UserRoleGetList(context.Context, *UserRoleGetListReq) (*UserRoleGetListResp, error)
 	UserRoleBatchUpdate(context.Context, *UserRoleBatchUpdateReq) (*UserEmpty, error)
 	UserRoleBatchCreate(context.Context, *UserRoleBatchUpdateReq) (*UserEmpty, error)
@@ -588,6 +696,9 @@ type UserManageServer interface {
 // pointer dereference when methods are called.
 type UnimplementedUserManageServer struct{}
 
+func (UnimplementedUserManageServer) UserThirdBinding(context.Context, *UserThirdBindingReq) (*UserThirdBindingResp, error) {
+	return nil, status.Error(codes.Unimplemented, "method UserThirdBinding not implemented")
+}
 func (UnimplementedUserManageServer) UserInfoBatchCreate(context.Context, *UserInfoBatchCreateReq) (*UserInfoBatchCreateResp, error) {
 	return nil, status.Error(codes.Unimplemented, "method UserInfoBatchCreate not implemented")
 }
@@ -608,6 +719,9 @@ func (UnimplementedUserManageServer) UserInfoDelete(context.Context, *UserInfoDe
 }
 func (UnimplementedUserManageServer) UserLogin(context.Context, *UserLoginReq) (*UserLoginResp, error) {
 	return nil, status.Error(codes.Unimplemented, "method UserLogin not implemented")
+}
+func (UnimplementedUserManageServer) UserWxMiniQr(context.Context, *UserWxMiniQrReq) (*UserWxMiniQrResp, error) {
+	return nil, status.Error(codes.Unimplemented, "method UserWxMiniQr not implemented")
 }
 func (UnimplementedUserManageServer) UserThirdAuthStart(context.Context, *UserThirdAuthStartReq) (*UserThirdAuthStartResp, error) {
 	return nil, status.Error(codes.Unimplemented, "method UserThirdAuthStart not implemented")
@@ -639,8 +753,26 @@ func (UnimplementedUserManageServer) UserChangePwd(context.Context, *UserChangeP
 func (UnimplementedUserManageServer) UserBindAccount(context.Context, *UserBindAccountReq) (*UserEmpty, error) {
 	return nil, status.Error(codes.Unimplemented, "method UserBindAccount not implemented")
 }
+func (UnimplementedUserManageServer) UserSecurityV2Prepare(context.Context, *UserSecurityV2PrepareReq) (*UserSecurityV2PrepareResp, error) {
+	return nil, status.Error(codes.Unimplemented, "method UserSecurityV2Prepare not implemented")
+}
+func (UnimplementedUserManageServer) UserSecurityV2ConfirmSession(context.Context, *UserSecurityV2TicketReq) (*UserLoginResp, error) {
+	return nil, status.Error(codes.Unimplemented, "method UserSecurityV2ConfirmSession not implemented")
+}
+func (UnimplementedUserManageServer) UserSecurityV2LoginExisting(context.Context, *UserSecurityV2TicketReq) (*UserLoginResp, error) {
+	return nil, status.Error(codes.Unimplemented, "method UserSecurityV2LoginExisting not implemented")
+}
 func (UnimplementedUserManageServer) UserInfoResetPwd(context.Context, *UserInfoResetPwdReq) (*UserEmpty, error) {
 	return nil, status.Error(codes.Unimplemented, "method UserInfoResetPwd not implemented")
+}
+func (UnimplementedUserManageServer) UserSecurityPrepare(context.Context, *UserSecurityPrepareReq) (*UserSecurityPrepareResp, error) {
+	return nil, status.Error(codes.Unimplemented, "method UserSecurityPrepare not implemented")
+}
+func (UnimplementedUserManageServer) UserSecurityConfirm(context.Context, *UserSecurityConfirmReq) (*UserEmpty, error) {
+	return nil, status.Error(codes.Unimplemented, "method UserSecurityConfirm not implemented")
+}
+func (UnimplementedUserManageServer) UserSecurityConfirmSession(context.Context, *UserSecurityConfirmReq) (*UserLoginResp, error) {
+	return nil, status.Error(codes.Unimplemented, "method UserSecurityConfirmSession not implemented")
 }
 func (UnimplementedUserManageServer) UserRoleGetList(context.Context, *UserRoleGetListReq) (*UserRoleGetListResp, error) {
 	return nil, status.Error(codes.Unimplemented, "method UserRoleGetList not implemented")
@@ -730,6 +862,24 @@ func RegisterUserManageServer(s grpc.ServiceRegistrar, srv UserManageServer) {
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&UserManage_ServiceDesc, srv)
+}
+
+func _UserManage_UserThirdBinding_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UserThirdBindingReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserManageServer).UserThirdBinding(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserManage_UserThirdBinding_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserManageServer).UserThirdBinding(ctx, req.(*UserThirdBindingReq))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _UserManage_UserInfoBatchCreate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -854,6 +1004,24 @@ func _UserManage_UserLogin_Handler(srv interface{}, ctx context.Context, dec fun
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(UserManageServer).UserLogin(ctx, req.(*UserLoginReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _UserManage_UserWxMiniQr_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UserWxMiniQrReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserManageServer).UserWxMiniQr(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserManage_UserWxMiniQr_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserManageServer).UserWxMiniQr(ctx, req.(*UserWxMiniQrReq))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1038,6 +1206,60 @@ func _UserManage_UserBindAccount_Handler(srv interface{}, ctx context.Context, d
 	return interceptor(ctx, in, info, handler)
 }
 
+func _UserManage_UserSecurityV2Prepare_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UserSecurityV2PrepareReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserManageServer).UserSecurityV2Prepare(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserManage_UserSecurityV2Prepare_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserManageServer).UserSecurityV2Prepare(ctx, req.(*UserSecurityV2PrepareReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _UserManage_UserSecurityV2ConfirmSession_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UserSecurityV2TicketReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserManageServer).UserSecurityV2ConfirmSession(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserManage_UserSecurityV2ConfirmSession_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserManageServer).UserSecurityV2ConfirmSession(ctx, req.(*UserSecurityV2TicketReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _UserManage_UserSecurityV2LoginExisting_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UserSecurityV2TicketReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserManageServer).UserSecurityV2LoginExisting(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserManage_UserSecurityV2LoginExisting_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserManageServer).UserSecurityV2LoginExisting(ctx, req.(*UserSecurityV2TicketReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _UserManage_UserInfoResetPwd_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(UserInfoResetPwdReq)
 	if err := dec(in); err != nil {
@@ -1052,6 +1274,60 @@ func _UserManage_UserInfoResetPwd_Handler(srv interface{}, ctx context.Context, 
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(UserManageServer).UserInfoResetPwd(ctx, req.(*UserInfoResetPwdReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _UserManage_UserSecurityPrepare_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UserSecurityPrepareReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserManageServer).UserSecurityPrepare(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserManage_UserSecurityPrepare_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserManageServer).UserSecurityPrepare(ctx, req.(*UserSecurityPrepareReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _UserManage_UserSecurityConfirm_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UserSecurityConfirmReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserManageServer).UserSecurityConfirm(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserManage_UserSecurityConfirm_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserManageServer).UserSecurityConfirm(ctx, req.(*UserSecurityConfirmReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _UserManage_UserSecurityConfirmSession_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UserSecurityConfirmReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserManageServer).UserSecurityConfirmSession(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserManage_UserSecurityConfirmSession_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserManageServer).UserSecurityConfirmSession(ctx, req.(*UserSecurityConfirmReq))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1478,6 +1754,10 @@ var UserManage_ServiceDesc = grpc.ServiceDesc{
 	HandlerType: (*UserManageServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
+			MethodName: "UserThirdBinding",
+			Handler:    _UserManage_UserThirdBinding_Handler,
+		},
+		{
 			MethodName: "userInfoBatchCreate",
 			Handler:    _UserManage_UserInfoBatchCreate_Handler,
 		},
@@ -1504,6 +1784,10 @@ var UserManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "userLogin",
 			Handler:    _UserManage_UserLogin_Handler,
+		},
+		{
+			MethodName: "userWxMiniQr",
+			Handler:    _UserManage_UserWxMiniQr_Handler,
 		},
 		{
 			MethodName: "userThirdAuthStart",
@@ -1546,8 +1830,32 @@ var UserManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _UserManage_UserBindAccount_Handler,
 		},
 		{
+			MethodName: "userSecurityV2Prepare",
+			Handler:    _UserManage_UserSecurityV2Prepare_Handler,
+		},
+		{
+			MethodName: "userSecurityV2ConfirmSession",
+			Handler:    _UserManage_UserSecurityV2ConfirmSession_Handler,
+		},
+		{
+			MethodName: "userSecurityV2LoginExisting",
+			Handler:    _UserManage_UserSecurityV2LoginExisting_Handler,
+		},
+		{
 			MethodName: "userInfoResetPwd",
 			Handler:    _UserManage_UserInfoResetPwd_Handler,
+		},
+		{
+			MethodName: "userSecurityPrepare",
+			Handler:    _UserManage_UserSecurityPrepare_Handler,
+		},
+		{
+			MethodName: "userSecurityConfirm",
+			Handler:    _UserManage_UserSecurityConfirm_Handler,
+		},
+		{
+			MethodName: "userSecurityConfirmSession",
+			Handler:    _UserManage_UserSecurityConfirmSession_Handler,
 		},
 		{
 			MethodName: "userRoleGetList",

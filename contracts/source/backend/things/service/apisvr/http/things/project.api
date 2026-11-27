@@ -377,6 +377,7 @@ type (
         Sort               int64             `json:"sort,optional"` // 排序标记,默认为1
         Attachments        []*Attachment     `json:"attachments,optional,omitempty"` //附件
         MyAuthType         int64             `json:"myAuthType,optional"` //当前请求用户在此项目的权限：1管理、2读写、3只读、0无权限
+        ProtocolConf       map[string]string `json:"protocolConf,optional"` //项目级协议配置:key=协议code,value=该协议配置JSON串
     }
 
     ProjectWithID  {

@@ -10,9 +10,9 @@ info (
 // ---- 声纹特征向量类型定义 ----
 
 type SpeakerEmbeddingInfo {
-	ID            int64  `json:"id,optional"` // 声纹ID
+	ID            int64  `json:"id,optional,string"` // 声纹ID
 	tenantCode    string `json:"tenantCode,optional"` // 租户编码
-	cloneGroupID  int64  `json:"cloneGroupID"` // 所属Clone组ID
+	cloneGroupID  int64  `json:"cloneGroupID,string"` // 所属Clone组ID
 	speakerName   string `json:"speakerName"` // 说话人名称
 	embedding     string `json:"embedding,optional"` // 声纹特征向量（JSON数组，仅查询时返回）
 	audioPath     string `json:"audioPath,optional"` // 原始音频存储路径
@@ -24,7 +24,7 @@ type SpeakerEmbeddingInfo {
 
 type SpeakerEmbeddingGetListReq {
 	page         PageInfo `json:"page"` // 分页信息
-	cloneGroupID int64    `json:"cloneGroupID"` // 按Clone组过滤
+	cloneGroupID int64    `json:"cloneGroupID,string"` // 按Clone组过滤
 	speakerName  string   `json:"speakerName,optional"` // 说话人名称模糊搜索
 	status       int64    `json:"status,optional"` // 状态过滤
 }
@@ -35,7 +35,7 @@ type SpeakerEmbeddingGetListResp {
 }
 
 type SpeakerEmbeddingDeleteReq {
-	ID int64 `json:"id"` // 声纹ID
+	ID int64 `json:"id,string"` // 声纹ID
 }
 
 // ---- 声纹提取类型定义 ----
@@ -77,7 +77,7 @@ type SpeakerImportItem {
 }
 
 type SpeakerImportReq {
-	cloneGroupID int64              `json:"cloneGroupID"` // Clone组ID
+	cloneGroupID int64              `json:"cloneGroupID,string"` // Clone组ID
 	speakers     []SpeakerImportItem `json:"speakers"` // 声纹列表
 }
 

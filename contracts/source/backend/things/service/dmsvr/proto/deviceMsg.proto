@@ -309,6 +309,7 @@ message PropertyLogGetListReq{
   int64 order = 11; //时间排序 1:aes(默认,从久到近排序) 2:desc(时间从近到久排序)
   string partitionBy =13; //切分数据,可以填写deviceName
   bool noFirstTs =22; //时间戳填充不填充最早的值,聚合模式使用
+  bool skipTotal = 24; // 批量历史查询仅返回各组明细，允许省略总数查询。
 }
 
 // PropertyLogInfo 设备历史数据信息

@@ -199,6 +199,220 @@ service api {
 }
 
 @server (
+    group:            things/protocol/scopeconfig
+    prefix:           /api/v1/things/protocol/scope-config
+    accessCodePrefix: "thingsProtocolScopeConfig"
+    accessNamePrefix: "协议配置"
+    accessGroup:      "设备接入"
+    middleware:       CheckTokenWare,InitCtxsWare
+    defaultAuthType: "all"
+    defaultNeedAuth: "true"
+)
+service api {
+    @doc (
+        summary: "查询协议配置目录"
+        description: "返回协议名称、四级字段和能力声明，不返回网关内部地址、镜像、环境变量或字段默认值。"
+        authType: "all"
+        isNeedAuth: "true"
+        group: "things/protocol/scope-config"
+        resource: "things/protocol/scope-config"
+        action: "view"
+        recordLogMode: "1"
+    )
+    @handler catalog
+    post /catalog (ProtocolInfoGetListReq) returns (ProtocolScopeCatalogResp)
+
+    @doc (
+        summary: "读取企业或项目协议配置"
+        description: "按当前身份和项目权限读取已声明支持的协议字段；密钥仅返回是否已配置。"
+        authType: "all"
+        isNeedAuth: "true"
+        group: "things/protocol/scope-config"
+        resource: "things/protocol/scope-config"
+        action: "view"
+        recordLogMode: "1"
+    )
+    @handler getOne
+    post /get-one (ProtocolScopeConfigKey) returns (ProtocolScopeConfigView)
+
+    @doc (
+        summary: "保存企业或项目协议配置"
+        description: "按版本合并协议声明的字段；空密钥保留原值，版本冲突需刷新后重试。"
+        authType: "all"
+        isNeedAuth: "true"
+        group: "things/protocol/scope-config"
+        resource: "things/protocol/scope-config"
+        action: "update"
+        recordLogMode: "1"
+    )
+    @handler save
+    post /save (ProtocolScopeConfigSaveReq) returns (ProtocolScopeConfigView)
+
+    @doc (
+        summary: "列出协议配置实例"
+        description: "按当前身份和项目权限返回默认实例及新增实例，不返回密钥。"
+        authType: "all"
+        isNeedAuth: "true"
+        group: "things/protocol/scope-config"
+        resource: "things/protocol/scope-config"
+        action: "view"
+        recordLogMode: "1"
+    )
+    @handler instanceList
+    post /instance-list (ProtocolScopeConfigKey) returns (ProtocolScopeInstanceListResp)
+
+    @doc (
+        summary: "新增协议配置实例"
+        description: "在受权的企业或项目中创建具名实例，授权信息通过独立流程填写。"
+        authType: "all"
+        isNeedAuth: "true"
+        group: "things/protocol/scope-config"
+        resource: "things/protocol/scope-config"
+        action: "update"
+        recordLogMode: "1"
+    )
+    @handler instanceCreate
+    post /instance-create (ProtocolScopeInstanceCreateReq) returns (ProtocolScopeInstance)
+
+    @doc (
+        summary: "检查协议配置连通性"
+        description: "在当前用户授权范围内，使用已保存配置访问协议上游服务，不返回密钥或设备信息。"
+        authType: "all"
+        isNeedAuth: "true"
+        group: "things/protocol/scope-config"
+        resource: "things/protocol/scope-config"
+        action: "view"
+        recordLogMode: "1"
+    )
+    @handler check
+    post /check (ProtocolScopeConfigCheckReq) returns (ProtocolScopeConfigCheckResp)
+
+    @doc (
+        summary: "绑定小米产品账号实例"
+        description: "在已授权范围内关联产品和账号实例，提交读取时的旧绑定及目标配置版本。"
+        authType: "all"
+        isNeedAuth: "true"
+        group: "things/protocol/scope-config"
+        resource: "things/protocol/scope-config"
+        action: "update"
+        recordLogMode: "1"
+    )
+    @handler productBind
+    post /product-bind (ProtocolScopeProductBindReq)
+
+    @doc (
+        summary: "发起小米账号授权"
+        description: "按当前用户权限和配置版本创建一次性授权状态，不返回密钥。"
+        authType: "all"
+        isNeedAuth: "true"
+        group: "things/protocol/scope-config"
+        resource: "things/protocol/scope-config"
+        action: "update"
+        recordLogMode: "1"
+    )
+    @handler oauthBegin
+    post /oauth-begin (ProtocolScopeConfigKey) returns (ProtocolOAuthBeginResp)
+
+    @doc (
+        summary: "完成小米账号授权"
+        description: "核验一次性状态和配置版本，服务端兑换授权码，响应不包含令牌。"
+        authType: "all"
+        isNeedAuth: "true"
+        group: "things/protocol/scope-config"
+        resource: "things/protocol/scope-config"
+        action: "update"
+        recordLogMode: "1"
+    )
+    @handler oauthComplete
+    post /oauth-complete (ProtocolOAuthCompleteReq) returns (ProtocolScopeConfigView)
+}
+
+type (
+    ProtocolScopeCatalogItem {
+        Code string `json:"code"`
+        Name string `json:"name"`
+        ScopeCapabilities *ProtocolScopeCapabilities `json:"scopeCapabilities,optional"`
+        ProductFields []*ProtocolConfigField `json:"productFields,optional"`
+        DeviceFields []*ProtocolConfigField `json:"deviceFields,optional"`
+    }
+    ProtocolScopeCatalogResp {
+        List []*ProtocolScopeCatalogItem `json:"list"`
+        Total int64 `json:"total"`
+    }
+    ProtocolScopeConfigKey {
+        Scope string `json:"scope"` // enterprise 或 project
+        ProjectID int64 `json:"projectID,string,optional"` // 企业级省略
+        ProtocolCode string `json:"protocolCode"` // 协议编码
+        ConfigID int64 `json:"configID,string,optional"` // 平台授权时指定配置实例
+    }
+    ProtocolScopeConfigSaveReq {
+        Scope string `json:"scope"`
+        ProjectID int64 `json:"projectID,string,optional"`
+        ProtocolCode string `json:"protocolCode"`
+        ConfigID int64 `json:"configID,string,optional"` // 0 为旧默认实例，正数为新增实例
+        Values map[string]string `json:"values"`
+        ExpectedRevision int64 `json:"expectedRevision,string,optional"` // 首次保存为 0
+        Name string `json:"name,optional"` // 配置名称，省略时保留原名称
+    }
+    ProtocolScopeConfigCheckReq {
+        Scope string `json:"scope"` // 企业或项目范围
+        ProjectID int64 `json:"projectID,string,optional"` // 企业范围为零
+        ProtocolCode string `json:"protocolCode"` // 协议编码
+        ConfigID int64 `json:"configID,string,optional"` // 零为默认配置
+        Revision int64 `json:"revision,string"` // 待检查的已保存版本
+    }
+    ProtocolScopeConfigCheckResp {
+        Ok bool `json:"ok"` // 是否访问上游成功
+        Message string `json:"message"` // 不含凭证的结果说明
+    }
+    ProtocolScopeInstance {
+        ConfigID int64 `json:"configID,string"`
+        Name string `json:"name"`
+        View *ProtocolScopeConfigView `json:"view"`
+    }
+    ProtocolScopeInstanceListResp {
+        List []*ProtocolScopeInstance `json:"list"`
+    }
+    ProtocolScopeInstanceCreateReq {
+        Scope string `json:"scope"`
+        ProjectID int64 `json:"projectID,string,optional"`
+        ProtocolCode string `json:"protocolCode"`
+        Name string `json:"name"`
+        Values map[string]string `json:"values"`
+    }
+    ProtocolScopeProductBindReq {
+        Scope string `json:"scope"`
+        ProjectID int64 `json:"projectID,string,optional"`
+        ProtocolCode string `json:"protocolCode"`
+        ConfigID int64 `json:"configID,string,optional"`
+        ProductID string `json:"productID"`
+        ExpectedRevision int64 `json:"expectedRevision,string"`
+        ExpectedClientID string `json:"expectedClientID"`
+        ExpectedConfigID int64 `json:"expectedConfigID,string,optional"`
+    }
+    ProtocolOAuthBeginResp {
+        Url string `json:"url"`
+        State string `json:"state"`
+        Revision int64 `json:"revision,string"`
+    }
+    ProtocolOAuthCompleteReq {
+        Scope string `json:"scope"`
+        ProjectID int64 `json:"projectID,string,optional"`
+        ProtocolCode string `json:"protocolCode"`
+        ConfigID int64 `json:"configID,string,optional"`
+        State string `json:"state"`
+        Code string `json:"code"`
+        ExpectedRevision int64 `json:"expectedRevision,string"`
+    }
+    ProtocolScopeConfigView {
+        Values map[string]string `json:"values"`
+        SecretSet map[string]bool `json:"secretSet"`
+        Revision int64 `json:"revision,string"`
+        Exists bool `json:"exists"`
+    }
+)
+
+@server (
 	group:            things/protocol/sync
 	prefix:           /api/v1/things/protocol/sync
 	accessCodePrefix: "thingsProtocolSync"
@@ -636,12 +850,20 @@ type (
 		ConfigFields        []*ProtocolConfigField `json:"configFields,optional"` //配置字段列表,没有可以不传
 		ProductFields       []*ProtocolConfigField `json:"productFields,optional"` //产品级的配置字段列表,没有可以不传
 		DeviceFields        []*ProtocolConfigField `json:"deviceFields,optional"` //设备级的配置字段列表,没有可以不传
+		ScopeCapabilities   *ProtocolScopeCapabilities `json:"scopeCapabilities,optional,omitempty"` // 企业和项目级配置能力，缺省表示旧协议未声明
 		Image               string                 `json:"image,optional"`       // 镜像地址
 		Version             string                 `json:"version,optional"`     // 镜像版本
 		ContainerPort       int64                  `json:"containerPort,optional"` // 容器端口
 		EnvVars             map[string]string      `json:"envVars,optional"`     // 环境变量
 		IsBuiltin           int64                  `json:"isBuiltin,optional"`   // 是否内置 1:是 2:否
 		DeployStatus        string                 `json:"deployStatus,optional"` // 部署状态: notInstalled/downloaded/running/stopped
+	}
+	ProtocolScopeCapabilities {
+		EnterpriseSupported bool `json:"enterpriseSupported"` // 是否支持企业级配置
+		EnterpriseFields []*ProtocolConfigField `json:"enterpriseFields,optional"` // 企业级配置字段
+		ProjectSupported bool `json:"projectSupported"` // 是否支持项目级配置
+		ProjectFields []*ProtocolConfigField `json:"projectFields,optional"` // 项目级配置字段
+		PlatformConfigDisabled bool `json:"platformConfigDisabled,optional"` // 是否关闭平台级业务配置入口
 	}
 	ProtocolConfigField {
 		ID           int64             `json:"id,string"`
@@ -716,6 +938,7 @@ type (
 		ProtocolID   int64             `json:"protocolID,string,optional"`   // 关联协议ID
 		ProtocolCode string            `json:"protocolCode,optional"`        // 关联协议Code
 		Config       map[string]string `json:"config,optional"`              // 配置键值对
+		SecretSet    map[string]bool   `json:"secretSet,optional"`           // 敏感字段是否已配置
 		Desc         *string           `json:"desc,optional"`                // 描述（可清空）
 		CreatedTime  int64             `json:"createdTime,string,optional"`  // 创建时间
 		UpdatedTime  int64             `json:"updatedTime,string,optional"`  // 更新时间

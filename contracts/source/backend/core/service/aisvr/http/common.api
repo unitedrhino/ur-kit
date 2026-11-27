@@ -14,7 +14,7 @@ type PageInfo {
 }
 
 type WithID {
-	id int64 `json:"id"` // 资源ID
+	id int64 `json:"id,string"` // 资源ID
 }
 
 type WithStringID {
