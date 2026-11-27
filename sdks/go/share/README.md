@@ -12,6 +12,7 @@
 | `def` | 平台公共枚举与常量 |
 | `errors` | 统一错误码与错误包装 |
 | `i18ns` | 多语言资源 |
+| `interceptors` | gRPC 一元拦截器（上下文、错误） |
 | `result` | HTTP 结果封装 |
 | `services` | 服务注册辅助 |
 | `stores` | 数据库、缓存、时序库访问封装 |
